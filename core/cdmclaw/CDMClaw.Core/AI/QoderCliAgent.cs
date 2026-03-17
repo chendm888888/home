@@ -1,18 +1,22 @@
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace CDMClaw.Core.AI
 {
     /// <summary>
-    /// Qoder CLI Agent 实现。
+    /// Qoder CLI agent implementation.
+    /// Uses cmd pipe input and file-based output capture for non-interactive runs.
     /// </summary>
     public class QoderCliAgent : IAIAgent, IDisposable
     {
         private readonly AgentConfig _config;
         private readonly string _executablePath;
         private readonly int _timeoutMs;
+        private readonly string _cliUserProfileRoot;
+        private readonly string _cliDataRoot;
         private Process? _cliProcess;
 
         public string Name => _config.Name;
@@ -24,49 +28,39 @@ namespace CDMClaw.Core.AI
             _config = config ?? throw new ArgumentNullException(nameof(config));
             _executablePath = (config.ApiEndpoint ?? string.Empty).Trim();
             _timeoutMs = config.MaxTokens > 0 ? config.MaxTokens * 1000 : 300000;
+            _cliUserProfileRoot = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".cli-home", "qoder-user");
+            _cliDataRoot = Path.Combine(_cliUserProfileRoot, ".qoder");
         }
 
         public async Task<AIAgentResponse> SendMessageAsync(string message, string? context = null)
         {
             if (string.IsNullOrWhiteSpace(_executablePath))
             {
-                return CreateConfigurationError("Qoder CLI 路径未配置，请在 Agent 设置中将“API端点URL”填写为 qodercli 或完整可执行文件路径。");
+                return CreateConfigurationError("Qoder CLI 路径未配置，请在 Agent 设置中填写可执行文件路径。");
             }
+
+            string inputFile = Path.GetTempFileName();
+            string outputFile = Path.GetTempFileName();
+            string errorFile = Path.GetTempFileName();
 
             try
             {
                 string input = BuildInput(message, context);
-                using var process = new Process { StartInfo = CreateProcessStartInfo("cli", redirectInput: true) };
+                await File.WriteAllTextAsync(inputFile, input, Encoding.UTF8);
+                EnsureCliStateReady();
+                EnsureProjectSessionDirectory();
+
+                using var process = new Process
+                {
+                    StartInfo = CreateShellProcessStartInfo(BuildPipeCommand(inputFile, outputFile, errorFile))
+                };
+
                 process.Start();
 
-                if (process.HasExited)
-                {
-                    string startupError = await process.StandardError.ReadToEndAsync();
-                    return CreateExecutionError(process.ExitCode, startupError, "Qoder CLI 启动后立即退出。");
-                }
-
-                try
-                {
-                    await process.StandardInput.WriteAsync(input);
-                    process.StandardInput.Close();
-                }
-                catch (Exception ex)
-                {
-                    string outputOnWriteFailure = await process.StandardOutput.ReadToEndAsync();
-                    string errorOnWriteFailure = await process.StandardError.ReadToEndAsync();
-                    return new AIAgentResponse
-                    {
-                        Success = false,
-                        ErrorMessage = BuildWriteFailureMessage("Qoder CLI", ex, errorOnWriteFailure, outputOnWriteFailure)
-                    };
-                }
-
-                Task<string> outputTask = process.StandardOutput.ReadToEndAsync();
-                Task<string> errorTask = process.StandardError.ReadToEndAsync();
                 Task processExitTask = Task.Run(() => process.WaitForExit());
                 Task timeoutTask = Task.Delay(_timeoutMs);
-
                 Task completedTask = await Task.WhenAny(processExitTask, timeoutTask);
+
                 if (completedTask == timeoutTask)
                 {
                     TryKill(process);
@@ -77,11 +71,21 @@ namespace CDMClaw.Core.AI
                     };
                 }
 
-                string output = await outputTask;
-                string error = await errorTask;
-                if (process.ExitCode != 0)
+                string output = await ReadTempFileAsync(outputFile);
+                string error = await ReadTempFileAsync(errorFile);
+
+                if (process.ExitCode != 0 || (string.IsNullOrWhiteSpace(output) && !string.IsNullOrWhiteSpace(error)))
                 {
                     return CreateExecutionError(process.ExitCode, error, "Qoder CLI 执行失败。");
+                }
+
+                if (string.IsNullOrWhiteSpace(output))
+                {
+                    return new AIAgentResponse
+                    {
+                        Success = false,
+                        ErrorMessage = "Qoder CLI 未返回任何输出。"
+                    };
                 }
 
                 return new AIAgentResponse
@@ -99,64 +103,51 @@ namespace CDMClaw.Core.AI
                     ErrorMessage = $"Qoder CLI 执行异常: {ex.Message}"
                 };
             }
+            finally
+            {
+                TryDeleteTempFile(inputFile);
+                TryDeleteTempFile(outputFile);
+                TryDeleteTempFile(errorFile);
+            }
         }
 
-        private async Task InitializeProcessAsync()
+        public Task<bool> TestConnectionAsync()
         {
             if (string.IsNullOrWhiteSpace(_executablePath))
             {
-                throw new InvalidOperationException("Qoder CLI 路径未配置。");
+                return Task.FromResult(false);
             }
+
+            string outputFile = Path.GetTempFileName();
+            string errorFile = Path.GetTempFileName();
 
             try
             {
-                DisposeProcess();
+                EnsureCliStateReady();
 
-                _cliProcess = new Process
+                using var process = new Process
                 {
-                    StartInfo = CreateProcessStartInfo("cli", redirectInput: true)
+                    StartInfo = CreateShellProcessStartInfo(BuildDirectCommand("--version", outputFile, errorFile))
                 };
 
-                _cliProcess.Start();
-                await Task.Delay(500);
+                process.Start();
+                bool exited = process.WaitForExit(5000);
+                return Task.FromResult(exited && process.ExitCode == 0);
             }
-            catch (Exception ex)
+            catch
             {
-                throw new Exception($"初始化 Qoder CLI 进程失败: {ex.Message}");
+                return Task.FromResult(false);
+            }
+            finally
+            {
+                TryDeleteTempFile(outputFile);
+                TryDeleteTempFile(errorFile);
             }
         }
 
-        private async Task ReadOutputAsync(Process process, StringBuilder outputBuilder, StringBuilder errorBuilder)
+        public string GetModelInfo()
         {
-            Task readTask = Task.Run(() =>
-            {
-                try
-                {
-                    char[] buffer = new char[5000];
-                    int charsRead = process.StandardOutput.Read(buffer, 0, buffer.Length);
-                    if (charsRead > 0)
-                    {
-                        outputBuilder.Append(new string(buffer, 0, charsRead));
-                    }
-
-                    if (!process.StandardError.EndOfStream)
-                    {
-                        char[] errorBuffer = new char[1000];
-                        int errorCharsRead = process.StandardError.Read(errorBuffer, 0, errorBuffer.Length);
-                        if (errorCharsRead > 0)
-                        {
-                            errorBuilder.Append(new string(errorBuffer, 0, errorCharsRead));
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    errorBuilder.AppendLine($"读取输出错误: {ex.Message}");
-                }
-            });
-
-            Task timeoutTask = Task.Delay(5000);
-            await Task.WhenAny(readTask, timeoutTask);
+            return $"Qoder CLI Agent - Path: {_executablePath}, Timeout: {_timeoutMs}ms";
         }
 
         public void Dispose()
@@ -168,7 +159,7 @@ namespace CDMClaw.Core.AI
         {
             var builder = new StringBuilder();
 
-            if (!string.IsNullOrEmpty(context))
+            if (!string.IsNullOrWhiteSpace(context))
             {
                 builder.AppendLine("=== 上下文信息 ===");
                 builder.AppendLine(context);
@@ -180,110 +171,92 @@ namespace CDMClaw.Core.AI
             return builder.ToString();
         }
 
-        public async Task<bool> TestConnectionAsync()
+        private void EnsureProjectSessionDirectory()
         {
-            if (string.IsNullOrWhiteSpace(_executablePath))
-            {
-                return false;
-            }
+            string projectRoot = Path.Combine(_cliDataRoot, "projects", BuildProjectDirectoryName(Environment.CurrentDirectory));
 
-            try
-            {
-                using var process = new Process
-                {
-                    StartInfo = CreateProcessStartInfo("--version", redirectInput: false)
-                };
-
-                process.Start();
-                bool exited = process.WaitForExit(5000);
-                return exited && process.ExitCode == 0;
-            }
-            catch
-            {
-                return false;
-            }
+            Directory.CreateDirectory(projectRoot);
         }
 
-        public string GetModelInfo()
+        private void EnsureCliStateReady()
         {
-            return $"Qoder CLI Agent - Path: {_executablePath}, Timeout: {_timeoutMs}ms";
+            Directory.CreateDirectory(_cliUserProfileRoot);
+            Directory.CreateDirectory(_cliDataRoot);
+            Directory.CreateDirectory(Path.Combine(_cliDataRoot, "projects"));
+            Directory.CreateDirectory(Path.Combine(_cliDataRoot, "logs"));
+            Directory.CreateDirectory(Path.Combine(_cliUserProfileRoot, "AppData", "Local"));
+            Directory.CreateDirectory(Path.Combine(_cliUserProfileRoot, "AppData", "Roaming"));
+
+            SeedCliState();
         }
 
-        public async Task<AIAgentResponse> ExecuteWithArgumentsAsync(string arguments, string? input = null)
+        private void SeedCliState()
         {
-            if (string.IsNullOrWhiteSpace(_executablePath))
+            string sourceRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".qoder");
+            if (!Directory.Exists(sourceRoot))
             {
-                return CreateConfigurationError("Qoder CLI 路径未配置，请先在 Agent 设置中填写可执行文件路径。");
+                return;
             }
 
-            try
-            {
-                using var process = new Process
-                {
-                    StartInfo = CreateProcessStartInfo(arguments, redirectInput: !string.IsNullOrEmpty(input))
-                };
-
-                process.Start();
-
-                if (!string.IsNullOrEmpty(input))
-                {
-                    await process.StandardInput.WriteAsync(input);
-                    process.StandardInput.Close();
-                }
-
-                Task<string> outputTask = process.StandardOutput.ReadToEndAsync();
-                Task<string> errorTask = process.StandardError.ReadToEndAsync();
-                bool exited = process.WaitForExit(_timeoutMs);
-                string output = await outputTask;
-                string error = await errorTask;
-
-                if (!exited)
-                {
-                    TryKill(process);
-                    return new AIAgentResponse
-                    {
-                        Success = false,
-                        ErrorMessage = $"Qoder CLI 执行超时 ({_timeoutMs}ms)"
-                    };
-                }
-
-                if (process.ExitCode != 0)
-                {
-                    return CreateExecutionError(process.ExitCode, error, "Qoder CLI 执行失败。");
-                }
-
-                return new AIAgentResponse
-                {
-                    Content = output,
-                    Success = true,
-                    TotalTokens = output.Length
-                };
-            }
-            catch (Exception ex)
-            {
-                return new AIAgentResponse
-                {
-                    Success = false,
-                    ErrorMessage = $"Qoder CLI 执行异常: {ex.Message}"
-                };
-            }
+            CopyFileIfMissing(Path.Combine(sourceRoot, ".config.json"), Path.Combine(_cliDataRoot, ".config.json"));
+            CopyFileIfMissing(Path.Combine(sourceRoot, "argv.json"), Path.Combine(_cliDataRoot, "argv.json"));
+            CopyDirectoryIfMissing(Path.Combine(sourceRoot, ".auth"), Path.Combine(_cliDataRoot, ".auth"));
         }
 
-        private ProcessStartInfo CreateProcessStartInfo(string arguments, bool redirectInput)
+        private static string BuildProjectDirectoryName(string path)
         {
-            return new ProcessStartInfo
+            string fullPath = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var builder = new StringBuilder(fullPath.Length);
+
+            foreach (char ch in fullPath)
+            {
+                if (char.IsLetterOrDigit(ch))
+                {
+                    builder.Append(ch);
+                }
+                else
+                {
+                    builder.Append('-');
+                }
+            }
+
+            return builder.ToString().Trim('-');
+        }
+
+        private ProcessStartInfo CreateShellProcessStartInfo(string command)
+        {
+            var startInfo = new ProcessStartInfo
             {
                 FileName = "cmd.exe",
-                Arguments = $"/c \"{BuildShellCommand(arguments)}\"",
-                RedirectStandardInput = redirectInput,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
+                Arguments = $"/c \"{command}\"",
                 UseShellExecute = false,
                 CreateNoWindow = true,
-                StandardInputEncoding = Encoding.UTF8,
-                StandardOutputEncoding = Encoding.UTF8,
-                StandardErrorEncoding = Encoding.UTF8
+                WorkingDirectory = Environment.CurrentDirectory
             };
+
+            ApplyCliEnvironment(startInfo);
+            return startInfo;
+        }
+
+        private void ApplyCliEnvironment(ProcessStartInfo startInfo)
+        {
+            string localAppData = Path.Combine(_cliUserProfileRoot, "AppData", "Local");
+            string roamingAppData = Path.Combine(_cliUserProfileRoot, "AppData", "Roaming");
+
+            startInfo.Environment["USERPROFILE"] = _cliUserProfileRoot;
+            startInfo.Environment["HOME"] = _cliUserProfileRoot;
+            startInfo.Environment["LOCALAPPDATA"] = localAppData;
+            startInfo.Environment["APPDATA"] = roamingAppData;
+        }
+
+        private string BuildPipeCommand(string inputFilePath, string outputFilePath, string errorFilePath)
+        {
+            return $"type \"{inputFilePath}\" | {BuildShellCommand("-p -f text")} 1>\"{outputFilePath}\" 2>\"{errorFilePath}\"";
+        }
+
+        private string BuildDirectCommand(string arguments, string outputFilePath, string errorFilePath)
+        {
+            return $"{BuildShellCommand(arguments)} 1>\"{outputFilePath}\" 2>\"{errorFilePath}\"";
         }
 
         private string BuildShellCommand(string arguments)
@@ -309,10 +282,14 @@ namespace CDMClaw.Core.AI
             return trimmedValue.IndexOf(' ') >= 0 ? $"\"{trimmedValue}\"" : trimmedValue;
         }
 
-        private static string BuildWriteFailureMessage(string agentDisplayName, Exception exception, string error, string output)
+        private static async Task<string> ReadTempFileAsync(string path)
         {
-            string detail = FirstNonEmpty(error, output, exception.Message);
-            return $"{agentDisplayName} 写入标准输入失败。{detail}";
+            if (!File.Exists(path))
+            {
+                return string.Empty;
+            }
+
+            return await File.ReadAllTextAsync(path, Encoding.UTF8);
         }
 
         private static AIAgentResponse CreateConfigurationError(string message)
@@ -334,17 +311,81 @@ namespace CDMClaw.Core.AI
             };
         }
 
-        private static string FirstNonEmpty(params string[] values)
+        private static void TryDeleteTempFile(string path)
         {
-            foreach (string value in values)
+            try
             {
-                if (!string.IsNullOrWhiteSpace(value))
+                if (File.Exists(path))
                 {
-                    return value.Trim();
+                    File.Delete(path);
                 }
             }
+            catch
+            {
+            }
+        }
 
-            return string.Empty;
+        private static void CopyFileIfMissing(string sourcePath, string destinationPath)
+        {
+            try
+            {
+                if (!File.Exists(sourcePath) || File.Exists(destinationPath))
+                {
+                    return;
+                }
+
+                string? destinationDirectory = Path.GetDirectoryName(destinationPath);
+                if (!string.IsNullOrWhiteSpace(destinationDirectory))
+                {
+                    Directory.CreateDirectory(destinationDirectory);
+                }
+
+                File.Copy(sourcePath, destinationPath, false);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void CopyDirectoryIfMissing(string sourceDirectory, string destinationDirectory)
+        {
+            try
+            {
+                if (!Directory.Exists(sourceDirectory))
+                {
+                    return;
+                }
+
+                if (!Directory.Exists(destinationDirectory))
+                {
+                    Directory.CreateDirectory(destinationDirectory);
+                }
+
+                foreach (string directory in Directory.GetDirectories(sourceDirectory, "*", SearchOption.AllDirectories))
+                {
+                    string relativePath = Path.GetRelativePath(sourceDirectory, directory);
+                    Directory.CreateDirectory(Path.Combine(destinationDirectory, relativePath));
+                }
+
+                foreach (string file in Directory.GetFiles(sourceDirectory, "*", SearchOption.AllDirectories))
+                {
+                    string relativePath = Path.GetRelativePath(sourceDirectory, file);
+                    string destinationPath = Path.Combine(destinationDirectory, relativePath);
+                    if (!File.Exists(destinationPath))
+                    {
+                        string? destinationPathDirectory = Path.GetDirectoryName(destinationPath);
+                        if (!string.IsNullOrWhiteSpace(destinationPathDirectory))
+                        {
+                            Directory.CreateDirectory(destinationPathDirectory);
+                        }
+
+                        File.Copy(file, destinationPath, false);
+                    }
+                }
+            }
+            catch
+            {
+            }
         }
 
         private void DisposeProcess()
