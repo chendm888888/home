@@ -1,0 +1,51 @@
+{
+  "AgentConfig": {
+    "DefaultAgent": "CDMClaw",
+    "Agents": [
+      {
+        "Name": "CDMClaw",
+        "Type": "Claude",
+        "ApiKey": "your-api-key-here",
+        "ApiEndpoint": "https://api.anthropic.com/v1/messages",
+        "Model": "claude-3-sonnet-20240229",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 100
+      },
+      {
+        "Name": "GPT",
+        "Type": "OpenAI",
+        "ApiKey": "your-openai-api-key-here",
+        "ApiEndpoint": "https://api.openai.com/v1/chat/completions",
+        "Model": "gpt-4",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": false,
+        "Priority": 200
+      }
+    ]
+  },
+  "WeWorkConfigs": [],
+  "DefaultWeWork": "",
+  "CurrentUserId": "",
+  "StorageApi": {
+    "Enabled": true,
+    "BaseUrl": "http://127.0.0.1:5000",
+    "TableName": "jzdevops_requirements",
+    "SettingsTableName": "cdmclaw_user_settings",
+    "TimeoutSeconds": 30,
+    "HealthEndpoint": "/health",
+    "DataEndpointBase": "/api/data",
+    "Limit": 20,
+    "OrderBy": "issue_id",
+    "Descending": true,
+    "IdField": "uuid",
+    "RequirementIdField": "issue_id",
+    "ProductIdField": "product_id",
+    "NameField": "title",
+    "DescriptionField": "description",
+    "CreatedTimeField": "synced_at",
+    "AgentName": ""
+  }
+}

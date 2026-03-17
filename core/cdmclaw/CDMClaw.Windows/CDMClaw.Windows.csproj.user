@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="AgentSettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ConsoleControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="TaskBarControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="TaskBlockControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="TaskDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="TaskSourceSettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UserSettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,62 @@
+{
+  "AgentConfig": {
+    "DefaultAgent": "CodebuddyCLI",
+    "Agents": [
+      {
+        "Name": "CDMClaw",
+        "Type": "Claude",
+        "ApiKey": "",
+        "ApiEndpoint": "https://api.anthropic.com/v1/messages",
+        "Model": "claude-3-sonnet-20240229",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": false,
+        "Priority": 100
+      },
+      {
+        "Name": "CodebuddyCLI",
+        "Type": "codebuddycli",
+        "ApiKey": "ck_ffsa6crrbjsw.6Xip263tshPh7VGuIZkIQVjF4ltQwL7WTbv5sELuXnc",
+        "ApiEndpoint": "codebuddy",
+        "Model": "",
+        "MaxTokens": 300,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 1
+      },
+      {
+        "Name": "claude",
+        "Type": "Claude",
+        "ApiKey": "",
+        "ApiEndpoint": "",
+        "Model": "",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 100
+      }
+    ]
+  },
+  "WeWorkConfigs": null,
+  "DefaultWeWork": "",
+  "CurrentUserId": "8888",
+  "StorageApi": {
+    "Enabled": true,
+    "BaseUrl": "http://127.0.0.1:5000",
+    "TableName": "jzdevops_requirements",
+    "SettingsTableName": "cdmclaw_user_settings",
+    "TimeoutSeconds": 30,
+    "HealthEndpoint": "/health",
+    "DataEndpointBase": "/api/data",
+    "Limit": 20,
+    "OrderBy": "issue_id",
+    "Descending": true,
+    "IdField": "uuid",
+    "RequirementIdField": "issue_id",
+    "ProductIdField": "product_id",
+    "NameField": "title",
+    "DescriptionField": "description",
+    "CreatedTimeField": "synced_at",
+    "AgentName": ""
+  }
+}

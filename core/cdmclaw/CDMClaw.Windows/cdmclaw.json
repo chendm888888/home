@@ -1,0 +1,20 @@
+{
+  "AgentConfig": {
+    "DefaultAgent": "CDMClaw",
+    "Agents": [
+      {
+        "Name": "CDMClaw",
+        "Type": "Claude",
+        "ApiKey": "",
+        "ApiEndpoint": "https://api.anthropic.com/v1/messages",
+        "Model": "claude-3-sonnet-20240229",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 100
+      }
+    ]
+  },
+  "WeWorkConfigs": [],
+  "DefaultWeWork": ""
+}

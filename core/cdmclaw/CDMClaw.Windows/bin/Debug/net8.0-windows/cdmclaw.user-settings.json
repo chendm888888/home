@@ -1,0 +1,18 @@
+{
+  "Records": [
+    {
+      "Id": "47194ef71caf4c8687a590be2eaab828",
+      "UserId": "8888",
+      "SettingType": "QFII\u6838\u5FC3\u4EE3\u7801\u8DEF\u5F84",
+      "SettingValue": "D:\\WorkSpace\\JSTPB\\trunk\\src\\sengine\\lbm",
+      "SettingDateTime": "2026-03-17T11:12:56"
+    },
+    {
+      "Id": "162d976088f14a31a228a4c04dae5a80",
+      "UserId": "8888",
+      "SettingType": "\u5916\u5C42\u4EE3\u7801\u8DEF\u5F84",
+      "SettingValue": "D:\\WorkSpace\\JSTPB\\trunk\\src\\sengine\\kamc",
+      "SettingDateTime": "2026-03-17T11:04:34"
+    }
+  ]
+}

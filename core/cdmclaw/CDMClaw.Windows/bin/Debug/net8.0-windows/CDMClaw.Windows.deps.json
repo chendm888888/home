@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "CDMClaw.Windows/1.0.0": {
+        "dependencies": {
+          "CDMClaw.Core": "1.0.0"
+        },
+        "runtime": {
+          "CDMClaw.Windows.dll": {}
+        }
+      },
+      "CDMClaw.Core/1.0.0": {
+        "runtime": {
+          "CDMClaw.Core.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CDMClaw.Windows/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CDMClaw.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
