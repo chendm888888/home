@@ -1,0 +1,2 @@
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\tmpobj\windows\Debug\net8.0\CDMClaw.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\tmpobj\windows\Debug\net8.0\CDMClaw.Core.csproj.CoreCompileInputs.cache
