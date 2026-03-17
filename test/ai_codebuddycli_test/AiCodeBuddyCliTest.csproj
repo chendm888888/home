@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Authors>AI Assistant</Authors>
+    <Description>AI CodeBuddy CLI 调用程序</Description>
+    <Copyright>Copyright (C) 2023-2028, SHENZHEN KINGDOM Co., Ltd.</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

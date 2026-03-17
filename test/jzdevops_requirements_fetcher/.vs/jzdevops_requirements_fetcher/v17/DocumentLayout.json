@@ -1,0 +1,51 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\WorkSpaceAI\\test\\jzdevops_requirements_fetcher\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{903FE910-5D9F-6B67-C1E9-AB2D8B2E7025}|JzDevOpsRequirements.csproj|d:\\workspaceai\\test\\jzdevops_requirements_fetcher\\services\\httpissuerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{903FE910-5D9F-6B67-C1E9-AB2D8B2E7025}|JzDevOpsRequirements.csproj|solutionrelative:services\\httpissuerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 293,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HttpIssueRepository.cs",
+              "DocumentMoniker": "D:\\WorkSpaceAI\\test\\jzdevops_requirements_fetcher\\Services\\HttpIssueRepository.cs",
+              "RelativeDocumentMoniker": "Services\\HttpIssueRepository.cs",
+              "ToolTip": "D:\\WorkSpaceAI\\test\\jzdevops_requirements_fetcher\\Services\\HttpIssueRepository.cs",
+              "RelativeToolTip": "Services\\HttpIssueRepository.cs",
+              "ViewState": "AQIAAD4AAAAAAAAAAAAAAF0AAABzAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T09:15:03.325Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedHeight": 293,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+2026-03-16 18:18:14.143 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://127.0.0.1:5003
+2026-03-16 18:18:14.218 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-03-16 18:18:14.224 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-03-16 18:18:14.226 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\WorkSpaceAI\test\dbOperatServer\build-temp\verify-logs
+2026-03-16 18:18:16.407 info: Microsoft.AspNetCore.Hosting.Diagnostics[1] Request starting HTTP/1.1 GET http://127.0.0.1:5003/health - - -
+2026-03-16 18:18:17.041 info: HttpTraffic[0] {"Type":"HTTP_REQUEST","Method":"GET","Path":"/health","QueryString":"","ContentType":null,"Body":""}
+2026-03-16 18:18:17.061 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0] Executing endpoint 'HTTP: GET /health'
+2026-03-16 18:18:17.422 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1] Setting HTTP status code 200.
+2026-03-16 18:18:17.429 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3] Writing value of type '<>f__AnonymousType4`2' as Json.
+2026-03-16 18:18:17.435 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1] Executed endpoint 'HTTP: GET /health'
+2026-03-16 18:18:17.469 info: HttpTraffic[0] {"Type":"HTTP_RESPONSE","Method":"GET","Path":"/health","StatusCode":200,"DurationMs":387,"ContentType":"application/json; charset=utf-8","Body":"{\u0022status\u0022:\u0022ok\u0022,\u0022database\u0022:\u0022connected\u0022}"}
+2026-03-16 18:18:17.484 info: Microsoft.AspNetCore.Hosting.Diagnostics[2] Request finished HTTP/1.1 GET http://127.0.0.1:5003/health - 200 - application/json;+charset=utf-8 1081.1919ms
+2026-03-16 18:18:17.556 info: Microsoft.AspNetCore.Hosting.Diagnostics[1] Request starting HTTP/1.1 POST http://127.0.0.1:5003/api/data/codex_logs_1773656291 - application/json 183
+2026-03-16 18:18:17.570 info: HttpTraffic[0] {"Type":"HTTP_REQUEST","Method":"POST","Path":"/api/data/codex_logs_1773656291","QueryString":"","ContentType":"application/json","Body":"{\\r\\n    \u0022data\u0022:  {\\r\\n                 \u0022issue_id\u0022:  \u0022LOG_001\u0022,\\r\\n                 \u0022title\u0022:  \u0022log test\u0022,\\r\\n                 \u0022description_text\u0022:  \u0022body for log validation\u0022\\r\\n             }\\r\\n}"}
+2026-03-16 18:18:17.571 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0] Executing endpoint 'HTTP: POST /api/data/{table}'
+2026-03-16 18:18:17.661 info: MySqlCrudService[0] {"Type":"DB_OPERATION","Operation":"UPSERT","Stage":"start","Table":"codex_logs_1773656291","Detail":{"Data":{"issue_id":"LOG_001","title":"log test","description_text":"body for log validation"}}}
+2026-03-16 18:18:17.910 info: MySqlCrudService[0] {"Type":"DB_SCHEMA","Operation":"CREATE_TABLE","Stage":"start","Table":"codex_logs_1773656291","Detail":{"Columns":["issue_id","title","description_text"]}}
+2026-03-16 18:18:17.958 info: MySqlCrudService[0] {"Type":"DB_SCHEMA","Operation":"CREATE_TABLE","Stage":"completed","Table":"codex_logs_1773656291","Detail":{"Columns":["issue_id","title","description_text"]}}
+2026-03-16 18:18:17.991 info: MySqlCrudService[0] {"Type":"DB_OPERATION","Operation":"UPSERT","Stage":"execute","Table":"codex_logs_1773656291","Detail":{"Sql":"INSERT INTO \u0060codex_logs_1773656291\u0060 (\u0060issue_id\u0060, \u0060title\u0060, \u0060description_text\u0060)\nVALUES (@v0, @v1, @v2)\nON DUPLICATE KEY UPDATE \u0060title\u0060 = VALUES(\u0060title\u0060), \u0060description_text\u0060 = VALUES(\u0060description_text\u0060);","Parameters":{"@v0":"LOG_001","@v1":"log test","@v2":"body for log validation"}}}
+2026-03-16 18:18:18.006 info: MySqlCrudService[0] {"Type":"DB_OPERATION","Operation":"UPSERT","Stage":"completed","Table":"codex_logs_1773656291","Detail":{"LastInsertedId":0,"AffectedRows":1}}
+2026-03-16 18:18:18.011 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1] Setting HTTP status code 200.
+2026-03-16 18:18:18.020 info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3] Writing value of type '<>f__AnonymousType5`1' as Json.
+2026-03-16 18:18:18.024 info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1] Executed endpoint 'HTTP: POST /api/data/{table}'
+2026-03-16 18:18:18.026 info: HttpTraffic[0] {"Type":"HTTP_RESPONSE","Method":"POST","Path":"/api/data/codex_logs_1773656291","StatusCode":200,"DurationMs":454,"ContentType":"application/json; charset=utf-8","Body":"{\u0022insertedId\u0022:0}"}
+2026-03-16 18:18:18.031 info: Microsoft.AspNetCore.Hosting.Diagnostics[2] Request finished HTTP/1.1 POST http://127.0.0.1:5003/api/data/codex_logs_1773656291 - 200 - application/json;+charset=utf-8 474.0322ms

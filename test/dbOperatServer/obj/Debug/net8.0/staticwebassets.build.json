@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "Os+evX9SjfLH1t6BA1zqB3IFDmNMUmXjXT2MkXinGt0=",
+  "Source": "dbOperatServer",
+  "BasePath": "_content/dbOperatServer",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
