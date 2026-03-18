@@ -8,7 +8,7 @@ namespace CDMClaw.Core.AI
 {
     /// <summary>
     /// Codebuddy CLI agent implementation.
-    /// Uses cmd pipe input and file-based output capture for non-interactive runs.
+    /// Uses cmd pipe input and file-based output capture for stable non-interactive runs.
     /// </summary>
     public class CodebuddyCliAgent : IAIAgent, IDisposable
     {
@@ -36,7 +36,7 @@ namespace CDMClaw.Core.AI
         {
             if (string.IsNullOrWhiteSpace(_executablePath))
             {
-                return CreateConfigurationError("Codebuddy CLI 路径未配置，请在 Agent 设置中填写可执行文件路径。");
+                return CreateConfigurationError("Codebuddy CLI path is not configured.");
             }
 
             string inputFile = Path.GetTempFileName();
@@ -55,19 +55,19 @@ namespace CDMClaw.Core.AI
                     StartInfo = CreateShellProcessStartInfo(BuildPipeCommand(inputFile, outputFile, errorFile))
                 };
 
+                _cliProcess = process;
                 process.Start();
 
-                Task processExitTask = Task.Run(() => process.WaitForExit());
-                Task timeoutTask = Task.Delay(_timeoutMs);
-                Task completedTask = await Task.WhenAny(processExitTask, timeoutTask);
+                Task processExitTask = process.WaitForExitAsync();
+                Task completedTask = await Task.WhenAny(processExitTask, Task.Delay(_timeoutMs));
 
-                if (completedTask == timeoutTask)
+                if (completedTask != processExitTask)
                 {
                     TryKill(process);
                     return new AIAgentResponse
                     {
                         Success = false,
-                        ErrorMessage = $"Codebuddy CLI 执行超时 ({_timeoutMs}ms)"
+                        ErrorMessage = $"Codebuddy CLI timed out ({_timeoutMs}ms)"
                     };
                 }
 
@@ -76,7 +76,7 @@ namespace CDMClaw.Core.AI
 
                 if (process.ExitCode != 0 || (string.IsNullOrWhiteSpace(output) && !string.IsNullOrWhiteSpace(error)))
                 {
-                    return CreateExecutionError(process.ExitCode, error, "Codebuddy CLI 执行失败。");
+                    return CreateExecutionError(process.ExitCode, error, "Codebuddy CLI execution failed.");
                 }
 
                 if (string.IsNullOrWhiteSpace(output))
@@ -84,7 +84,7 @@ namespace CDMClaw.Core.AI
                     return new AIAgentResponse
                     {
                         Success = false,
-                        ErrorMessage = "Codebuddy CLI 未返回任何输出。"
+                        ErrorMessage = "Codebuddy CLI returned no output."
                     };
                 }
 
@@ -100,11 +100,12 @@ namespace CDMClaw.Core.AI
                 return new AIAgentResponse
                 {
                     Success = false,
-                    ErrorMessage = $"Codebuddy CLI 执行异常: {ex.Message}"
+                    ErrorMessage = $"Codebuddy CLI exception: {ex.Message}"
                 };
             }
             finally
             {
+                _cliProcess = null;
                 TryDeleteTempFile(inputFile);
                 TryDeleteTempFile(outputFile);
                 TryDeleteTempFile(errorFile);
@@ -161,10 +162,10 @@ namespace CDMClaw.Core.AI
 
             if (!string.IsNullOrWhiteSpace(context))
             {
-                builder.AppendLine("=== 上下文信息 ===");
+                builder.AppendLine("=== Context ===");
                 builder.AppendLine(context);
                 builder.AppendLine();
-                builder.AppendLine("=== 用户请求 ===");
+                builder.AppendLine("=== User Request ===");
             }
 
             builder.AppendLine(message);
@@ -174,7 +175,6 @@ namespace CDMClaw.Core.AI
         private void EnsureProjectSessionDirectory()
         {
             string projectRoot = Path.Combine(_cliDataRoot, "projects", BuildProjectDirectoryName(Environment.CurrentDirectory));
-
             Directory.CreateDirectory(projectRoot);
         }
 
@@ -194,22 +194,41 @@ namespace CDMClaw.Core.AI
         private void SeedCliState()
         {
             string sourceRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codebuddy");
-            if (!Directory.Exists(sourceRoot))
+            if (Directory.Exists(sourceRoot))
+            {
+                SyncCoreCliState(sourceRoot);
+            }
+
+            SyncCliAppDataState();
+        }
+
+        private void SyncCoreCliState(string sourceRoot)
+        {
+            SyncFile(Path.Combine(sourceRoot, ".mcp-migrated"), Path.Combine(_cliDataRoot, ".mcp-migrated"));
+            SyncFile(Path.Combine(sourceRoot, "settings.json"), Path.Combine(_cliDataRoot, "settings.json"));
+            SyncFile(Path.Combine(sourceRoot, "user-state.json"), Path.Combine(_cliDataRoot, "user-state.json"));
+            SyncFile(Path.Combine(sourceRoot, "mcp.json"), Path.Combine(_cliDataRoot, "mcp.json"));
+            SyncFile(Path.Combine(sourceRoot, "instances.json"), Path.Combine(_cliDataRoot, "instances.json"));
+            SyncFile(Path.Combine(sourceRoot, "history.jsonl"), Path.Combine(_cliDataRoot, "history.jsonl"));
+
+            SyncDirectoryContents(Path.Combine(sourceRoot, "local_storage"), Path.Combine(_cliDataRoot, "local_storage"));
+            SyncDirectoryContents(Path.Combine(sourceRoot, "rules"), Path.Combine(_cliDataRoot, "rules"));
+            SyncDirectoryContents(Path.Combine(sourceRoot, "skills"), Path.Combine(_cliDataRoot, "skills"));
+        }
+
+        private void SyncCliAppDataState()
+        {
+            string localAppDataSource = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (string.IsNullOrWhiteSpace(localAppDataSource))
             {
                 return;
             }
 
-            CopyFileIfMissing(Path.Combine(sourceRoot, ".mcp-migrated"), Path.Combine(_cliDataRoot, ".mcp-migrated"));
-            CopyFileIfMissing(Path.Combine(sourceRoot, "settings.json"), Path.Combine(_cliDataRoot, "settings.json"));
-            CopyFileIfMissing(Path.Combine(sourceRoot, "user-state.json"), Path.Combine(_cliDataRoot, "user-state.json"));
-            CopyFileIfMissing(Path.Combine(sourceRoot, "mcp.json"), Path.Combine(_cliDataRoot, "mcp.json"));
-            CopyFileIfMissing(Path.Combine(sourceRoot, "instances.json"), Path.Combine(_cliDataRoot, "instances.json"));
-            CopyFileIfMissing(Path.Combine(sourceRoot, "history.jsonl"), Path.Combine(_cliDataRoot, "history.jsonl"));
+            string publicDataSource = Path.Combine(localAppDataSource, "CodeBuddyExtension", "Data", "Public");
+            string publicDataDestination = Path.Combine(_cliUserProfileRoot, "AppData", "Local", "CodeBuddyExtension", "Data", "Public");
 
-            CopyDirectoryIfMissing(Path.Combine(sourceRoot, "local_storage"), Path.Combine(_cliDataRoot, "local_storage"));
-            CopyDirectoryIfMissing(Path.Combine(sourceRoot, "plugins"), Path.Combine(_cliDataRoot, "plugins"));
-            CopyDirectoryIfMissing(Path.Combine(sourceRoot, "rules"), Path.Combine(_cliDataRoot, "rules"));
-            CopyDirectoryIfMissing(Path.Combine(sourceRoot, "skills"), Path.Combine(_cliDataRoot, "skills"));
+            SyncDirectoryContents(Path.Combine(publicDataSource, "auth"), Path.Combine(publicDataDestination, "auth"));
+            SyncDirectoryContents(Path.Combine(publicDataSource, "internal-rules"), Path.Combine(publicDataDestination, "internal-rules"));
         }
 
         private static string BuildProjectDirectoryName(string path)
@@ -219,14 +238,7 @@ namespace CDMClaw.Core.AI
 
             foreach (char ch in fullPath)
             {
-                if (char.IsLetterOrDigit(ch))
-                {
-                    builder.Append(ch);
-                }
-                else
-                {
-                    builder.Append('-');
-                }
+                builder.Append(char.IsLetterOrDigit(ch) ? ch : '-');
             }
 
             return builder.ToString().Trim('-');
@@ -237,7 +249,7 @@ namespace CDMClaw.Core.AI
             var startInfo = new ProcessStartInfo
             {
                 FileName = "cmd.exe",
-                Arguments = $"/c \"{command}\"",
+                Arguments = $"/d /q /c \"{command}\"",
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 WorkingDirectory = Environment.CurrentDirectory
@@ -260,23 +272,18 @@ namespace CDMClaw.Core.AI
 
         private string BuildPipeCommand(string inputFilePath, string outputFilePath, string errorFilePath)
         {
-            return $"type \"{inputFilePath}\" | {BuildShellCommand("-p --output-format text")} 1>\"{outputFilePath}\" 2>\"{errorFilePath}\"";
+            return $"type \"{inputFilePath}\" | {BuildCliCommand("cli -p --output-format text --permission-mode bypassPermissions")} 1>\"{outputFilePath}\" 2>\"{errorFilePath}\"";
         }
 
         private string BuildDirectCommand(string arguments, string outputFilePath, string errorFilePath)
         {
-            return $"{BuildShellCommand(arguments)} 1>\"{outputFilePath}\" 2>\"{errorFilePath}\"";
+            return $"{BuildCliCommand(arguments)} 1>\"{outputFilePath}\" 2>\"{errorFilePath}\"";
         }
 
-        private string BuildShellCommand(string arguments)
+        private string BuildCliCommand(string arguments)
         {
             string executable = QuoteCommandToken(_executablePath);
-            if (string.IsNullOrWhiteSpace(arguments))
-            {
-                return executable;
-            }
-
-            return $"{executable} {arguments}";
+            return string.IsNullOrWhiteSpace(arguments) ? executable : $"{executable} {arguments}";
         }
 
         private static string QuoteCommandToken(string value)
@@ -316,7 +323,7 @@ namespace CDMClaw.Core.AI
             return new AIAgentResponse
             {
                 Success = false,
-                ErrorMessage = $"退出码 {exitCode}: {detail}"
+                ErrorMessage = $"Exit code {exitCode}: {detail}"
             };
         }
 
@@ -334,29 +341,7 @@ namespace CDMClaw.Core.AI
             }
         }
 
-        private static void CopyFileIfMissing(string sourcePath, string destinationPath)
-        {
-            try
-            {
-                if (!File.Exists(sourcePath) || File.Exists(destinationPath))
-                {
-                    return;
-                }
-
-                string? destinationDirectory = Path.GetDirectoryName(destinationPath);
-                if (!string.IsNullOrWhiteSpace(destinationDirectory))
-                {
-                    Directory.CreateDirectory(destinationDirectory);
-                }
-
-                File.Copy(sourcePath, destinationPath, false);
-            }
-            catch
-            {
-            }
-        }
-
-        private static void CopyDirectoryIfMissing(string sourceDirectory, string destinationDirectory)
+        private static void SyncDirectoryContents(string sourceDirectory, string destinationDirectory)
         {
             try
             {
@@ -365,32 +350,59 @@ namespace CDMClaw.Core.AI
                     return;
                 }
 
-                if (!Directory.Exists(destinationDirectory))
+                Directory.CreateDirectory(destinationDirectory);
+
+                foreach (string directory in Directory.GetDirectories(sourceDirectory))
+                {
+                    string directoryName = Path.GetFileName(directory);
+                    if (!string.IsNullOrWhiteSpace(directoryName))
+                    {
+                        SyncDirectoryContents(directory, Path.Combine(destinationDirectory, directoryName));
+                    }
+                }
+
+                foreach (string file in Directory.GetFiles(sourceDirectory))
+                {
+                    string fileName = Path.GetFileName(file);
+                    if (!string.IsNullOrWhiteSpace(fileName))
+                    {
+                        SyncFile(file, Path.Combine(destinationDirectory, fileName));
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static void SyncFile(string sourcePath, string destinationPath)
+        {
+            try
+            {
+                if (!File.Exists(sourcePath))
+                {
+                    return;
+                }
+
+                var sourceInfo = new FileInfo(sourcePath);
+                if (File.Exists(destinationPath))
+                {
+                    var destinationInfo = new FileInfo(destinationPath);
+                    if (destinationInfo.Length == sourceInfo.Length &&
+                        destinationInfo.LastWriteTimeUtc == sourceInfo.LastWriteTimeUtc)
+                    {
+                        return;
+                    }
+                }
+
+                string? destinationDirectory = Path.GetDirectoryName(destinationPath);
+                if (!string.IsNullOrWhiteSpace(destinationDirectory))
                 {
                     Directory.CreateDirectory(destinationDirectory);
                 }
 
-                foreach (string directory in Directory.GetDirectories(sourceDirectory, "*", SearchOption.AllDirectories))
-                {
-                    string relativePath = Path.GetRelativePath(sourceDirectory, directory);
-                    Directory.CreateDirectory(Path.Combine(destinationDirectory, relativePath));
-                }
-
-                foreach (string file in Directory.GetFiles(sourceDirectory, "*", SearchOption.AllDirectories))
-                {
-                    string relativePath = Path.GetRelativePath(sourceDirectory, file);
-                    string destinationPath = Path.Combine(destinationDirectory, relativePath);
-                    if (!File.Exists(destinationPath))
-                    {
-                        string? destinationPathDirectory = Path.GetDirectoryName(destinationPath);
-                        if (!string.IsNullOrWhiteSpace(destinationPathDirectory))
-                        {
-                            Directory.CreateDirectory(destinationPathDirectory);
-                        }
-
-                        File.Copy(file, destinationPath, false);
-                    }
-                }
+                File.Copy(sourcePath, destinationPath, true);
+                File.SetLastWriteTimeUtc(destinationPath, sourceInfo.LastWriteTimeUtc);
             }
             catch
             {
