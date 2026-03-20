@@ -1,0 +1,823 @@
+﻿/******************************************************************************
+*
+*                            柜台极速AI助手系统(CDMClaw) V1.0
+*
+*           Copyright (C) 2023-2028, SHENZHEN KINGDOM Co., Ltd.
+*
+*                             All Rights Reserved.
+*
+* ===========================================================================
+*
+* 文 件 名：MainForm.cs
+* 模块名称：主窗体
+* 功能说明：CDMClaw应用程序的主窗体，提供任务管理和AI交互功能的用户界面
+* 作    者：AI Assistant
+* 创建日期：2026-03-10
+* 版 本 号：1.0
+* 错 误 号：
+* 修改历史：
+*
+* 修改日期       姓名            内容
+* ---------------------------------------------------------------------------
+* 2026-03-10    AI Assistant     初试版本
+*
+******************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using CDMClaw.Core;
+using CDMClaw.Core.AI;
+using CDMClaw.Core.WeWork;
+
+namespace CDMClaw.Windows
+{
+    /// <summary>
+    /// 配置类
+    /// </summary>
+    public class Configuration
+    {
+        public AgentConfiguration AgentConfig { get; set; } = new AgentConfiguration();
+        public System.Collections.Generic.List<WeWorkConfig>? WeWorkConfigs { get; set; }
+        public string DefaultWeWork { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// 主窗体，提供任务管理和AI交互功能的用户界面
+    /// </summary>
+    public partial class MainForm : Form
+    {
+        private CDMClawApp? _app;
+        private readonly List<TaskInfo> _tasks = new List<TaskInfo>();
+        private readonly List<CancellationTokenSource?> _taskCancellations = new List<CancellationTokenSource?>();
+        private int _selectedTaskIndex = 0;
+
+        /*******************************************************************************
+        * 函数名称：MainForm
+        * 函数描述：主窗体构造函数
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：无
+        ******************************************************************************/
+        public MainForm()
+        {
+            InitializeComponent();
+            InitializeTasks();
+            taskBarControl1.TaskSelected += TaskBarControl1_TaskSelected;
+        }
+
+        /*******************************************************************************
+        * 函数名称：MainForm_Load
+        * 函数描述：窗体加载事件处理
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           sender - 事件发送者
+        *           e - 事件参数
+        * 返回结果：void
+        ******************************************************************************/
+        private async void MainForm_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                UpdateStatus("正在初始化CDMClaw系统...");
+
+                // 加载配置文件
+                var config = LoadConfiguration();
+                if (config == null)
+                {
+                    MessageBox.Show("无法加载配置文件", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // 创建并初始化应用程序实例
+                _app = new CDMClawApp();
+                await _app.InitializeAsync(config.AgentConfig, config.WeWorkConfigs, config.DefaultWeWork, false);
+
+                // 更新Agent下拉列表
+                UpdateAgentComboBoxes();
+
+                UpdateStatus("初始化完成");
+                connectionStatus.Text = "连接状态 - 正在检测连接...";
+
+                // 异步更新连接状态
+                _ = Task.Run(async () =>
+                {
+                    await Task.Delay(500);
+                    await UpdateConnectionStatusAsync();
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"初始化失败: {ex.Message}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                UpdateStatus("初始化失败");
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：LoadConfiguration
+        * 函数描述：从配置文件加载配置
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：Configuration? - 配置对象
+        ******************************************************************************/
+        private Configuration? LoadConfiguration()
+        {
+            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cdmclaw.json");
+            if (!File.Exists(configPath))
+            {
+                configPath = "cdmclaw.json";
+            }
+
+            if (!File.Exists(configPath))
+            {
+                return null;
+            }
+
+            string json = File.ReadAllText(configPath);
+            return System.Text.Json.JsonSerializer.Deserialize<Configuration>(json);
+        }
+
+        /*******************************************************************************
+        * 函数名称：UpdateAgentComboBoxes
+        * 函数描述：更新任务面板中的Agent选择下拉框
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void UpdateAgentComboBoxes()
+        {
+            if (_app == null) return;
+
+            taskAgentComboBox.Items.Clear();
+            foreach (var agent in _app.AgentManager.GetAllAgents())
+            {
+                taskAgentComboBox.Items.Add(agent.Name);
+            }
+
+            if (taskAgentComboBox.Items.Count > 0)
+            {
+                string? currentAgent = _tasks.Count > _selectedTaskIndex ? _tasks[_selectedTaskIndex].AgentName : null;
+                if (!string.IsNullOrEmpty(currentAgent) && taskAgentComboBox.Items.Contains(currentAgent))
+                {
+                    taskAgentComboBox.SelectedItem = currentAgent;
+                }
+                else
+                {
+                    taskAgentComboBox.SelectedIndex = 0;
+                    if (_tasks.Count > _selectedTaskIndex)
+                    {
+                        _tasks[_selectedTaskIndex].AgentName = taskAgentComboBox.Text;
+                    }
+                }
+
+                foreach (var task in _tasks)
+                {
+                    if (string.IsNullOrEmpty(task.AgentName))
+                    {
+                        task.AgentName = taskAgentComboBox.Items[0]!.ToString() ?? string.Empty;
+                    }
+                }
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：UpdateConnectionStatusAsync
+        * 函数描述：异步测试所有Agent的连接状态
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：Task - 异步任务
+        ******************************************************************************/
+        private async Task UpdateConnectionStatusAsync()
+        {
+            try
+            {
+                if (_app == null) return;
+
+                // AI 2026-03-11: 使用Task.Run将耗时操作放到后台线程执行
+                var results = await Task.Run(async () =>
+                    await _app.AgentManager.TestAllConnectionsAsync());
+
+                var status = new System.Collections.Generic.List<string>();
+
+                foreach (var kvp in results)
+                {
+                    status.Add($"{kvp.Key}: {(kvp.Value ? "已连接" : "未连接")}");
+                }
+
+                RunOnUi(() =>
+                {
+                    connectionStatus.Text = string.Join(" | ", status);
+                });
+            }
+            catch (Exception ex)
+            {
+                RunOnUi(() =>
+                {
+                    connectionStatus.Text = $"获取连接状态失败: {ex.Message}";
+                });
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：UpdateStatus
+        * 函数描述：更新状态栏文本
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           status - 状态文本
+        * 返回结果：void
+        ******************************************************************************/
+        private void UpdateStatus(string status)
+        {
+            statusLabel.Text = status;
+        }
+
+        private void InitializeTasks()
+        {
+            _tasks.Clear();
+            _taskCancellations.Clear();
+            taskBarControl1.ClearAllTasks();
+            _selectedTaskIndex = 0;
+            ClearTaskDetails();
+        }
+
+        /*******************************************************************************
+        * 函数名称：ClearTaskDetails
+        * 函数描述：清空任务详情显示
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        *******************************************************************************/
+        private void ClearTaskDetails()
+        {
+            taskNameTextBox.Text = string.Empty;
+            taskDescriptionTextBox.Text = string.Empty;
+            resultConsole.ClearConsole();
+            logTextBox.Text = string.Empty;
+            
+            if (taskAgentComboBox.Items.Count > 0)
+            {
+                taskAgentComboBox.SelectedIndex = 0;
+            }
+        }
+
+        private void TaskBarControl1_TaskSelected(object? sender, EventArgs e)
+        {
+            SaveCurrentTaskFromUI();
+            _selectedTaskIndex = taskBarControl1.SelectedTaskIndex;
+            UpdateTaskDetails();
+        }
+
+        /*******************************************************************************
+        * 函数名称：SaveCurrentTaskFromUI
+        * 函数描述：保存当前UI中的任务信息到数据模型
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void SaveCurrentTaskFromUI()
+        {
+            // 如果没有任务，直接返回
+            if (_tasks.Count == 0 || _selectedTaskIndex < 0 || _selectedTaskIndex >= _tasks.Count) return;
+
+            var task = _tasks[_selectedTaskIndex];
+            task.Name = taskNameTextBox.Text;
+            task.Description = taskDescriptionTextBox.Text;
+            task.AgentName = taskAgentComboBox.Text;
+            taskBarControl1.UpdateTaskName(_selectedTaskIndex, task.Name);
+        }
+
+        private void UpdateTaskDetails()
+        {
+            // 如果没有任务，清空显示
+            if (_tasks.Count == 0 || _selectedTaskIndex < 0 || _selectedTaskIndex >= _tasks.Count)
+            {
+                ClearTaskDetails();
+                return;
+            }
+
+            var task = _tasks[_selectedTaskIndex];
+            taskNameTextBox.Text = task.Name;
+            taskDescriptionTextBox.Text = task.Description;
+
+            if (taskAgentComboBox.Items.Count > 0)
+            {
+                if (!string.IsNullOrEmpty(task.AgentName) && taskAgentComboBox.Items.Contains(task.AgentName))
+                {
+                    taskAgentComboBox.SelectedItem = task.AgentName;
+                }
+                else
+                {
+                    taskAgentComboBox.SelectedIndex = 0;
+                    task.AgentName = taskAgentComboBox.Text;
+                }
+            }
+
+            resultConsole.ClearConsole();
+            if (!string.IsNullOrEmpty(task.Result))
+            {
+                resultConsole.WriteLine(task.Result);
+            }
+            logTextBox.Text = string.Join(Environment.NewLine, task.Logs);
+            UpdateStatusDisplay(task);
+        }
+
+        private void UpdateStatusDisplay(TaskInfo task)
+        {
+            switch (task.Status)
+            {
+                case TaskAIStatus.Pending:
+                    statusLabel2.Text = "Pending";
+                    statusLabel2.ForeColor = System.Drawing.Color.Gray;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 0;
+                    break;
+                case TaskAIStatus.Running:
+                    statusLabel2.Text = "Running";
+                    statusLabel2.ForeColor = System.Drawing.Color.Blue;
+                    executeButton.Enabled = false;
+                    stopButton.Enabled = true;
+                    progressBar.Style = ProgressBarStyle.Marquee;
+                    break;
+                case TaskAIStatus.Completed:
+                    statusLabel2.Text = "Completed";
+                    statusLabel2.ForeColor = System.Drawing.Color.Green;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 100;
+                    break;
+                case TaskAIStatus.Cancelled:
+                    statusLabel2.Text = "Cancelled";
+                    statusLabel2.ForeColor = System.Drawing.Color.Orange;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 0;
+                    break;
+                case TaskAIStatus.Failed:
+                    statusLabel2.Text = "Failed";
+                    statusLabel2.ForeColor = System.Drawing.Color.Red;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 0;
+                    break;
+            }
+        }
+
+        private void AppendLog(TaskInfo task, string message)
+        {
+            string entry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}";
+            task.Logs.Add(entry);
+
+            RunOnUi(() =>
+            {
+                if (_tasks.Count > _selectedTaskIndex && ReferenceEquals(task, _tasks[_selectedTaskIndex]))
+                {
+                    logTextBox.AppendText(entry + Environment.NewLine);
+                    logTextBox.ScrollToCaret();
+                }
+            });
+        }
+
+        private void RunOnUi(Action action)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke(action);
+            }
+            else
+            {
+                action();
+            }
+        }
+
+        private void ExecuteSelectedTask()
+        {
+            SaveCurrentTaskFromUI();
+            _ = ExecuteTaskAsync(_selectedTaskIndex);
+        }
+
+        private void StopSelectedTask()
+        {
+            CancelTask(_selectedTaskIndex);
+        }
+
+        private void CancelTask(int index)
+        {
+            if (index < 0 || index >= _tasks.Count) return;
+
+            _taskCancellations[index]?.Cancel();
+
+            var task = _tasks[index];
+            if (task.Status == TaskAIStatus.Running)
+            {
+                task.Status = TaskAIStatus.Cancelled;
+                AppendLog(task, "Task cancelled");
+                RunOnUi(() =>
+                {
+                    if (index == _selectedTaskIndex)
+                    {
+                        UpdateStatusDisplay(task);
+                    }
+                });
+            }
+        }
+
+        private async Task ExecuteTaskAsync(int index)
+        {
+            if (_app == null) return;
+            if (index < 0 || index >= _tasks.Count) return;
+
+            var task = _tasks[index];
+            if (task.Status == TaskAIStatus.Running) return;
+
+            if (index == _selectedTaskIndex)
+            {
+                SaveCurrentTaskFromUI();
+            }
+
+            _taskCancellations[index]?.Dispose();
+            var cts = new CancellationTokenSource();
+            _taskCancellations[index] = cts;
+
+            task.Status = TaskAIStatus.Running;
+            task.StartTime = DateTime.Now;
+            task.EndTime = null;
+            task.Result = string.Empty;
+            task.Logs.Clear();
+
+            RunOnUi(() =>
+            {
+                if (index == _selectedTaskIndex)
+                {
+                    resultConsole.ClearConsole();
+                    logTextBox.Text = string.Empty;
+                    UpdateStatusDisplay(task);
+                }
+            });
+
+            AppendLog(task, $"Task started: {task.Name}");
+            if (!string.IsNullOrEmpty(task.AgentName))
+            {
+                AppendLog(task, $"Agent: {task.AgentName}");
+            }
+
+            try
+            {
+                // AI 2026-03-11: 使用Task.Run将耗时操作放到后台线程执行，避免阻塞UI
+                string result = await Task.Run(async () =>
+                {
+                    return string.IsNullOrEmpty(task.AgentName)
+                        ? await _app.ProcessQueryAsync(task.Description)
+                        : await _app.ProcessQueryAsync(task.Description, task.AgentName);
+                });
+
+                if (cts.IsCancellationRequested)
+                {
+                    SetCancelledAfterRun(index);
+                    return;
+                }
+
+                task.Result = result;
+                task.Status = TaskAIStatus.Completed;
+                task.EndTime = DateTime.Now;
+                AppendLog(task, "Task completed");
+
+                RunOnUi(() =>
+                {
+                    if (index == _selectedTaskIndex)
+                    {
+                        resultConsole.WriteLine(result);
+                        UpdateStatusDisplay(task);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                if (cts.IsCancellationRequested)
+                {
+                    SetCancelledAfterRun(index);
+                    return;
+                }
+
+                task.Status = TaskAIStatus.Failed;
+                AppendLog(task, $"Task failed: {ex.Message}");
+                RunOnUi(() =>
+                {
+                    if (index == _selectedTaskIndex)
+                    {
+                        UpdateStatusDisplay(task);
+                    }
+                });
+            }
+        }
+
+        private void SetCancelledAfterRun(int index)
+        {
+            if (index < 0 || index >= _tasks.Count) return;
+
+            var task = _tasks[index];
+            task.Status = TaskAIStatus.Cancelled;
+            AppendLog(task, "Task cancelled");
+
+            RunOnUi(() =>
+            {
+                if (index == _selectedTaskIndex)
+                {
+                    UpdateStatusDisplay(task);
+                }
+            });
+        }
+
+        // ==================== 菜单项事件处理 ====================
+
+        private void NewTaskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CreateNewTask();
+        }
+
+        private void ExitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void AgentSettingsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowAgentSettings();
+        }
+
+        private void RefreshToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            RefreshAll();
+        }
+
+        private void AboutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowAbout();
+        }
+
+        private void TaskListToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // TODO: 任务列表 - 待实现
+        }
+
+        private void EditTaskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // 编辑任务 - 待实现
+        }
+
+        // ==================== 工具栏按钮事件 ====================
+
+        private void NewTaskButton_Click(object sender, EventArgs e)
+        {
+            CreateNewTask();
+        }
+
+        private void RefreshButton_Click(object sender, EventArgs e)
+        {
+            RefreshAll();
+        }
+
+        private void AgentSettingsButton_Click(object sender, EventArgs e)
+        {
+            ShowAgentSettings();
+        }
+
+        private void ExecuteAllButton_Click(object sender, EventArgs e)
+        {
+            ExecuteAllTasks();
+        }
+
+        private void StopAllButton_Click(object sender, EventArgs e)
+        {
+            StopAllTasks();
+        }
+
+        private void ExecuteButton_Click(object sender, EventArgs e)
+        {
+            ExecuteSelectedTask();
+        }
+
+        private void StopButton_Click(object sender, EventArgs e)
+        {
+            StopSelectedTask();
+        }
+
+        // ==================== 业务逻辑方法 ====================
+
+        /*******************************************************************************
+        * 函数名称：CreateNewTask
+        * 函数描述：创建新任务，动态添加到任务列表
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void CreateNewTask()
+        {
+            // 检查是否已达到最大任务数
+            if (_tasks.Count >= 4)
+            {
+                MessageBox.Show("已达到最大任务数量(4个)，请先执行或删除现有任务", "提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 创建新任务
+            var task = new TaskInfo
+            {
+                Name = $"新任务 {_tasks.Count + 1}",
+                Description = string.Empty,
+                Status = TaskAIStatus.Pending,
+                CreatedTime = DateTime.Now,
+                AgentName = taskAgentComboBox.Items.Count > 0 ? taskAgentComboBox.Items[0]!.ToString() ?? string.Empty : string.Empty
+            };
+
+            _tasks.Add(task);
+            _taskCancellations.Add(null);
+
+            // 更新任务栏显示
+            int newIndex = _tasks.Count - 1;
+            taskBarControl1.SetTaskCount(_tasks.Count);
+            taskBarControl1.UpdateTaskName(newIndex, task.Name);
+            taskBarControl1.SelectTask(newIndex);
+
+            UpdateStatus($"已创建新任务，当前共 {_tasks.Count} 个任务");
+        }
+
+        /*******************************************************************************
+        * 函数名称：ExecuteAllTasks
+        * 函数描述：执行所有任务
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void ExecuteAllTasks()
+        {
+            SaveCurrentTaskFromUI();
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                _ = ExecuteTaskAsync(i);
+            }
+            UpdateStatus("Running all tasks...");
+        }
+
+        /*******************************************************************************
+        * 函数名称：StopAllTasks
+        * 函数描述：停止所有任务
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void StopAllTasks()
+        {
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                CancelTask(i);
+            }
+            UpdateStatus("Stopped all tasks");
+        }
+
+        /*******************************************************************************
+        * 函数名称：RefreshAll
+        * 函数描述：刷新所有状态
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void RefreshAll()
+        {
+            UpdateStatus("正在检测连接状态...");
+            // AI 2026-03-11: 使用Task.Run将耗时操作放到后台线程执行，避免阻塞UI
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await UpdateConnectionStatusAsync();
+                    RunOnUi(() => UpdateStatus("刷新完成"));
+                }
+                catch (Exception ex)
+                {
+                    RunOnUi(() => UpdateStatus($"刷新失败: {ex.Message}"));
+                }
+            });
+        }
+
+        /*******************************************************************************
+        * 函数名称：ShowAgentSettings
+        * 函数描述：显示Agent配置对话框
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void ShowAgentSettings()
+        {
+            if (_app == null)
+            {
+                MessageBox.Show("系统未初始化", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                var agentConfig = LoadAgentConfiguration();
+                using (var dialog = new AgentSettingsDialog(agentConfig))
+                {
+                    if (dialog.ShowDialog() == DialogResult.OK)
+                    {
+                        var newConfig = LoadAgentConfiguration();
+                        if (newConfig != null)
+                        {
+                            _app.AgentManager.LoadFromConfiguration(newConfig);
+                            UpdateAgentComboBoxes();
+                            connectionStatus.Text = "Agent配置已更新";
+                            UpdateStatus("Agent配置已更新");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"打开Agent配置失败: {ex.Message}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：LoadAgentConfiguration
+        * 函数描述：从配置文件加载Agent配置
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：AgentConfiguration? - Agent配置对象
+        ******************************************************************************/
+        private AgentConfiguration? LoadAgentConfiguration()
+        {
+            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cdmclaw.json");
+            if (!File.Exists(configPath))
+            {
+                configPath = "cdmclaw.json";
+            }
+
+            if (!File.Exists(configPath))
+            {
+                return null;
+            }
+
+            string json = File.ReadAllText(configPath);
+            return System.Text.Json.JsonSerializer.Deserialize<Configuration>(json)?.AgentConfig;
+        }
+
+        /*******************************************************************************
+        * 函数名称：ShowAbout
+        * 函数描述：显示关于对话框
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void ShowAbout()
+        {
+            MessageBox.Show(
+                "CDMClaw - 柜台极速AI助手系统 V1.0\n\n" +
+                "Copyright (C) 2023-2028\n" +
+                "SHENZHEN KINGDOM Co., Ltd.\n\n" +
+                "主窗体，提供任务管理和AI交互功能的用户界面",
+                "关于",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        /*******************************************************************************
+        * 函数名称：MainForm_FormClosing
+        * 函数描述：窗体关闭事件处理
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           sender - 事件发送者
+        *           e - 事件参数
+        * 返回结果：void
+        ******************************************************************************/
+        private void MainForm_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            // 停止所有任务
+            StopAllTasks();
+        }
+    }
+}

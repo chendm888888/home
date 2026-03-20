@@ -1,0 +1,10 @@
+---
+description: 
+alwaysApply: true
+enabled: true
+updatedAt: 2026-02-03T01:42:31.508Z
+provider: 
+---
+
+如果检测到指针风险，那么需要使用DM::操作进行规避，如果没有DM::,需要采用IsNullP进行处理。
+类似CMatchDM::Get***()操作能够有效规避指针风险，但是如果没有类似CMatchDM::Get***()操作，则需要使用IsNullP进行处理。

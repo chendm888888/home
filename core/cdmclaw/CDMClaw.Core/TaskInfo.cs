@@ -85,6 +85,10 @@ namespace CDMClaw.Core
 
         public string ProductId { get; set; } = string.Empty;
 
+        public string DeveloperName { get; set; } = string.Empty;
+
+        public string RequirementStatus { get; set; } = string.Empty;
+
         /// <summary>
         /// 任务状态
         /// </summary>

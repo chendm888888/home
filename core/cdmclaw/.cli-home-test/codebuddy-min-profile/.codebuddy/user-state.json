@@ -1,0 +1,13 @@
+{
+  "numStartups": 1,
+  "memoryUsageCount": 0,
+  "promptQueueUseCount": 0,
+  "sessionsSinceLastTip": 1,
+  "tipShowHistory": {
+    "new-user-warmup": {
+      "count": 1,
+      "lastShown": 1773742338172
+    }
+  },
+  "lastTipShown": "new-user-warmup"
+}

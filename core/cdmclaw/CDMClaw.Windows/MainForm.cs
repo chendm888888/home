@@ -44,6 +44,10 @@ namespace CDMClaw.Windows
     {
         public Label? TaskNameLabel { get; set; }
         public TextBox? TaskNameTextBox { get; set; }
+        public Label? DeveloperLabel { get; set; }
+        public TextBox? DeveloperTextBox { get; set; }
+        public Label? RequirementStatusLabel { get; set; }
+        public TextBox? RequirementStatusTextBox { get; set; }
         public Label? AgentLabel { get; set; }
         public ComboBox? TaskAgentComboBox { get; set; }
         public Label? DescriptionLabel { get; set; }
@@ -78,10 +82,12 @@ namespace CDMClaw.Windows
         private const int TaskGridUuidColumnIndex = 0;
         private const int TaskGridRequirementIdColumnIndex = 1;
         private const int TaskGridProductIdColumnIndex = 2;
-        private const int TaskGridDescriptionColumnIndex = 3;
-        private const int TaskGridDetailColumnIndex = 4;
-        private const int TaskGridStatusColumnIndex = 5;
-        private const int TaskGridRequirementTimeColumnIndex = 6;
+        private const int TaskGridDeveloperColumnIndex = 3;
+        private const int TaskGridRequirementStatusColumnIndex = 4;
+        private const int TaskGridDescriptionColumnIndex = 5;
+        private const int TaskGridDetailColumnIndex = 6;
+        private const int TaskGridStatusColumnIndex = 7;
+        private const int TaskGridRequirementTimeColumnIndex = 8;
 
         /*******************************************************************************
         * 函数名称：MainForm
@@ -94,6 +100,7 @@ namespace CDMClaw.Windows
         public MainForm()
         {
             InitializeComponent();
+            ConfigureTaskGridColumns();
             ApplyInitialSplitLayout();
             InitializeTasks();
             taskGridView.SelectionChanged += TaskGridView_SelectionChanged;
@@ -103,6 +110,32 @@ namespace CDMClaw.Windows
         private void TaskContentTabControl_SelectedIndexChanged(object? sender, EventArgs e)
         {
             UpdateTaskDetails();
+        }
+
+        private void ConfigureTaskGridColumns()
+        {
+            ConfigureTaskGridColumn("uuidColumn", "UUID", 16F, 110);
+            ConfigureTaskGridColumn("requirementIdColumn", "需求ID", 12F, 90);
+            ConfigureTaskGridColumn("productIdColumn", "产品ID", 10F, 90);
+            ConfigureTaskGridColumn("developerColumn", "开发人员", 12F, 100);
+            ConfigureTaskGridColumn("requirementStatusColumn", "需求状态", 10F, 90);
+            ConfigureTaskGridColumn("descriptionColumn", "任务描述", 24F, 180);
+            ConfigureTaskGridColumn("detailColumn", "任务详情", 18F, 160);
+            ConfigureTaskGridColumn("statusColumn", "执行状态", 8F, 85);
+            ConfigureTaskGridColumn("requirementTimeColumn", "需求时间", 10F, 120);
+        }
+
+        private void ConfigureTaskGridColumn(string columnName, string headerText, float fillWeight, int minimumWidth)
+        {
+            if (!taskGridView.Columns.Contains(columnName))
+            {
+                return;
+            }
+
+            var column = taskGridView.Columns[columnName];
+            column.HeaderText = headerText;
+            column.FillWeight = fillWeight;
+            column.MinimumWidth = minimumWidth;
         }
 
         /*******************************************************************************
@@ -235,6 +268,10 @@ namespace CDMClaw.Windows
                 // 将控件添加到TabPage
                 if (controls.TaskNameLabel != null) tabPage.Controls.Add(controls.TaskNameLabel);
                 if (controls.TaskNameTextBox != null) tabPage.Controls.Add(controls.TaskNameTextBox);
+                if (controls.DeveloperLabel != null) tabPage.Controls.Add(controls.DeveloperLabel);
+                if (controls.DeveloperTextBox != null) tabPage.Controls.Add(controls.DeveloperTextBox);
+                if (controls.RequirementStatusLabel != null) tabPage.Controls.Add(controls.RequirementStatusLabel);
+                if (controls.RequirementStatusTextBox != null) tabPage.Controls.Add(controls.RequirementStatusTextBox);
                 if (controls.AgentLabel != null) tabPage.Controls.Add(controls.AgentLabel);
                 if (controls.TaskAgentComboBox != null) tabPage.Controls.Add(controls.TaskAgentComboBox);
                 if (controls.DescriptionLabel != null) tabPage.Controls.Add(controls.DescriptionLabel);
@@ -256,6 +293,8 @@ namespace CDMClaw.Windows
                     int availableWidth = Math.Max(200, tabPage.ClientSize.Width - baseX - margin);
 
                     if (controls.TaskNameTextBox != null) controls.TaskNameTextBox.Width = availableWidth;
+                    if (controls.DeveloperTextBox != null) controls.DeveloperTextBox.Width = availableWidth;
+                    if (controls.RequirementStatusTextBox != null) controls.RequirementStatusTextBox.Width = availableWidth;
                     if (controls.TaskAgentComboBox != null) controls.TaskAgentComboBox.Width = availableWidth;
                     if (controls.TaskDescriptionTextBox != null) controls.TaskDescriptionTextBox.Width = availableWidth;
 
@@ -334,14 +373,52 @@ namespace CDMClaw.Windows
             controls.TaskNameTextBox.Size = new System.Drawing.Size(760, 27);
             controls.TaskNameTextBox.TabIndex = 1;
 
+            // 开发人员标签
+            controls.DeveloperLabel = new Label();
+            controls.DeveloperLabel.AutoSize = true;
+            controls.DeveloperLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 11F, System.Drawing.FontStyle.Bold);
+            controls.DeveloperLabel.Location = new System.Drawing.Point(20, 55);
+            controls.DeveloperLabel.Name = $"developerLabel_{agentType}";
+            controls.DeveloperLabel.Size = new System.Drawing.Size(72, 19);
+            controls.DeveloperLabel.TabIndex = 2;
+            controls.DeveloperLabel.Text = "开发人员";
+
+            // 开发人员文本框
+            controls.DeveloperTextBox = new TextBox();
+            controls.DeveloperTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            controls.DeveloperTextBox.Location = new System.Drawing.Point(100, 50);
+            controls.DeveloperTextBox.Name = $"developerTextBox_{agentType}";
+            controls.DeveloperTextBox.ReadOnly = true;
+            controls.DeveloperTextBox.Size = new System.Drawing.Size(760, 27);
+            controls.DeveloperTextBox.TabIndex = 3;
+
+            // 需求状态标签
+            controls.RequirementStatusLabel = new Label();
+            controls.RequirementStatusLabel.AutoSize = true;
+            controls.RequirementStatusLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 11F, System.Drawing.FontStyle.Bold);
+            controls.RequirementStatusLabel.Location = new System.Drawing.Point(20, 90);
+            controls.RequirementStatusLabel.Name = $"requirementStatusLabel_{agentType}";
+            controls.RequirementStatusLabel.Size = new System.Drawing.Size(72, 19);
+            controls.RequirementStatusLabel.TabIndex = 4;
+            controls.RequirementStatusLabel.Text = "需求状态";
+
+            // 需求状态文本框
+            controls.RequirementStatusTextBox = new TextBox();
+            controls.RequirementStatusTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            controls.RequirementStatusTextBox.Location = new System.Drawing.Point(100, 85);
+            controls.RequirementStatusTextBox.Name = $"requirementStatusTextBox_{agentType}";
+            controls.RequirementStatusTextBox.ReadOnly = true;
+            controls.RequirementStatusTextBox.Size = new System.Drawing.Size(760, 27);
+            controls.RequirementStatusTextBox.TabIndex = 5;
+
             // Agent标签
             controls.AgentLabel = new Label();
             controls.AgentLabel.AutoSize = true;
             controls.AgentLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 11F, System.Drawing.FontStyle.Bold);
-            controls.AgentLabel.Location = new System.Drawing.Point(20, 55);
+            controls.AgentLabel.Location = new System.Drawing.Point(20, 125);
             controls.AgentLabel.Name = $"agentLabel_{agentType}";
             controls.AgentLabel.Size = new System.Drawing.Size(36, 19);
-            controls.AgentLabel.TabIndex = 2;
+            controls.AgentLabel.TabIndex = 6;
             controls.AgentLabel.Text = "Agent";
 
             // Agent选择下拉框
@@ -349,10 +426,10 @@ namespace CDMClaw.Windows
             controls.TaskAgentComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             controls.TaskAgentComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             controls.TaskAgentComboBox.FormattingEnabled = true;
-            controls.TaskAgentComboBox.Location = new System.Drawing.Point(100, 50);
+            controls.TaskAgentComboBox.Location = new System.Drawing.Point(100, 120);
             controls.TaskAgentComboBox.Name = $"taskAgentComboBox_{agentType}";
             controls.TaskAgentComboBox.Size = new System.Drawing.Size(760, 28);
-            controls.TaskAgentComboBox.TabIndex = 3;
+            controls.TaskAgentComboBox.TabIndex = 7;
             foreach (var agent in agents)
             {
                 controls.TaskAgentComboBox.Items.Add(agent.Name);
@@ -366,29 +443,29 @@ namespace CDMClaw.Windows
             controls.DescriptionLabel = new Label();
             controls.DescriptionLabel.AutoSize = true;
             controls.DescriptionLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 11F, System.Drawing.FontStyle.Bold);
-            controls.DescriptionLabel.Location = new System.Drawing.Point(20, 90);
+            controls.DescriptionLabel.Location = new System.Drawing.Point(20, 160);
             controls.DescriptionLabel.Name = $"descriptionLabel_{agentType}";
             controls.DescriptionLabel.Size = new System.Drawing.Size(72, 19);
-            controls.DescriptionLabel.TabIndex = 4;
+            controls.DescriptionLabel.TabIndex = 8;
             controls.DescriptionLabel.Text = "任务描述";
 
             // 任务描述文本框
             controls.TaskDescriptionTextBox = new TextBox();
             controls.TaskDescriptionTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            controls.TaskDescriptionTextBox.Location = new System.Drawing.Point(100, 85);
+            controls.TaskDescriptionTextBox.Location = new System.Drawing.Point(100, 155);
             controls.TaskDescriptionTextBox.Multiline = true;
             controls.TaskDescriptionTextBox.Name = $"taskDescriptionTextBox_{agentType}";
             controls.TaskDescriptionTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             controls.TaskDescriptionTextBox.Size = new System.Drawing.Size(760, 120);
-            controls.TaskDescriptionTextBox.TabIndex = 5;
+            controls.TaskDescriptionTextBox.TabIndex = 9;
 
             // 执行按钮（左上角显示）
             controls.ExecuteButton = new Button();
             controls.ExecuteButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-            controls.ExecuteButton.Location = new System.Drawing.Point(20, 215);
+            controls.ExecuteButton.Location = new System.Drawing.Point(20, 285);
             controls.ExecuteButton.Name = $"executeButton_{agentType}";
             controls.ExecuteButton.Size = new System.Drawing.Size(75, 30);
-            controls.ExecuteButton.TabIndex = 6;
+            controls.ExecuteButton.TabIndex = 10;
             controls.ExecuteButton.Text = "执行";
             controls.ExecuteButton.UseVisualStyleBackColor = true;
             controls.ExecuteButton.Click += (sender, e) => ExecuteSelectedTask();
@@ -396,10 +473,10 @@ namespace CDMClaw.Windows
             // 停止按钮（紧邻执行按钮）
             controls.StopButton = new Button();
             controls.StopButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
-            controls.StopButton.Location = new System.Drawing.Point(105, 215);
+            controls.StopButton.Location = new System.Drawing.Point(105, 285);
             controls.StopButton.Name = $"stopButton_{agentType}";
             controls.StopButton.Size = new System.Drawing.Size(75, 30);
-            controls.StopButton.TabIndex = 7;
+            controls.StopButton.TabIndex = 11;
             controls.StopButton.Text = "停止";
             controls.StopButton.UseVisualStyleBackColor = true;
             controls.StopButton.Click += (sender, e) => StopSelectedTask();
@@ -408,60 +485,60 @@ namespace CDMClaw.Windows
             controls.ResultLabel = new Label();
             controls.ResultLabel.AutoSize = true;
             controls.ResultLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 11F, System.Drawing.FontStyle.Bold);
-            controls.ResultLabel.Location = new System.Drawing.Point(20, 260);
+            controls.ResultLabel.Location = new System.Drawing.Point(20, 330);
             controls.ResultLabel.Name = $"resultLabel_{agentType}";
             controls.ResultLabel.Size = new System.Drawing.Size(72, 19);
-            controls.ResultLabel.TabIndex = 8;
+            controls.ResultLabel.TabIndex = 12;
             controls.ResultLabel.Text = "执行结果";
 
             // 结果控制台
             controls.ResultConsole = new ConsoleControl();
             controls.ResultConsole.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            controls.ResultConsole.Location = new System.Drawing.Point(20, 285);
+            controls.ResultConsole.Location = new System.Drawing.Point(20, 355);
             controls.ResultConsole.Name = $"resultConsole_{agentType}";
-            controls.ResultConsole.Size = new System.Drawing.Size(956, 150);
-            controls.ResultConsole.TabIndex = 9;
+            controls.ResultConsole.Size = new System.Drawing.Size(956, 120);
+            controls.ResultConsole.TabIndex = 13;
 
             // 日志标签
             controls.LogLabel = new Label();
             controls.LogLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             controls.LogLabel.AutoSize = true;
             controls.LogLabel.Font = new System.Drawing.Font("Microsoft YaHei UI", 11F, System.Drawing.FontStyle.Bold);
-            controls.LogLabel.Location = new System.Drawing.Point(20, 445);
+            controls.LogLabel.Location = new System.Drawing.Point(20, 485);
             controls.LogLabel.Name = $"logLabel_{agentType}";
             controls.LogLabel.Size = new System.Drawing.Size(36, 19);
-            controls.LogLabel.TabIndex = 10;
+            controls.LogLabel.TabIndex = 14;
             controls.LogLabel.Text = "日志";
 
             // 日志文本框
             controls.LogTextBox = new TextBox();
             controls.LogTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right) | System.Windows.Forms.AnchorStyles.Top)));
-            controls.LogTextBox.Location = new System.Drawing.Point(20, 470);
+            controls.LogTextBox.Location = new System.Drawing.Point(20, 510);
             controls.LogTextBox.Multiline = true;
             controls.LogTextBox.Name = $"logTextBox_{agentType}";
             controls.LogTextBox.ReadOnly = true;
             controls.LogTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            controls.LogTextBox.Size = new System.Drawing.Size(956, 120);
-            controls.LogTextBox.TabIndex = 11;
+            controls.LogTextBox.Size = new System.Drawing.Size(956, 90);
+            controls.LogTextBox.TabIndex = 15;
 
 
             // 状态标签
             controls.StatusLabel2 = new Label();
             controls.StatusLabel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             controls.StatusLabel2.AutoSize = true;
-            controls.StatusLabel2.Location = new System.Drawing.Point(20, 600);
+            controls.StatusLabel2.Location = new System.Drawing.Point(20, 610);
             controls.StatusLabel2.Name = $"statusLabel2_{agentType}";
             controls.StatusLabel2.Size = new System.Drawing.Size(47, 17);
-            controls.StatusLabel2.TabIndex = 12;
+            controls.StatusLabel2.TabIndex = 16;
             controls.StatusLabel2.Text = "就绪";
 
             // 进度条（位于执行/停止按钮右侧）
             controls.ProgressBar = new ProgressBar();
             controls.ProgressBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            controls.ProgressBar.Location = new System.Drawing.Point(190, 215);
+            controls.ProgressBar.Location = new System.Drawing.Point(190, 285);
             controls.ProgressBar.Name = $"progressBar_{agentType}";
             controls.ProgressBar.Size = new System.Drawing.Size(650, 23);
-            controls.ProgressBar.TabIndex = 13;
+            controls.ProgressBar.TabIndex = 17;
 
             return controls;
         }
@@ -732,6 +809,16 @@ namespace CDMClaw.Windows
             return !string.IsNullOrWhiteSpace(task.RequirementId) ? task.RequirementId : task.Name;
         }
 
+        private string GetTaskDeveloperName(TaskInfo task)
+        {
+            return task.DeveloperName ?? string.Empty;
+        }
+
+        private string GetTaskRequirementStatus(TaskInfo task)
+        {
+            return task.RequirementStatus ?? string.Empty;
+        }
+
         private string GetTaskSummary(TaskInfo task)
         {
             string summary = !string.IsNullOrWhiteSpace(task.SummaryText)
@@ -796,6 +883,8 @@ namespace CDMClaw.Windows
                     task.Id,
                     GetTaskRequirementId(task),
                     task.ProductId,
+                    GetTaskDeveloperName(task),
+                    GetTaskRequirementStatus(task),
                     GetTaskSummary(task),
                     GetTaskDetail(task),
                     task.Status.ToString(),
@@ -817,6 +906,8 @@ namespace CDMClaw.Windows
             row.Cells[TaskGridUuidColumnIndex].Value = task.Id;
             row.Cells[TaskGridRequirementIdColumnIndex].Value = GetTaskRequirementId(task);
             row.Cells[TaskGridProductIdColumnIndex].Value = task.ProductId;
+            row.Cells[TaskGridDeveloperColumnIndex].Value = GetTaskDeveloperName(task);
+            row.Cells[TaskGridRequirementStatusColumnIndex].Value = GetTaskRequirementStatus(task);
             row.Cells[TaskGridDescriptionColumnIndex].Value = GetTaskSummary(task);
             row.Cells[TaskGridDetailColumnIndex].Value = GetTaskDetail(task);
             row.Cells[TaskGridStatusColumnIndex].Value = task.Status.ToString();
@@ -861,6 +952,10 @@ namespace CDMClaw.Windows
 
             if (controls.TaskNameTextBox != null)
                 controls.TaskNameTextBox.Text = string.Empty;
+            if (controls.DeveloperTextBox != null)
+                controls.DeveloperTextBox.Text = string.Empty;
+            if (controls.RequirementStatusTextBox != null)
+                controls.RequirementStatusTextBox.Text = string.Empty;
             if (controls.TaskDescriptionTextBox != null)
                 controls.TaskDescriptionTextBox.Text = string.Empty;
             if (controls.ResultConsole != null)
@@ -968,6 +1063,10 @@ namespace CDMClaw.Windows
 
             if (controls.TaskNameTextBox != null)
                 controls.TaskNameTextBox.Text = task.Name;
+            if (controls.DeveloperTextBox != null)
+                controls.DeveloperTextBox.Text = GetTaskDeveloperName(task);
+            if (controls.RequirementStatusTextBox != null)
+                controls.RequirementStatusTextBox.Text = GetTaskRequirementStatus(task);
             if (controls.TaskDescriptionTextBox != null)
                 controls.TaskDescriptionTextBox.Text = task.Description;
 
@@ -1749,6 +1848,14 @@ namespace CDMClaw.Windows
                 if (!string.IsNullOrWhiteSpace(t.ProductId))
                 {
                     context.AppendLine($"  产品ID: {t.ProductId}");
+                }
+                if (!string.IsNullOrWhiteSpace(t.DeveloperName))
+                {
+                    context.AppendLine($"  开发人员: {t.DeveloperName}");
+                }
+                if (!string.IsNullOrWhiteSpace(t.RequirementStatus))
+                {
+                    context.AppendLine($"  需求状态: {t.RequirementStatus}");
                 }
                 context.AppendLine($"  状态: {t.Status}");
                 context.AppendLine($"  Agent: {t.AgentName}");

@@ -1,0 +1,257 @@
+/******************************************************************************
+*
+*                            个人AI助手系统(CDMClaw) V1.0
+*
+*           Copyright (C) 2023-2028, SHENZHEN KINGDOM Co., Ltd.
+*
+*                             All Rights Reserved.
+*
+* ===========================================================================
+*
+* 文 件 名：ConsoleControl.cs
+* 模块名称：控制台控件
+* 功能说明：嵌入原生命令窗口的控件
+* 作    者：AI Assistant
+* 创建日期：2026-03-11
+* 版 本 号：1.0
+* 错 误 号：
+* 修改历史：
+*
+* 修改日期       姓名            内容
+* ---------------------------------------------------------------------------
+* 2026-03-11    AI Assistant     初试版本
+*
+******************************************************************************/
+
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace CDMClaw.Windows
+{
+    /// <summary>
+    /// 控制台控件 - 嵌入原生命令窗口
+    /// </summary>
+    public partial class ConsoleControl : UserControl
+    {
+        #region Windows API
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern IntPtr SetParent(IntPtr hWndChild, IntPtr hWndNewParent);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool MoveWindow(IntPtr hWnd, int X, int Y, int nWidth, int nHeight, bool bRepaint);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern IntPtr GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool AllocConsole();
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool FreeConsole();
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern IntPtr GetConsoleWindow();
+
+        private const int SW_SHOWMAXIMIZED = 3;
+        private const int SW_SHOW = 5;
+        private const int SW_HIDE = 0;
+
+        #endregion
+
+        private Process? _consoleProcess;
+        private IntPtr _consoleHandle = IntPtr.Zero;
+        private bool _isConsoleRunning = false;
+
+        public event EventHandler? ConsoleStarted;
+        public event EventHandler? ConsoleStopped;
+
+        public bool IsConsoleRunning => _isConsoleRunning;
+
+        public ConsoleControl()
+        {
+            InitializeComponent();
+            this.BackColor = Color.Black;
+            this.SizeChanged += ConsoleControl_SizeChanged;
+        }
+
+        /*******************************************************************************
+        * 函数名称：StartConsole
+        * 函数描述：启动并嵌入控制台窗口
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：bool - 是否成功启动
+        ******************************************************************************/
+        public bool StartConsole()
+        {
+            try
+            {
+                // 如果已经运行，先停止
+                if (_isConsoleRunning)
+                {
+                    StopConsole();
+                }
+
+                // 启动cmd进程
+                _consoleProcess = new Process
+                {
+                    StartInfo = new ProcessStartInfo
+                    {
+                        FileName = "cmd.exe",
+                        UseShellExecute = true,
+                        CreateNoWindow = false,
+                        WindowStyle = ProcessWindowStyle.Normal
+                    }
+                };
+
+                _consoleProcess.Start();
+                _consoleProcess.WaitForInputIdle(3000);
+
+                // 获取cmd窗口句柄
+                _consoleHandle = _consoleProcess.MainWindowHandle;
+
+                if (_consoleHandle == IntPtr.Zero)
+                {
+                    return false;
+                }
+
+                // 等待窗口创建完成
+                System.Threading.Thread.Sleep(500);
+
+                // 将cmd窗口嵌入到当前控件
+                SetParent(_consoleHandle, this.Handle);
+
+                // 调整窗口大小
+                ResizeConsoleWindow();
+
+                // 显示窗口
+                ShowWindow(_consoleHandle, SW_SHOWMAXIMIZED);
+
+                _isConsoleRunning = true;
+                ConsoleStarted?.Invoke(this, EventArgs.Empty);
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"启动控制台失败: {ex.Message}");
+                return false;
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：StopConsole
+        * 函数描述：停止并关闭控制台窗口
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        public void StopConsole()
+        {
+            try
+            {
+                if (_consoleProcess != null && !_consoleProcess.HasExited)
+                {
+                    _consoleProcess.Kill(true);
+                    _consoleProcess.Dispose();
+                    _consoleProcess = null;
+                }
+
+                _consoleHandle = IntPtr.Zero;
+                _isConsoleRunning = false;
+                ConsoleStopped?.Invoke(this, EventArgs.Empty);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"停止控制台失败: {ex.Message}");
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：ResizeConsoleWindow
+        * 函数描述：调整控制台窗口大小以适应控件
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        private void ResizeConsoleWindow()
+        {
+            if (_consoleHandle != IntPtr.Zero)
+            {
+                MoveWindow(_consoleHandle, 0, 0, this.Width, this.Height, true);
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：ConsoleControl_SizeChanged
+        * 函数描述：控件大小改变时调整控制台窗口
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           sender - 事件发送者
+        *           e - 事件参数
+        * 返回结果：void
+        ******************************************************************************/
+        private void ConsoleControl_SizeChanged(object? sender, EventArgs e)
+        {
+            ResizeConsoleWindow();
+        }
+
+        /*******************************************************************************
+        * 函数名称：ClearConsole
+        * 函数描述：清空控制台内容
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        ******************************************************************************/
+        public void ClearConsole()
+        {
+            if (_isConsoleRunning && _consoleProcess != null && !_consoleProcess.HasExited)
+            {
+                try
+                {
+                    // 发送cls命令清屏
+                    _consoleProcess.StandardInput?.WriteLine("cls");
+                }
+                catch { }
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：WriteLine
+        * 函数描述：向控制台写入一行文本
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           text - 要写入的文本
+        * 返回结果：void
+        ******************************************************************************/
+        public void WriteLine(string text)
+        {
+            if (_isConsoleRunning && _consoleProcess != null && !_consoleProcess.HasExited)
+            {
+                try
+                {
+                    _consoleProcess.StandardInput?.WriteLine(text);
+                }
+                catch { }
+            }
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            StopConsole();
+            base.OnHandleDestroyed(e);
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+  "sandbox": {
+    "filesystem": {
+      "allowWrite": [
+        ".",
+        "/dev/stdout",
+        "/dev/stderr",
+        "/dev/null",
+        "/dev/tty",
+        "/dev/dtracehelper",
+        "/dev/autofs_nowait",
+        "/tmp/codebuddy",
+        "/private/tmp/codebuddy",
+        "~/.npm/_logs",
+        "~/.codebuddy/debug",
+        "~/.codebuddy/statsig",
+        "C:\\Users\\X\\.codebuddy\\debug",
+        "C:\\Users\\X\\.codebuddy\\statsig"
+      ],
+      "denyWrite": [
+        "~/.codebuddy/settings.json",
+        "~/.codebuddy/settings.local.json",
+        ".codebuddy/settings.json",
+        ".codebuddy/settings.local.json",
+        "C:\\Users\\X\\.codebuddy\\settings.json",
+        "C:\\Users\\X\\.codebuddy\\settings.local.json",
+        "d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\.codebuddy\\settings.json",
+        "d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\.codebuddy\\settings.local.json",
+        "d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base\\.codebuddy\\settings.json",
+        "d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base\\.codebuddy\\settings.local.json",
+        "d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\.codebuddy\\settings.json",
+        "d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\.codebuddy\\settings.local.json",
+        "d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows\\.codebuddy\\settings.json",
+        "d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows\\.codebuddy\\settings.local.json"
+      ]
+    }
+  },
+  "trustedDirectories": [
+    "C:/Users/X",
+    "D:/WorkSpace/kmd8/trunk/src/jstp_jzjy/lbm_mem",
+    "D:/WorkSpace/kmd8/trunk/src/jstp_jzjy/lbm_mem/base/**",
+    "D:/WorkSpaceAI/core/cdmclaw/CDMClaw.Windows/**"
+  ],
+  "enabledPlugins": {
+    "hotskills@codebuddy-plugins-official": true,
+    "pptx@codebuddy-plugins-official": true,
+    "pdf@codebuddy-plugins-official": true,
+    "docx@codebuddy-plugins-official": true,
+    "xlsx@codebuddy-plugins-official": true,
+    "agent-browser@codebuddy-plugins-official": true,
+    "playwright-cli@codebuddy-plugins-official": true,
+    "skills-sec-audit@codebuddy-plugins-official": true
+  }
+}

@@ -1,0 +1,32 @@
+
+{
+  "AgentConfig": {
+    "DefaultAgent": "CodebuddyCLI",
+    "Agents": [
+      {
+        "Name": "CDMClaw",
+        "Type": "Claude",
+        "ApiKey": "ck_ffsa6crrbjsw.6Xip263tshPh7VGuIZkIQVjF4ltQwL7WTbv5sELuXnc",
+        "ApiEndpoint": "https://api.anthropic.com/v1/messages",
+        "Model": "claude-3-sonnet-20240229",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 100
+      },
+      {
+        "Name": "CodebuddyCLI",
+        "Type": "codebuddycli",
+        "ApiKey": "ck_ffsa6crrbjsw.6Xip263tshPh7VGuIZkIQVjF4ltQwL7WTbv5sELuXnc",
+        "ApiEndpoint": "codebuddy",
+        "Model": "",
+        "MaxTokens": 300,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 1
+      }
+    ]
+  },
+  "WeWorkConfigs": [],
+  "DefaultWeWork": ""
+}

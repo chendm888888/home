@@ -33,6 +33,8 @@ C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\31c8a664d64db3a3\CDMClaw.Window
 C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\31c8a664d64db3a3\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.genruntimeconfig.cache
 C:\Users\CodexSandboxOffline\.codex\.sandbox\cwd\31c8a664d64db3a3\CDMClaw.Windows\obj\Debug\net8.0-windows\ref\CDMClaw.Windows.dll
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\bin\Debug\net8.0-windows\CDMClaw.Windows.exe
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\bin\Debug\net8.0-windows\CDMClaw.Windows.deps.json
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\bin\Debug\net8.0-windows\CDMClaw.Windows.runtimeconfig.json
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.csproj.AssemblyReference.cache
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.AgentSettingsDialog.resources
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.ConsoleControl.resources
@@ -46,11 +48,10 @@ D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Win
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.AssemblyInfoInputs.cache
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.AssemblyInfo.cs
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.csproj.CoreCompileInputs.cache
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.sourcelink.json
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw..BEB32BD1.Up2Date
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.dll
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\refint\CDMClaw.Windows.dll
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.pdb
-D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\bin\Debug\net8.0-windows\CDMClaw.Windows.deps.json
-D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\bin\Debug\net8.0-windows\CDMClaw.Windows.runtimeconfig.json
-D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw..BEB32BD1.Up2Date
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\CDMClaw.Windows.genruntimeconfig.cache
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Windows\obj\Debug\net8.0-windows\ref\CDMClaw.Windows.dll

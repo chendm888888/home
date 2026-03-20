@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CDMClaw.Windows")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+346d02051316cc72fa610e2c80a4dd03bb7eecf0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd71810c526718ff21f8d9bb20e2d5353b88ec91")]
 [assembly: System.Reflection.AssemblyProductAttribute("CDMClaw.Windows")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CDMClaw.Windows")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

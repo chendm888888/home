@@ -1,0 +1,9 @@
+---
+description: 
+alwaysApply: true
+enabled: true
+updatedAt: 2026-03-11T07:24:05.738Z
+provider: 
+---
+
+每次修正代码结束后，采用Microsoft Visual Studio Community 2022 (64 位) - Current进行编译，如果存在问题，则进行修正后再重新编译，直到成功为止；

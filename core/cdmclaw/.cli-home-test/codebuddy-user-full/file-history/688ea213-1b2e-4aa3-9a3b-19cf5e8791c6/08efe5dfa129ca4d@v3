@@ -1,0 +1,38 @@
+
+{
+  "AgentConfig": {
+    "DefaultAgent": "CodebuddyCLI",
+    "Agents": [
+      {
+        "Name": "CDMClaw",
+        "Type": "Claude",
+        "ApiKey": "",
+        "ApiEndpoint": "https://api.anthropic.com/v1/messages",
+        "Model": "claude-3-sonnet-20240229",
+        "MaxTokens": 4096,
+        "Temperature": 0.7,
+        "Enabled": false,
+        "Priority": 100
+      },
+      {
+        "Name": "CodebuddyCLI",
+        "Type": "codebuddycli",
+        "ApiKey": "",
+        "ApiEndpoint": "codebuddy",
+        "Model": "",
+        "MaxTokens": 300,
+        "Temperature": 0.7,
+        "Enabled": true,
+        "Priority": 1
+      }
+    ]
+  },
+  "WeWorkConfigs": [
+    {
+      "Name": "DefaultBot",
+      "WebhookUrl": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=8af5bd5e-28a6-410a-a2fd-b34b21f1a5ae",
+      "Enabled": true
+    }
+  ],
+  "DefaultWeWork": "DefaultBot"
+}

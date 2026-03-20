@@ -384,8 +384,22 @@ namespace CDMClaw.Windows
             productIdColumn.HeaderText = "产品ID";
             productIdColumn.Name = "productIdColumn";
             productIdColumn.ReadOnly = true;
-            productIdColumn.FillWeight = 12F;
+            productIdColumn.FillWeight = 10F;
             productIdColumn.MinimumWidth = 90;
+
+            var developerColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            developerColumn.HeaderText = "寮€鍙戜汉鍛?";
+            developerColumn.Name = "developerColumn";
+            developerColumn.ReadOnly = true;
+            developerColumn.FillWeight = 12F;
+            developerColumn.MinimumWidth = 100;
+
+            var requirementStatusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            requirementStatusColumn.HeaderText = "闇€姹傜姸鎬?";
+            requirementStatusColumn.Name = "requirementStatusColumn";
+            requirementStatusColumn.ReadOnly = true;
+            requirementStatusColumn.FillWeight = 10F;
+            requirementStatusColumn.MinimumWidth = 90;
 
             var descriptionColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             descriptionColumn.HeaderText = "任务描述";
@@ -419,6 +433,8 @@ namespace CDMClaw.Windows
                 uuidColumn,
                 requirementIdColumn,
                 productIdColumn,
+                developerColumn,
+                requirementStatusColumn,
                 descriptionColumn,
                 detailColumn,
                 statusColumn,

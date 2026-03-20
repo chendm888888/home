@@ -1,0 +1,463 @@
+Workspace Path: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:39:56.842] [Info] [RemoteControlLifecycle]  Remote Control module initializing...
+[2026/3/17 18:39:56.972] [Info] [LSPManager]  LSP Manager initialized
+[2026/3/17 18:39:56.972] [Info] [ShellSnapshotService]  Shell snapshot warmup started
+[2026/3/17 18:39:56.972] [Info] [ShellSnapshotService]  Shell config file not found. To enable full shell environment support, create one of: ~/.bash_profile, ~/.bashrc, or ~/.profile and add your PATH configuration (e.g., export PATH="$HOME/.cargo/bin:$PATH")
+[2026/3/17 18:39:56.973] [Info] [CliSettingSourcesProvider]  Setting sources initialized: user -> project -> local
+[2026/3/17 18:39:56.973] [Info] [ShellSnapshotService]  Snapshot script exec start. shellPath=C:\Program Files\Git\bin\bash.exe, timeoutMs=10000, maxBuffer=1048576
+[2026/3/17 18:39:56.973] [Error] [ShellSnapshotService]  Shell snapshot creation failed: Error: spawn EPERM
+[2026/3/17 18:39:56.979] [Info] [CliDispatcher]  stdin is not TTY, reading stdin until EOF...
+[2026/3/17 18:39:56.980] [Info] [CliSettingsProvider]  CLI settings initialized: {}
+[2026/3/17 18:39:57.000] [Info] [ShellSnapshotService]  Shell snapshot warmup completed (no snapshot)
+[2026/3/17 18:39:57.078] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/17 18:39:57.083] [Info] [ClientProductProvider]  Reading product configuration from C:\Users\X\AppData\Local\nvm\v24.12.0\node_modules\@tencent-ai\codebuddy-code\product.json
+[2026/3/17 18:39:57.083] [Info] [ClientProductProvider]  Product configuration loaded and cached successfully
+[2026/3/17 18:39:57.084] [Info] [Startup] PromptContextInitializer e5 completed in 41ms
+[2026/3/17 18:39:57.084] [Info] [Startup] PromptContextInitializer e4 starting
+[2026/3/17 18:39:57.085] [Info] [Startup] PromptContextInitializer e4 completed in 27ms
+[2026/3/17 18:39:57.085] [Info] [Startup] PromptContextInitializer e2 starting
+[2026/3/17 18:39:57.398] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:57.399] [Info] [Startup] McpConfigManager.list: scope=project read completed (3ms)
+[2026/3/17 18:39:57.436] [Info] [RemoteControlApiClient]  API client initialized
+[2026/3/17 18:39:57.437] [Info] [RemoteControlMessageHandler]  Message handler initialized
+[2026/3/17 18:39:57.437] [Info] [CentrifugoClient]  Centrifugo client initialized
+[2026/3/17 18:39:57.437] [Info] [WecomBotClient]  WecomBotClient initialized, configured: false
+[2026/3/17 18:39:57.437] [Info] [RemoteControlLifecycle]  Registered 2 long connection client(s): centrifugo, wecom-bot
+[2026/3/17 18:39:57.437] [Info] [RemoteControlService]  Remote Control Service created, deferring async initialization...
+[2026/3/17 18:39:57.437] [Info] [RemoteControlLifecycle]  Remote Control module initialized successfully
+[2026/3/17 18:39:57.494] [Info] [CliDispatcher]  finished reading stdin
+[2026/3/17 18:39:57.494] [Info] [Startup] DefaultModeStrategy: waiting for auth initialization...
+[2026/3/17 18:39:57.496] [Info] [RemoteControlService]  Initializing Remote Control Service...
+[2026/3/17 18:39:57.966] [Info] [AuthenticationSessionListener] [auth_success: 陈道明]  认证成功,执行 Notification 钩子:
+[2026/3/17 18:39:57.967] [Info] [AuthenticationManager]  [e695a72416d128893f43819ef9ededa0] Start refresh session...
+[2026/3/17 18:39:57.992] [Info] [Startup] DefaultModeStrategy: auth initialized
+[2026/3/17 18:39:57.992] [Info] [Startup] DefaultModeStrategy: entering non-interactive mode (print=true, streamMode=false, headless=true, tty=undefined)
+[2026/3/17 18:39:57.992] [Info] [Startup] CliExecutor: waiting for endpoint...
+[2026/3/17 18:39:58.048] [Info] [ACP Server] HTTP Server ready, auto-starting streamable-http mode
+[2026/3/17 18:39:58.092] [Info] [Startup] CliExecutor: endpoint ready: http://127.0.0.1:8647
+[2026/3/17 18:39:58.117] [Info] [Startup] PromptContextInitializer e2 completed in 1028ms
+[2026/3/17 18:39:58.117] [Info] [Startup] PromptContextInitializer eG starting
+[2026/3/17 18:39:58.117] [Info] [Startup] PromptContextInitializer eG completed in 7ms
+[2026/3/17 18:39:58.117] [Info] [Startup] PromptContextInitializer eV starting
+[2026/3/17 18:39:58.160] [Info] [Startup] McpReadyService: headless mode detected, initializing MCP config...
+[2026/3/17 18:39:58.160] [Info] [Startup] McpManager.setNonInteractiveMode(true)
+[2026/3/17 18:39:58.160] [Info] [Startup] McpManager: serverApprovalDeferred resolved, calling list()...
+[2026/3/17 18:39:58.160] [Info] [Startup] McpManager.list: starting (scope=all)
+[2026/3/17 18:39:58.160] [Info] [Startup] McpManager.list: loading all configs...
+[2026/3/17 18:39:58.160] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:58.161] [Info] [Startup] McpReadyService: waiting for servers to settle (with timeout)...
+[2026/3/17 18:39:58.161] [Info] [Startup] McpReadyService: headless mode detected, initializing MCP config...
+[2026/3/17 18:39:58.161] [Info] [Startup] McpReadyService: waiting for servers to settle (with timeout)...
+[2026/3/17 18:39:58.161] [Info] [Startup] McpReadyService: headless mode detected, initializing MCP config...
+[2026/3/17 18:39:58.161] [Info] [Startup] McpReadyService: waiting for servers to settle (with timeout)...
+[2026/3/17 18:39:58.169] [Info] [Startup] McpConfigManager.list: scope=internal read completed (29ms)
+[2026/3/17 18:39:58.170] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:58.172] [Info] [Startup] McpConfigManager.list: scope=sdk read completed (9ms)
+[2026/3/17 18:39:58.172] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:58.172] [Info] [Startup] McpConfigManager: reading MCP servers from plugins...
+[2026/3/17 18:39:58.180] [Info] [ClientInternetEnviromentProductProvider]  Reading product configuration from C:\Users\X\AppData\Local\nvm\v24.12.0\node_modules\@tencent-ai\codebuddy-code\product.internal.json
+[2026/3/17 18:39:58.180] [Info] [ClientInternetEnviromentProductProvider]  Product configuration for environment 'internal' loaded and cached successfully
+[2026/3/17 18:39:58.372] [Info] [RemoteControlService]  Remote Control baseUrl resolution: ENV_REMOTE_CONTROL_BASE_URL=(not set), SETTINGS_REMOTE_CONTROL_BASE_URL=(not set), ENV_CODEBUDDY_BASE_URL=(not set), DEFAULT=https://tencent.sso.codebuddy.cn/v2, finalBaseUrl=https://tencent.sso.codebuddy.cn/v2
+[2026/3/17 18:39:58.372] [Info] [RemoteControlService]  Generated hostId: 6aca2be4-0d3b-4236-8d17-cdabdc5b92fc
+[2026/3/17 18:39:58.372] [Info] [RemoteControlApiClient]  Config set, baseUrl: https://tencent.sso.codebuddy.cn/v2
+[2026/3/17 18:39:58.372] [Info] [RemoteControlService]  Initialized, enabled: true, hostId: 6aca2be4-0d3b-4236-8d17-cdabdc5b92fc
+[2026/3/17 18:39:58.372] [Info] [RemoteControlService]  User logged in, starting remote control service...
+[2026/3/17 18:39:58.372] [Info] [RemoteControlService]  Starting remote control service...
+[2026/3/17 18:39:58.372] [Info] [RemoteControlService]  Remote control service started
+[2026/3/17 18:39:58.545] [Info] starting POST /agent
+[2026/3/17 18:39:58.577] [Info] [SessionMiddleware] getOrCreateSession: sessionId=undefined, forkSession=undefined, resume=false
+[2026/3/17 18:39:58.577] [Info] [SessionMiddleware] findExistingSession called with sessionId: undefined, shouldContinue: false
+[2026/3/17 18:39:58.578] [Info] [SessionMiddleware] No existing session found, will create new one
+[2026/3/17 18:39:58.604] [Info] [HotReload] Watching 5 paths for changes
+[2026/3/17 18:39:58.608] [Info] [HotReload] Watching 5 paths for changes
+[2026/3/17 18:39:58.610] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/3/17 18:39:58.610] [Info] [PluginManager]  Loaded 0 marketplaces (1 built-in)
+[2026/3/17 18:39:58.872] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/3/17 18:39:58.873] [Info] [LSPManager]  Loaded LSP configurations from all enabled plugins
+[2026/3/17 18:39:58.873] [Info] [Startup] McpConfigManager: got 0 installed plugins
+[2026/3/17 18:39:58.873] [Info] [Startup] McpConfigManager: total MCP servers from plugins: 0
+[2026/3/17 18:39:58.873] [Info] [Startup] McpConfigManager.list: scope=plugin read completed (702ms)
+[2026/3/17 18:39:58.883] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:58.887] [Info] [Startup] McpConfigManager.list: scope=user read completed (11ms)
+[2026/3/17 18:39:58.887] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:58.887] [Info] [Startup] McpConfigManager.list: scope=project cache hit (1ms)
+[2026/3/17 18:39:58.895] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:58.899] [Info] [Startup] McpConfigManager.list: scope=local read completed (10ms)
+[2026/3/17 18:39:58.900] [Info] [Startup] McpConfigManager.list: loading scope=dynamic
+[2026/3/17 18:39:58.900] [Info] [Startup] McpConfigManager.list: scope=dynamic cache hit (1ms)
+[2026/3/17 18:39:58.901] [Info] [Startup] McpManager.list: all configs loaded, iterating scopes...
+[2026/3/17 18:39:58.901] [Info] [Startup] McpManager.list: no servers configured, resolving ready service
+[2026/3/17 18:39:58.902] [Info] [Startup] McpReadyService: waitForServersReady completed in 773ms
+[2026/3/17 18:39:58.903] [Info] [Startup] McpReadyService: waitForServersReady completed in 772ms
+[2026/3/17 18:39:58.903] [Info] [Startup] McpReadyService: waitForServersReady completed in 763ms
+[2026/3/17 18:39:59.013] [Info] [PluginManager]  Checking for built-in marketplaces to install...
+[2026/3/17 18:39:59.014] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/3/17 18:39:59.014] [Info] [PluginManager]  Found 1 built-in marketplace(s)
+[2026/3/17 18:39:59.041] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/17 18:39:59.041] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/17 18:39:59.041] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/17 18:39:59.041] [Info] [GitInfoCollector]  Starting directory scan: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:39:59.041] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/17 18:39:59.059] [Info] [GitInfoCollector]  Found parent Git repository: d:\WorkSpaceAI
+[2026/3/17 18:39:59.059] [Warning] [GitInfoCollector]  No remote URL found in d:\WorkSpaceAI
+[2026/3/17 18:39:59.071] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/17 18:39:59.093] [Info] [PluginManager]  Installing 1 built-in marketplace(s) in parallel...
+[2026/3/17 18:39:59.094] [Info] [PluginManager]  Installing built-in marketplace 'codebuddy-plugins-official'...
+[2026/3/17 18:39:59.094] [Info] [PluginManager]  Adding marketplace from source: https://cnb.cool/codebuddy/marketplace
+[2026/3/17 18:39:59.160] [Info] [HotReload] Triggered by plugins change: d:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\plugins/marketplaces
+[2026/3/17 18:39:59.160] [Info] [HotReload] Completed for plugins
+[2026/3/17 18:39:59.186] [Error] [PluginManager]  Failed to add marketplace: Error: Failed to install GitHub marketplace: Error: Failed to clone repository: SubprocessError: Command failed: git clone --depth 1 'https://cnb.cool/codebuddy/marketplace' 'd:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\plugins\marketplaces\codebuddy-plugins-official'
+[2026/3/17 18:39:59.188] [Error] [PluginManager]  Failed to install built-in marketplace 'codebuddy-plugins-official': Failed to install GitHub marketplace: Error: Failed to clone repository: SubprocessError: Command failed: git clone --depth 1 'https://cnb.cool/codebuddy/marketplace' 'd:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\plugins\marketplaces\codebuddy-plugins-official'
+[2026/3/17 18:39:59.188] [Warning] [PluginManager]  Failed to install 1 built-in marketplace(s):
+[2026/3/17 18:39:59.188] [Warning] [PluginManager]    - codebuddy-plugins-official: Failed to install GitHub marketplace: Error: Failed to clone repository: SubprocessError: Command failed: git clone --depth 1 'https://cnb.cool/codebuddy/marketplace' 'd:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\plugins\marketplaces\codebuddy-plugins-official'
+[2026/3/17 18:39:59.190] [Info] [PluginManager]  Checking for marketplaces to install from settings...
+[2026/3/17 18:39:59.223] [Warning] HookInputProcessor exe: SessionStart
+[2026/3/17 18:39:59.224] [Warning] HookInputProcessor exe: SessionStart
+[2026/3/17 18:39:59.224] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:39:59.226] [Info] [PluginManager]  No new marketplaces to install from settings
+[2026/3/17 18:39:59.231] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 190ms
+[2026/3/17 18:39:59.231] [Info] [GitInfoCollector]  Workspace path: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:39:59.231] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/17 18:39:59.231] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/17 18:39:59.252] [Info] [ScheduledTasks] Started scheduler for session 22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.255] [Info] SessionAbortMiddleware: Starting to handle request
+[2026/3/17 18:39:59.255] [Info] SessionAbortMiddleware: Monitoring session 22b9776e-b839-4b18-87df-09245048462f, print=true, acp=false, outputFormat=text, inputFormat=text
+[2026/3/17 18:39:59.255] [Info] SessionAbortMiddleware: Registering socket close listener for session 22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.258] [Info] [Startup] McpManager.setNonInteractiveMode(true)
+[2026/3/17 18:39:59.258] [Info] [Startup] McpManager: serverApprovalDeferred resolved, calling list()...
+[2026/3/17 18:39:59.258] [Info] [Startup] McpManager.list: starting (scope=all)
+[2026/3/17 18:39:59.258] [Info] [Startup] McpManager.list: loading all configs...
+[2026/3/17 18:39:59.258] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:59.258] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/17 18:39:59.259] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:59.259] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/17 18:39:59.260] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:59.260] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (0ms)
+[2026/3/17 18:39:59.260] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:59.260] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/17 18:39:59.260] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:59.260] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/17 18:39:59.261] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:59.261] [Info] [Startup] McpConfigManager.list: scope=local cache hit (0ms)
+[2026/3/17 18:39:59.261] [Info] [Startup] McpConfigManager.list: loading scope=dynamic
+[2026/3/17 18:39:59.261] [Info] [Startup] McpConfigManager.list: scope=dynamic cache hit (0ms)
+[2026/3/17 18:39:59.262] [Info] [Startup] McpManager.list: all configs loaded, iterating scopes...
+[2026/3/17 18:39:59.262] [Info] [Startup] McpManager.list: no servers configured, resolving ready service
+[2026/3/17 18:39:59.309] [Info] [Startup] AgentController.run: received request (print=true, hasPrompt=true)
+[2026/3/17 18:39:59.309] [Info] [Startup] AgentController: print mode, awaiting agent completion...
+[2026/3/17 18:39:59.309] [Info] [Startup] AgentService.runDefault: getting default agent...
+[2026/3/17 18:39:59.309] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:39:59.347] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/3/17 18:39:59.347] [Info] [PluginManager]  Loaded 0 marketplaces (1 built-in)
+[2026/3/17 18:39:59.348] [Info] [PluginManager]  Checking for missing enabled plugins...
+[2026/3/17 18:39:59.352] [Info] [PluginManager]  No marketplaces available
+[2026/3/17 18:39:59.386] [Info] [MemoryLoader]  Loaded 4 memory rules:
+  [user] [always] D:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\rules\AI代码生成注释规范.mdc
+  [user] [always] D:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\rules\指针使用规范.mdc
+  [user] [always] D:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\rules\注释规范.md.mdc
+  [user] [always] D:\WorkSpaceAI\core\cdmclaw\.cli-home-test\codebuddy-min-profile\.codebuddy\rules\编译规则.mdc
+[2026/3/17 18:39:59.397] [Info] [Startup] PromptContextInitializer eV completed in 1278ms
+[2026/3/17 18:39:59.397] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/17 18:39:59.399] [Info] [Startup] PromptContextInitializer eW completed in 5ms
+[2026/3/17 18:39:59.619] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:59.620] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/17 18:39:59.620] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:59.620] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/17 18:39:59.620] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:59.620] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/17 18:39:59.621] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:59.621] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (1ms)
+[2026/3/17 18:39:59.621] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/17 18:39:59.621] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/17 18:39:59.621] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:59.621] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/17 18:39:59.622] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:59.622] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/17 18:39:59.622] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:59.622] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/17 18:39:59.622] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:59.622] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (0ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (0ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (0ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (1ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (0ms)
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:59.623] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=project cache hit (1ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/17 18:39:59.624] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: scope=local cache hit (1ms)
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: scope=local cache hit (0ms)
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: scope=local cache hit (0ms)
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: scope=local cache hit (0ms)
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/17 18:39:59.625] [Info] [Startup] McpConfigManager.list: scope=local cache hit (0ms)
+[2026/3/17 18:39:59.626] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/17 18:39:59.626] [Info] [Startup] PromptContextInitializer e5 completed in 0ms
+[2026/3/17 18:39:59.626] [Info] [Startup] PromptContextInitializer e4 starting
+[2026/3/17 18:39:59.626] [Info] [Startup] PromptContextInitializer e4 completed in 0ms
+[2026/3/17 18:39:59.626] [Info] [Startup] PromptContextInitializer e2 starting
+[2026/3/17 18:39:59.634] [Info] [Startup] PromptContextInitializer e2 completed in 4ms
+[2026/3/17 18:39:59.634] [Info] [Startup] PromptContextInitializer eG starting
+[2026/3/17 18:39:59.634] [Info] [Startup] PromptContextInitializer eG completed in 2ms
+[2026/3/17 18:39:59.634] [Info] [Startup] PromptContextInitializer eV starting
+[2026/3/17 18:39:59.636] [Info] [Startup] PromptContextInitializer eV completed in 1ms
+[2026/3/17 18:39:59.636] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/17 18:39:59.636] [Info] [Startup] PromptContextInitializer eW completed in 1ms
+[2026/3/17 18:39:59.644] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:39:59.644] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:39:59.667] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:39:59.667] [Info] [Startup] AgentService.runDefault: got default agent cli, calling run()...
+[2026/3/17 18:39:59.667] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/17 18:39:59.668] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/17 18:39:59.668] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/17 18:39:59.668] [Info] [Startup] AgentRunInterceptor rf (priority=2000) starting
+[2026/3/17 18:39:59.672] [Warning] HookInputProcessor exe: SessionStart
+[2026/3/17 18:39:59.676] [Info] [Startup] AgentRunInterceptor rf completed in 7ms
+[2026/3/17 18:39:59.677] [Info] [Startup] AgentRunInterceptor rg (priority=1900) starting
+[2026/3/17 18:39:59.677] [Info] [Startup] AgentRunInterceptor rg completed in 1ms
+[2026/3/17 18:39:59.677] [Info] [Startup] AgentRunInterceptor ry (priority=1800) starting
+[2026/3/17 18:39:59.677] [Info] [Startup] AgentRunInterceptor ry completed in 0ms
+[2026/3/17 18:39:59.677] [Info] [Startup] AgentRunInterceptor rA (priority=1750) starting
+[2026/3/17 18:39:59.679] [Info] [Startup] AgentRunInterceptor rA completed in 2ms
+[2026/3/17 18:39:59.679] [Info] [Startup] AgentRunInterceptor rO (priority=1740) starting
+[2026/3/17 18:39:59.679] [Info] [Startup] AgentRunInterceptor rO completed in 0ms
+[2026/3/17 18:39:59.679] [Info] [Startup] AgentRunInterceptor rm (priority=1700) starting
+[2026/3/17 18:39:59.679] [Info] [Startup] AgentRunInterceptor rm completed in 1ms
+[2026/3/17 18:39:59.679] [Info] [Startup] AgentRunInterceptor r_ (priority=1600) starting
+[2026/3/17 18:39:59.688] [Info] [Startup] AgentRunInterceptor r_ completed in 4ms
+[2026/3/17 18:39:59.688] [Info] [Startup] AgentRunInterceptor rQ (priority=1590) starting
+[2026/3/17 18:39:59.689] [Info] [Startup] AgentRunInterceptor rQ completed in 2ms
+[2026/3/17 18:39:59.689] [Info] [Startup] AgentRunInterceptor rv (priority=1500) starting
+[2026/3/17 18:39:59.689] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/17 18:39:59.689] [Info] [Startup] AgentRunInterceptor rb (priority=1400) starting
+[2026/3/17 18:39:59.689] [Info] [addHistory] START sessionId=22b9776e-b839-4b18-87df-09245048462f, storeId=undefined, types=[message], input=[{type: message, id: 53276c1c-51dd-4ad1-be9b-307da02e3234}]
+[2026/3/17 18:39:59.689] [Info] [addHistory] LOCK_ACQUIRED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.689] [Info] [addHistory] PARSED itemCount=1, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.693] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=53276c1c-51dd-4ad1-be9b-307da02e3234, sessionId=22b9776e-b839-4b18-87df-09245048462f, historyLength=1
+[2026/3/17 18:39:59.693] [Info] [addHistory] EXECUTING_USER_PROMPT_SUBMIT_HOOKS sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.693] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/17 18:39:59.694] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/17 18:39:59.694] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:39:59.694] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:39:59.694] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:39:59.698] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/3/17 18:39:59.700] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/17 18:39:59.704] [Info] [addHistory] CREATING_CHECKPOINT sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.708] [Info] [addHistory] START sessionId=22b9776e-b839-4b18-87df-09245048462f, storeId=undefined, types=[file-history-snapshot], input=[{type: file-history-snapshot, id: 504a6a03-d516-40cb-8c7b-0e41e76748fe}]
+[2026/3/17 18:39:59.708] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f, itemCount=1
+[2026/3/17 18:39:59.714] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.715] [Info] [addHistory] COMPLETED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.716] [Info] [addHistory] LOCK_ACQUIRED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.716] [Info] [addHistory] PARSED itemCount=1, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.718] [Info] [Startup] AgentRunInterceptor rb completed in 32ms
+[2026/3/17 18:39:59.719] [Info] [Startup] AgentRunInterceptor rS (priority=1300) starting
+[2026/3/17 18:39:59.719] [Info] [Startup] AgentRunInterceptor rS completed in 1ms
+[2026/3/17 18:39:59.719] [Info] [Startup] AgentRunInterceptor rw (priority=1200) starting
+[2026/3/17 18:39:59.719] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=file-history-snapshot, id=504a6a03-d516-40cb-8c7b-0e41e76748fe, sessionId=22b9776e-b839-4b18-87df-09245048462f, historyLength=2
+[2026/3/17 18:39:59.719] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f, itemCount=1
+[2026/3/17 18:39:59.736] [Info] [Startup] AgentRunInterceptor rw completed in 17ms
+[2026/3/17 18:39:59.736] [Info] [Startup] AgentRunInterceptor eQ (priority=1190) starting
+[2026/3/17 18:39:59.736] [Info] [Startup] AgentRunInterceptor eQ completed in 0ms
+[2026/3/17 18:39:59.736] [Info] [Startup] AgentRunInterceptor rL (priority=1175) starting
+[2026/3/17 18:39:59.737] [Info] [Startup] AgentRunInterceptor rL completed in 1ms
+[2026/3/17 18:39:59.737] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/17 18:39:59.744] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.744] [Info] [addHistory] COMPLETED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.744] [Info] [addHistory] LOCK_RELEASED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:39:59.766] [Info] [Startup] AgentRunInterceptor rD completed in 28ms
+[2026/3/17 18:39:59.766] [Info] [Startup] AgentRunInterceptor rR (priority=1050) starting
+[2026/3/17 18:39:59.767] [Info] [Startup] AgentRunInterceptor rR completed in 1ms
+[2026/3/17 18:39:59.767] [Info] [Startup] AgentRunInterceptor rI (priority=1025) starting
+[2026/3/17 18:39:59.767] [Info] [Startup] AgentRunInterceptor rI completed in 0ms
+[2026/3/17 18:39:59.767] [Info] [Startup] AgentRunInterceptor rE (priority=1000) starting
+[2026/3/17 18:39:59.767] [Info] [Startup] AgentRunInterceptor rE completed in 1ms
+[2026/3/17 18:39:59.767] [Info] [Startup] AgentRunInterceptor rT (priority=900) starting
+[2026/3/17 18:39:59.768] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:39:59.775] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/17 18:39:59.776] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/17 18:39:59.776] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/17 18:39:59.776] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/17 18:39:59.776] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/17 18:39:59.838] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/17 18:39:59.839] [Info] [Startup] AgentRunInterceptor rT completed in 71ms
+[2026/3/17 18:39:59.839] [Info] [Startup] AgentRunInterceptor rC (priority=850) starting
+[2026/3/17 18:39:59.842] [Info] [Startup] AgentRunInterceptor rC completed in 2ms
+[2026/3/17 18:39:59.843] [Info] [Startup] AgentRunInterceptor rx (priority=700) starting
+[2026/3/17 18:39:59.849] [Info] [Startup] AgentRunInterceptor rx completed in 2ms
+[2026/3/17 18:39:59.849] [Info] [Startup] AgentRunInterceptor rP (priority=500) starting
+[2026/3/17 18:39:59.849] [Info] [Startup] AgentRunInterceptor rP completed in 0ms
+[2026/3/17 18:39:59.849] [Info] [Startup] AgentRunInterceptor r$ (priority=50) starting
+[2026/3/17 18:39:59.850] [Info] [Startup] AgentRunInterceptor r$ completed in 1ms
+[2026/3/17 18:39:59.850] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/17 18:39:59.872] [Info] [Startup] AgentController: agent run completed
+[2026/3/17 18:39:59.875] [Info] [LLMView]  Waiting for result completion via combineSubject
+[2026/3/17 18:39:59.913] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://copilot.tencent.com
+[2026/3/17 18:39:59.914] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/3/17 18:40:00.000] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/17 18:40:00.000] [Info] [Startup] PromptContextInitializer e5 completed in 1ms
+[2026/3/17 18:40:00.000] [Info] [Startup] PromptContextInitializer e4 starting
+[2026/3/17 18:40:00.000] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:00.001] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:00.001] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:40:00.006] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/17 18:40:00.006] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/17 18:40:00.006] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/17 18:40:00.006] [Info] [GitInfoCollector]  Starting directory scan: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:40:00.006] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/17 18:40:00.010] [Info] [GitInfoCollector]  Found parent Git repository: d:\WorkSpaceAI
+[2026/3/17 18:40:00.010] [Warning] [GitInfoCollector]  No remote URL found in d:\WorkSpaceAI
+[2026/3/17 18:40:00.012] [Info] [Startup] PromptContextInitializer e4 completed in 13ms
+[2026/3/17 18:40:00.013] [Info] [Startup] PromptContextInitializer e2 starting
+[2026/3/17 18:40:00.014] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/17 18:40:00.021] [Info] [Startup] PromptContextInitializer e2 completed in 7ms
+[2026/3/17 18:40:00.021] [Info] [Startup] PromptContextInitializer eG starting
+[2026/3/17 18:40:00.021] [Info] [Startup] PromptContextInitializer eG completed in 2ms
+[2026/3/17 18:40:00.022] [Info] [Startup] PromptContextInitializer eV starting
+[2026/3/17 18:40:00.023] [Info] [Startup] PromptContextInitializer eV completed in 1ms
+[2026/3/17 18:40:00.023] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/17 18:40:00.023] [Info] [Startup] PromptContextInitializer eW completed in 1ms
+[2026/3/17 18:40:00.043] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:00.043] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:00.043] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:40:00.216] [Info] [ProductManager.sync] Triggered by plugin changes
+[2026/3/17 18:40:00.263] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 258ms
+[2026/3/17 18:40:00.263] [Info] [GitInfoCollector]  Workspace path: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:40:00.263] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/17 18:40:00.263] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/17 18:40:00.269] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/17 18:40:00.303] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:00.303] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:00.303] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:40:00.308] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:00.311] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:00.388] [Info] [GzipRequestProcessor]  Request body compressed: original=85193 bytes, compressed=27200 bytes, saved=68.07%
+[2026/3/17 18:40:00.390] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=13bab2d7293946d688b4f97adaa1d3a8, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/17 18:40:00.444] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/17 18:40:00.445] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/17 18:40:00.445] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/17 18:40:00.445] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/17 18:40:00.445] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/17 18:40:00.614] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/17 18:40:00.614] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/17 18:40:00.614] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/17 18:40:00.614] [Info] [GitInfoCollector]  Starting directory scan: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:40:00.614] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/17 18:40:00.619] [Info] [GitInfoCollector]  Found parent Git repository: d:\WorkSpaceAI
+[2026/3/17 18:40:00.619] [Warning] [GitInfoCollector]  No remote URL found in d:\WorkSpaceAI
+[2026/3/17 18:40:00.624] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/17 18:40:00.649] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 34ms
+[2026/3/17 18:40:00.651] [Info] [GitInfoCollector]  Workspace path: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:40:00.651] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/17 18:40:00.652] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/17 18:40:00.754] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/17 18:40:00.755] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/17 18:40:00.755] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/17 18:40:00.755] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/17 18:40:00.755] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/17 18:40:00.806] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/17 18:40:00.806] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/17 18:40:00.806] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/17 18:40:00.806] [Info] [GitInfoCollector]  Starting directory scan: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:40:00.806] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/17 18:40:00.810] [Info] [GitInfoCollector]  Found parent Git repository: d:\WorkSpaceAI
+[2026/3/17 18:40:00.810] [Warning] [GitInfoCollector]  No remote URL found in d:\WorkSpaceAI
+[2026/3/17 18:40:00.811] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/17 18:40:00.830] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 24ms
+[2026/3/17 18:40:00.830] [Info] [GitInfoCollector]  Workspace path: d:\WorkSpaceAI\core\cdmclaw
+[2026/3/17 18:40:00.831] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/17 18:40:00.831] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/17 18:40:00.964] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/17 18:40:00.965] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/17 18:40:00.965] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/17 18:40:00.965] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/17 18:40:00.965] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/17 18:40:00.986] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://copilot.tencent.com
+[2026/3/17 18:40:00.986] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/3/17 18:40:03.189] [Info] [ModelProvider] First raw chunk received: agent=cli, requestId=13bab2d7293946d688b4f97adaa1d3a8, elapsed=2801ms, bytes=1656
+[2026/3/17 18:40:03.189] [Info] [ModelProvider] First meaningful token received: agent=cli, requestId=13bab2d7293946d688b4f97adaa1d3a8, ttft=2802ms, rawChunks=1, bytes=1656
+[2026/3/17 18:40:03.944] [Info] [ModelProvider] finish_reason="stop" received, starting grace period: agent=cli, requestId=13bab2d7293946d688b4f97adaa1d3a8, chunks=14, bytes=10501, elapsed=3558ms
+[2026/3/17 18:40:03.949] [Info] [ModelProvider] Stream completed: agent=cli, requestId=13bab2d7293946d688b4f97adaa1d3a8, chunks=14, bytes=10501, elapsed=3560ms
+[2026/3/17 18:40:03.973] [Info] Received stream item role: assistant type: message
+[2026/3/17 18:40:03.973] [Info] [addHistory] START sessionId=22b9776e-b839-4b18-87df-09245048462f, storeId=undefined, types=[message], input=[{type: message, id: 202603171840021d7d886875e94d7c}]
+[2026/3/17 18:40:03.973] [Info] [addHistory] LOCK_ACQUIRED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:03.973] [Info] [addHistory] PARSED itemCount=1, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:03.976] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:03.976] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=202603171840021d7d886875e94d7c, sessionId=22b9776e-b839-4b18-87df-09245048462f, historyLength=3
+[2026/3/17 18:40:03.976] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f, itemCount=1
+[2026/3/17 18:40:03.976] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:03.977] [Warning] HookInputProcessor exe: Stop
+[2026/3/17 18:40:03.977] [Warning] HookInputProcessor exe: Stop
+[2026/3/17 18:40:03.977] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:03.977] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:03.977] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/17 18:40:03.979] [Warning] HookInputProcessor exe: Stop
+[2026/3/17 18:40:03.983] [Info] [LLMView]  Received result event from combineSubject
+[2026/3/17 18:40:03.983] [Info] [LLMView]  Waiting for result.completed
+[2026/3/17 18:40:03.983] [Info] [LLMView]  Result completed successfully
+[2026/3/17 18:40:03.983] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/17 18:40:03.983] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/17 18:40:03.984] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/17 18:40:03.984] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/17 18:40:03.984] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/17 18:40:03.984] [Info] [Startup] AgentRunInterceptor rf (priority=2000) starting
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rf completed in 2ms
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rg (priority=1900) starting
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor ry (priority=1800) starting
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor ry completed in 0ms
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rA (priority=1750) starting
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rA completed in 0ms
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rO (priority=1740) starting
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rO completed in 0ms
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rm (priority=1700) starting
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor rm completed in 0ms
+[2026/3/17 18:40:03.986] [Info] [Startup] AgentRunInterceptor r_ (priority=1600) starting
+[2026/3/17 18:40:03.987] [Info] [Startup] AgentRunInterceptor r_ completed in 1ms
+[2026/3/17 18:40:03.987] [Info] [Startup] AgentRunInterceptor rQ (priority=1590) starting
+[2026/3/17 18:40:03.987] [Info] [Startup] AgentRunInterceptor rQ completed in 0ms
+[2026/3/17 18:40:03.987] [Info] [Startup] AgentRunInterceptor rv (priority=1500) starting
+[2026/3/17 18:40:03.987] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/17 18:40:03.987] [Info] [Startup] AgentRunInterceptor rb (priority=1400) starting
+[2026/3/17 18:40:03.987] [Info] [addHistory] START sessionId=22b9776e-b839-4b18-87df-09245048462f, storeId=undefined, types=[], input=[]
+[2026/3/17 18:40:03.993] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:03.993] [Info] [addHistory] COMPLETED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:03.993] [Info] [addHistory] LOCK_ACQUIRED sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:03.993] [Info] [addHistory] PARSED itemCount=0, sessionId=22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:03.993] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=22b9776e-b839-4b18-87df-09245048462f, sessionId=22b9776e-b839-4b18-87df-09245048462f, itemCount=0
+[2026/3/17 18:40:03.997] [Info] [LLMView]  Subscription unsubscribed
+[2026/3/17 18:40:03.997] [Info] [LLMView]  Resolving deferred, waitForResultCompletion finished
+[2026/3/17 18:40:04.001] [Info] SessionAbortMiddleware: next() completed for session 22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:04.001] [Info] SessionAbortMiddleware: Cleaning up listeners for session 22b9776e-b839-4b18-87df-09245048462f
+[2026/3/17 18:40:04.001] [Info] SessionAbortMiddleware: Connection close event fired for session 22b9776e-b839-4b18-87df-09245048462f, state={"responseEnded":false,"writableEnded":false,"finished":false,"writableLength":0,"writableCorked":0,"destroyed":false,"print":true,"acp":false,"outputFormat":"text","inputFormat":"text","hasAbortController":true,"alreadyAborted":false}
+[2026/3/17 18:40:04.001] [Warning] HTTP connection closed prematurely for session 22b9776e-b839-4b18-87df-09245048462f, aborting session, info={"print":true,"acp":false,"outputFormat":"text","socketRemoteAddress":"127.0.0.1","socketRemotePort":8648}
+[2026/3/17 18:40:04.001] [Info] Aborting previous agent run in AgentService.run: new agent run initiated, canceling previous unfinished run
+[2026/3/17 18:40:04.001] [Info] Aborting previous agent run in AgentService.run: new agent run initiated, canceling previous unfinished run
+[2026/3/17 18:40:04.003] [Info] ending POST /agent [5492ms]

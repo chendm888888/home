@@ -1,0 +1,771 @@
+﻿锘?******************************************************************************
+*
+*                            娑擃亙姹堿I閸斺晜澧滅化鑽ょ埠(CDMClaw) V1.0
+*
+*           Copyright (C) 2023-2028, SHENZHEN KINGDOM Co., Ltd.
+*
+*                             All Rights Reserved.
+*
+* ===========================================================================
+*
+* 閺?娴?閸氬稄绱癕ainForm.cs
+* 濡€虫健閸氬秶袨閿涙矮瀵岀粣妞剧秼
+* 閸旂喕鍏樼拠瀛樻閿涙艾娴愮€规艾绔风仦鈧稉鑽ゆ櫕闂堫澁绱濋弨顖涘瘮婢舵矮鎹㈤崝鈥虫健楠炴儼顢戦幍褑顢?
+* 娴?   閼板拑绱癆I Assistant
+* 閸掓稑缂撻弮銉︽埂閿?026-03-10
+* 閻?閺?閸欏嚖绱?.0
+* 闁?鐠?閸欏嚖绱?
+* 娣囶喗鏁奸崢鍡楀蕉閿?
+*
+* 娣囶喗鏁奸弮銉︽埂       婵挸鎮?           閸愬懎顔?
+* ---------------------------------------------------------------------------
+* 2026-03-10    AI Assistant     閸掓繆鐦悧鍫熸拱
+*
+******************************************************************************/
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using CDMClaw.Core;
+using CDMClaw.Core.AI;
+using CDMClaw.Core.WeWork;
+
+namespace CDMClaw.Windows
+{
+    /// <summary>
+    /// 闁板秶鐤嗙猾?
+    /// </summary>
+    public class Configuration
+    {
+        public AgentConfiguration AgentConfig { get; set; } = new AgentConfiguration();
+        public System.Collections.Generic.List<WeWorkConfig>? WeWorkConfigs { get; set; }
+        public string DefaultWeWork { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// 閸ュ搫鐣剧敮鍐ㄧ湰娑撹崵鐛ユ担鎿勭礉閺€顖涘瘮婢舵矮鎹㈤崝鈥虫健楠炴儼顢戦幍褑顢?
+    /// </summary>
+    public partial class MainForm : Form
+    {
+        private CDMClawApp? _app;
+        private readonly List<TaskInfo> _tasks = new List<TaskInfo>();
+        private readonly List<CancellationTokenSource?> _taskCancellations = new List<CancellationTokenSource?>();
+        private int _selectedTaskIndex = 0;
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝乤inForm
+        * 閸戣姤鏆熼幓蹇氬牚閿涙碍鐎柅鐘插毐閺?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙碍妫?
+        *******************************************************************************/
+        public MainForm()
+        {
+            InitializeComponent();
+            InitializeTasks();
+            taskBarControl1.TaskSelected += TaskBarControl1_TaskSelected;
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝乤inForm_Load
+        * 閸戣姤鏆熼幓蹇氬牚閿涙氨鐛ユ担鎾冲鏉炴垝绨ㄦ禒?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿?
+        *           sender - 娴滃娆㈤崣鎴︹偓浣解偓?
+        *           e - 娴滃娆㈤崣鍌涙殶
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private async void MainForm_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                UpdateStatus("濮濓絽婀崚婵嗩潗閸栨渿DMClaw缁崵绮?..");
+
+                // 閸旂姾娴囬柊宥囩枂
+                var config = LoadConfiguration();
+                if (config == null)
+                {
+                    MessageBox.Show("閺冪姵纭堕崝鐘烘祰闁板秶鐤嗛弬鍥︽", "闁挎瑨顕?, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // 閸掓稑缂撻獮璺哄灥婵瀵叉惔鏃傛暏鐎圭偘绶?
+                _app = new CDMClawApp();
+                await _app.InitializeAsync(config.AgentConfig, config.WeWorkConfigs, config.DefaultWeWork, false);
+
+                // 閺囧瓨鏌婃禒璇插閸ф娈慉gent閸掓銆?
+                UpdateAgentComboBoxes();
+
+                UpdateStatus("缁崵绮洪崚婵嗩潗閸栨牕鐣幋?);
+                connectionStatus.Text = "閸戝棗顦亸杈╁崕 - 閻愮懓鍤崚閿嬫煀濞村鐦潻鐐村复";
+
+                // 瀵倹顒炲ù瀣槸鏉╃偞甯?
+                _ = Task.Run(async () =>
+                {
+                    await Task.Delay(500);
+                    await UpdateConnectionStatusAsync();
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"閸掓繂顫愰崠鏍с亼鐠? {ex.Message}", "闁挎瑨顕?, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                UpdateStatus("閸掓繂顫愰崠鏍с亼鐠?);
+            }
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝€oadConfiguration
+        * 閸戣姤鏆熼幓蹇氬牚閿涙艾濮炴潪浠嬪帳缂冾喗鏋冩禒?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙onfiguration? - 闁板秶鐤嗙€电钖?
+        *******************************************************************************/
+        private Configuration? LoadConfiguration()
+        {
+            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cdmclaw.json");
+            if (!File.Exists(configPath))
+            {
+                configPath = "cdmclaw.json";
+            }
+
+            if (!File.Exists(configPath))
+            {
+                return null;
+            }
+
+            string json = File.ReadAllText(configPath);
+            return System.Text.Json.JsonSerializer.Deserialize<Configuration>(json);
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝巔dateAgentComboBoxes
+        * 閸戣姤鏆熼幓蹇氬牚閿涙碍娲块弬鐗堝閺堝鎹㈤崝鈥虫健閻ㄥ嚈gent娑撳濯洪崚妤勩€?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void UpdateAgentComboBoxes()
+        {
+            if (_app == null) return;
+
+            taskAgentComboBox.Items.Clear();
+            foreach (var agent in _app.AgentManager.GetAllAgents())
+            {
+                taskAgentComboBox.Items.Add(agent.Name);
+            }
+
+            if (taskAgentComboBox.Items.Count > 0)
+            {
+                string? currentAgent = _tasks.Count > _selectedTaskIndex ? _tasks[_selectedTaskIndex].AgentName : null;
+                if (!string.IsNullOrEmpty(currentAgent) && taskAgentComboBox.Items.Contains(currentAgent))
+                {
+                    taskAgentComboBox.SelectedItem = currentAgent;
+                }
+                else
+                {
+                    taskAgentComboBox.SelectedIndex = 0;
+                    if (_tasks.Count > _selectedTaskIndex)
+                    {
+                        _tasks[_selectedTaskIndex].AgentName = taskAgentComboBox.Text;
+                    }
+                }
+
+                foreach (var task in _tasks)
+                {
+                    if (string.IsNullOrEmpty(task.AgentName))
+                    {
+                        task.AgentName = taskAgentComboBox.Items[0]!.ToString() ?? string.Empty;
+                    }
+                }
+            }
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝巔dateConnectionStatusAsync
+        * 閸戣姤鏆熼幓蹇氬牚閿涙艾绱撳銉︽纯閺傜檰gent鏉╃偞甯撮悩鑸碘偓?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙瓖ask - 瀵倹顒炴禒璇插
+        *******************************************************************************/
+        private async Task UpdateConnectionStatusAsync()
+        {
+            try
+            {
+                if (_app == null) return;
+
+                var results = await _app.AgentManager.TestAllConnectionsAsync();
+                var status = new System.Collections.Generic.List<string>();
+
+                foreach (var kvp in results)
+                {
+                    status.Add($"{kvp.Key}: {(kvp.Value ? "閸︺劎鍤? : "缁傝崵鍤?)}");
+                }
+
+                if (InvokeRequired)
+                {
+                    BeginInvoke(() =>
+                    {
+                        connectionStatus.Text = string.Join(" | ", status);
+                    });
+                }
+                else
+                {
+                    connectionStatus.Text = string.Join(" | ", status);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (InvokeRequired)
+                {
+                    BeginInvoke(() =>
+                    {
+                        connectionStatus.Text = $"鏉╃偞甯撮悩鑸碘偓浣规纯閺傛澘銇戠拹? {ex.Message}";
+                    });
+                }
+                else
+                {
+                    connectionStatus.Text = $"鏉╃偞甯撮悩鑸碘偓浣规纯閺傛澘銇戠拹? {ex.Message}";
+                }
+            }
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝巔dateStatus
+        * 閸戣姤鏆熼幓蹇氬牚閿涙碍娲块弬鎵Ц閹焦鐖?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿?
+        *           status - 閻樿埖鈧椒淇婇幁?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void UpdateStatus(string status)
+        {
+            statusLabel.Text = status;
+        }
+
+        private void InitializeTasks()
+        {
+            _tasks.Clear();
+            _taskCancellations.Clear();
+
+            for (int i = 0; i < 4; i++)
+            {
+                var task = new TaskInfo
+                {
+                    Name = $"Task {i + 1}",
+                    Description = string.Empty,
+                    Status = TaskAIStatus.Pending,
+                    CreatedTime = DateTime.Now,
+                    AgentName = string.Empty
+                };
+
+                _tasks.Add(task);
+                _taskCancellations.Add(null);
+                taskBarControl1.UpdateTaskName(i, task.Name);
+            }
+
+            _selectedTaskIndex = 0;
+            UpdateTaskDetails();
+        }
+
+        private void TaskBarControl1_TaskSelected(object? sender, EventArgs e)
+        {
+            SaveCurrentTaskFromUI();
+            _selectedTaskIndex = taskBarControl1.SelectedTaskIndex;
+            UpdateTaskDetails();
+        }
+
+        private void SaveCurrentTaskFromUI()
+        {
+            if (_tasks.Count == 0) return;
+
+            var task = _tasks[_selectedTaskIndex];
+            task.Name = taskNameTextBox.Text;
+            task.Description = taskDescriptionTextBox.Text;
+            task.AgentName = taskAgentComboBox.Text;
+            taskBarControl1.UpdateTaskName(_selectedTaskIndex, task.Name);
+        }
+
+        private void UpdateTaskDetails()
+        {
+            if (_tasks.Count == 0) return;
+
+            var task = _tasks[_selectedTaskIndex];
+            taskNameTextBox.Text = task.Name;
+            taskDescriptionTextBox.Text = task.Description;
+
+            if (taskAgentComboBox.Items.Count > 0)
+            {
+                if (!string.IsNullOrEmpty(task.AgentName) && taskAgentComboBox.Items.Contains(task.AgentName))
+                {
+                    taskAgentComboBox.SelectedItem = task.AgentName;
+                }
+                else
+                {
+                    taskAgentComboBox.SelectedIndex = 0;
+                    task.AgentName = taskAgentComboBox.Text;
+                }
+            }
+
+            resultTextBox.Text = task.Result;
+            logTextBox.Text = string.Join(Environment.NewLine, task.Logs);
+            UpdateStatusDisplay(task);
+        }
+
+        private void UpdateStatusDisplay(TaskInfo task)
+        {
+            switch (task.Status)
+            {
+                case TaskAIStatus.Pending:
+                    statusLabel2.Text = "Pending";
+                    statusLabel2.ForeColor = System.Drawing.Color.Gray;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 0;
+                    break;
+                case TaskAIStatus.Running:
+                    statusLabel2.Text = "Running";
+                    statusLabel2.ForeColor = System.Drawing.Color.Blue;
+                    executeButton.Enabled = false;
+                    stopButton.Enabled = true;
+                    progressBar.Style = ProgressBarStyle.Marquee;
+                    break;
+                case TaskAIStatus.Completed:
+                    statusLabel2.Text = "Completed";
+                    statusLabel2.ForeColor = System.Drawing.Color.Green;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 100;
+                    break;
+                case TaskAIStatus.Cancelled:
+                    statusLabel2.Text = "Cancelled";
+                    statusLabel2.ForeColor = System.Drawing.Color.Orange;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 0;
+                    break;
+                case TaskAIStatus.Failed:
+                    statusLabel2.Text = "Failed";
+                    statusLabel2.ForeColor = System.Drawing.Color.Red;
+                    executeButton.Enabled = true;
+                    stopButton.Enabled = false;
+                    progressBar.Style = ProgressBarStyle.Blocks;
+                    progressBar.Value = 0;
+                    break;
+            }
+        }
+
+        private void AppendLog(TaskInfo task, string message)
+        {
+            string entry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}";
+            task.Logs.Add(entry);
+
+            RunOnUi(() =>
+            {
+                if (_tasks.Count > _selectedTaskIndex && ReferenceEquals(task, _tasks[_selectedTaskIndex]))
+                {
+                    logTextBox.AppendText(entry + Environment.NewLine);
+                    logTextBox.ScrollToCaret();
+                }
+            });
+        }
+
+        private void RunOnUi(Action action)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke(action);
+            }
+            else
+            {
+                action();
+            }
+        }
+
+        private void ExecuteSelectedTask()
+        {
+            SaveCurrentTaskFromUI();
+            _ = ExecuteTaskAsync(_selectedTaskIndex);
+        }
+
+        private void StopSelectedTask()
+        {
+            CancelTask(_selectedTaskIndex);
+        }
+
+        private void CancelTask(int index)
+        {
+            if (index < 0 || index >= _tasks.Count) return;
+
+            _taskCancellations[index]?.Cancel();
+
+            var task = _tasks[index];
+            if (task.Status == TaskAIStatus.Running)
+            {
+                task.Status = TaskAIStatus.Cancelled;
+                AppendLog(task, "Task cancelled");
+                RunOnUi(() =>
+                {
+                    if (index == _selectedTaskIndex)
+                    {
+                        UpdateStatusDisplay(task);
+                    }
+                });
+            }
+        }
+
+        private async Task ExecuteTaskAsync(int index)
+        {
+            if (_app == null) return;
+            if (index < 0 || index >= _tasks.Count) return;
+
+            var task = _tasks[index];
+            if (task.Status == TaskAIStatus.Running) return;
+
+            if (index == _selectedTaskIndex)
+            {
+                SaveCurrentTaskFromUI();
+            }
+
+            _taskCancellations[index]?.Dispose();
+            var cts = new CancellationTokenSource();
+            _taskCancellations[index] = cts;
+
+            task.Status = TaskAIStatus.Running;
+            task.StartTime = DateTime.Now;
+            task.EndTime = null;
+            task.Result = string.Empty;
+            task.Logs.Clear();
+
+            RunOnUi(() =>
+            {
+                if (index == _selectedTaskIndex)
+                {
+                    resultTextBox.Text = string.Empty;
+                    logTextBox.Text = string.Empty;
+                    UpdateStatusDisplay(task);
+                }
+            });
+
+            AppendLog(task, $"Task started: {task.Name}");
+            if (!string.IsNullOrEmpty(task.AgentName))
+            {
+                AppendLog(task, $"Agent: {task.AgentName}");
+            }
+
+            try
+            {
+                string result = string.IsNullOrEmpty(task.AgentName)
+                    ? await _app.ProcessQueryAsync(task.Description)
+                    : await _app.ProcessQueryAsync(task.Description, task.AgentName);
+
+                if (cts.IsCancellationRequested)
+                {
+                    SetCancelledAfterRun(index);
+                    return;
+                }
+
+                task.Result = result;
+                task.Status = TaskAIStatus.Completed;
+                task.EndTime = DateTime.Now;
+                AppendLog(task, "Task completed");
+
+                RunOnUi(() =>
+                {
+                    if (index == _selectedTaskIndex)
+                    {
+                        resultTextBox.Text = result;
+                        UpdateStatusDisplay(task);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                if (cts.IsCancellationRequested)
+                {
+                    SetCancelledAfterRun(index);
+                    return;
+                }
+
+                task.Status = TaskAIStatus.Failed;
+                AppendLog(task, $"Task failed: {ex.Message}");
+                RunOnUi(() =>
+                {
+                    if (index == _selectedTaskIndex)
+                    {
+                        UpdateStatusDisplay(task);
+                    }
+                });
+            }
+        }
+
+        private void SetCancelledAfterRun(int index)
+        {
+            if (index < 0 || index >= _tasks.Count) return;
+
+            var task = _tasks[index];
+            task.Status = TaskAIStatus.Cancelled;
+            AppendLog(task, "Task cancelled");
+
+            RunOnUi(() =>
+            {
+                if (index == _selectedTaskIndex)
+                {
+                    UpdateStatusDisplay(task);
+                }
+            });
+        }
+
+        // ==================== 閼挎粌宕熸禍瀣╂婢跺嫮鎮?====================
+
+        private void NewTaskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CreateNewTask();
+        }
+
+        private void ExitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void AgentSettingsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowAgentSettings();
+        }
+
+        private void RefreshToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            RefreshAll();
+        }
+
+        private void AboutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowAbout();
+        }
+
+        private void TaskListToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // 娴犺濮熼崚妤勩€?- 閺嗗倷绗夌€圭偟骞?
+        }
+
+        private void EditTaskToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // 缂傛牞绶禒璇插 - 閺嗗倷绗夌€圭偟骞?
+        }
+
+        // ==================== 瀹搞儱鍙块弽蹇庣皑娴犺泛顦╅悶?====================
+
+        private void NewTaskButton_Click(object sender, EventArgs e)
+        {
+            CreateNewTask();
+        }
+
+        private void RefreshButton_Click(object sender, EventArgs e)
+        {
+            RefreshAll();
+        }
+
+        private void AgentSettingsButton_Click(object sender, EventArgs e)
+        {
+            ShowAgentSettings();
+        }
+
+        private void ExecuteAllButton_Click(object sender, EventArgs e)
+        {
+            ExecuteAllTasks();
+        }
+
+        private void StopAllButton_Click(object sender, EventArgs e)
+        {
+            StopAllTasks();
+        }
+
+        private void ExecuteButton_Click(object sender, EventArgs e)
+        {
+            ExecuteSelectedTask();
+        }
+
+        private void StopButton_Click(object sender, EventArgs e)
+        {
+            StopSelectedTask();
+        }
+
+        // ==================== 閸旂喕鍏樼€圭偟骞?====================
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍娆硆eateNewTask
+        * 閸戣姤鏆熼幓蹇氬牚閿涙艾鍨卞鐑樻煀娴犺濮熼敍鍫ュ櫢缂冾喚顑囨稉鈧稉顏冩崲閸斺€虫健閿?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void CreateNewTask()
+        {
+            // 閺嗗倹妞傛稉宥呬粵婢跺嫮鎮婇敍灞兼崲閸斺€虫健閸欘垯浜掗幍瀣З缂傛牞绶?
+            MessageBox.Show("鐠囬娲块幒銉ユ躬娴犺濮熼崸妞捐厬缂傛牞绶禒璇插娣団剝浼?, "閹绘劗銇?, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍娆祒ecuteAllTasks
+        * 閸戣姤鏆熼幓蹇氬牚閿涙碍澧界悰灞惧閺堝鎹㈤崝?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void ExecuteAllTasks()
+        {
+            SaveCurrentTaskFromUI();
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                _ = ExecuteTaskAsync(i);
+            }
+            UpdateStatus("Running all tasks...");
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝媡opAllTasks
+        * 閸戣姤鏆熼幓蹇氬牚閿涙艾浠犲銏″閺堝鎹㈤崝?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void StopAllTasks()
+        {
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                CancelTask(i);
+            }
+            UpdateStatus("Stopped all tasks");
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝奺freshAll
+        * 閸戣姤鏆熼幓蹇氬牚閿涙艾鍩涢弬鐗堝閺堝鍞寸€?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void RefreshAll()
+        {
+            UpdateStatus("濮濓絽婀崚閿嬫煀鏉╃偞甯撮悩鑸碘偓?..");
+            _ = UpdateConnectionStatusAsync();
+            UpdateStatus("閸掗攱鏌婄€瑰本鍨?);
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝媓owAgentSettings
+        * 閸戣姤鏆熼幓蹇氬牚閿涙碍妯夌粈绡坓ent鐠佸墽鐤嗙€电鐦藉?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void ShowAgentSettings()
+        {
+            if (_app == null)
+            {
+                MessageBox.Show("缁崵绮洪張顏勫灥婵瀵?, "闁挎瑨顕?, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            try
+            {
+                var agentConfig = LoadAgentConfiguration();
+                using (var dialog = new AgentSettingsDialog(agentConfig))
+                {
+                    if (dialog.ShowDialog() == DialogResult.OK)
+                    {
+                        var newConfig = LoadAgentConfiguration();
+                        if (newConfig != null)
+                        {
+                            _app.AgentManager.LoadFromConfiguration(newConfig);
+                            UpdateAgentComboBoxes();
+                            connectionStatus.Text = "Agent闁板秶鐤嗗鍙夋纯閺?;
+                            UpdateStatus("Agent闁板秶鐤嗗鍙夋纯閺?);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"閹垫挸绱慉gent鐠佸墽鐤嗘径杈Е: {ex.Message}", "闁挎瑨顕?, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝€oadAgentConfiguration
+        * 閸戣姤鏆熼幓蹇氬牚閿涙艾濮炴潪绱竒ent闁板秶鐤?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙gentConfiguration? - Agent闁板秶鐤嗙€电钖?
+        *******************************************************************************/
+        private AgentConfiguration? LoadAgentConfiguration()
+        {
+            string configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cdmclaw.json");
+            if (!File.Exists(configPath))
+            {
+                configPath = "cdmclaw.json";
+            }
+
+            if (!File.Exists(configPath))
+            {
+                return null;
+            }
+
+            string json = File.ReadAllText(configPath);
+            return System.Text.Json.JsonSerializer.Deserialize<Configuration>(json)?.AgentConfig;
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝媓owAbout
+        * 閸戣姤鏆熼幓蹇氬牚閿涙碍妯夌粈鍝勫彠娴滃骸顕拠婵囶攱
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿涙碍妫?
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void ShowAbout()
+        {
+            MessageBox.Show(
+                "CDMClaw - 娑擃亙姹堿I閸斺晜澧滅化鑽ょ埠 V1.0\n\n" +
+                "Copyright (C) 2023-2028\n" +
+                "SHENZHEN KINGDOM Co., Ltd.\n\n" +
+                "閸ュ搫鐣剧敮鍐ㄧ湰娑撹崵鏅棃顫礉閺€顖涘瘮婢舵矮鎹㈤崝鈥虫健楠炴儼顢戦幍褑顢?,
+                "閸忓厖绨?,
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        /*******************************************************************************
+        * 閸戣姤鏆熼崥宥囆為敍姝乤inForm_FormClosing
+        * 閸戣姤鏆熼幓蹇氬牚閿涙氨鐛ユ担鎾冲彠闂傤厺绨ㄦ禒?
+        * 瀵偓閸欐垳姹夐崨姗堢窗AI Assistant
+        *
+        * 閸欏倹鏆熺拠瀛樻閿?
+        *           sender - 娴滃娆㈤崣鎴︹偓浣解偓?
+        *           e - 娴滃娆㈤崣鍌涙殶
+        * 鏉╂柨娲栫紒鎾寸亯閿涙oid
+        *******************************************************************************/
+        private void MainForm_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            // 閸嬫粍顒涢幍鈧張澶夋崲閸?
+            StopAllTasks();
+        }
+    }
+}

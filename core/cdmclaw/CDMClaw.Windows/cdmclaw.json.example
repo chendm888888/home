@@ -43,6 +43,8 @@
     "IdField": "uuid",
     "RequirementIdField": "issue_id",
     "ProductIdField": "product_id",
+    "DeveloperField": "developer",
+    "RequirementStatusField": "requirement_status",
     "NameField": "title",
     "DescriptionField": "description",
     "CreatedTimeField": "synced_at",

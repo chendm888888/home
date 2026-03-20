@@ -44,6 +44,8 @@ namespace CDMClaw.Windows
         public string IdField { get; set; } = "uuid";
         public string RequirementIdField { get; set; } = "issue_id";
         public string ProductIdField { get; set; } = "product_id";
+        public string DeveloperField { get; set; } = "developer";
+        public string RequirementStatusField { get; set; } = "requirement_status";
         public string NameField { get; set; } = "title";
         public string DescriptionField { get; set; } = "description";
         public string CreatedTimeField { get; set; } = "synced_at";

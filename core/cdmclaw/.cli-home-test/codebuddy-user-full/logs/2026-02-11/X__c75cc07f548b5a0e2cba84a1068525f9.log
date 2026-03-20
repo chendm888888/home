@@ -1,0 +1,510 @@
+Workspace Path: c:\Users\X
+[2026/2/11 09:12:52.115] [Info] [LSPManager]  LSP Manager initialized
+[2026/2/11 09:12:52.215] [Info] [CliSettingSourcesProvider]  Setting sources initialized: user -> project -> local
+[2026/2/11 09:12:52.215] [Info] [CliSettingsProvider]  CLI settings initialized: {}
+[2026/2/11 09:12:52.223] [Info] [ClientProductProvider]  Reading product configuration from C:\Users\X\AppData\Local\nvm\v24.12.0\node_modules\@tencent-ai\codebuddy-code\product.json
+[2026/2/11 09:12:52.223] [Info] [ClientProductProvider]  Product configuration loaded and cached successfully
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/2/11 09:12:52.223] [Info] [LSPManager]  Loaded LSP configurations from all enabled plugins
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/2/11 09:12:52.223] [Info] [PluginManager]  Loaded 0 marketplaces (1 built-in)
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.223] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/2/11 09:12:52.223] [Info] [PluginManager]  Checking for built-in marketplaces to install...
+[2026/2/11 09:12:52.224] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/2/11 09:12:52.224] [Info] [PluginManager]  Found 1 built-in marketplace(s)
+[2026/2/11 09:12:52.224] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.224] [Info] [PluginManager]  Installing 1 built-in marketplace(s) in parallel...
+[2026/2/11 09:12:52.224] [Info] [PluginManager]  Installing built-in marketplace 'codebuddy-plugins-official'...
+[2026/2/11 09:12:52.224] [Info] [PluginManager]  Adding marketplace from source: https://cnb.cool/codebuddy/marketplace
+[2026/2/11 09:12:52.224] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.224] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.224] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.224] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://www.codebuddy.ai
+[2026/2/11 09:12:52.224] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/2/11 09:12:52.444] [Info] starting POST /agent
+[2026/2/11 09:12:52.459] [Info] [SessionMiddleware] getOrCreateSession: sessionId=undefined, forkSession=undefined, resume=false
+[2026/2/11 09:12:52.459] [Info] [SessionMiddleware] findExistingSession called with sessionId: undefined, shouldContinue: false
+[2026/2/11 09:12:52.459] [Info] [SessionMiddleware] No existing session found, will create new one
+[2026/2/11 09:12:52.464] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.480] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.488] [Error] Error: ENOENT: no such file or directory, open 'C:\Users\X\.codebuddy\user-state.json'
+[2026/2/11 09:12:52.506] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.508] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.511] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.518] [Info] SessionAbortMiddleware: Starting to handle request
+[2026/2/11 09:12:52.518] [Info] SessionAbortMiddleware: Monitoring session b6749b72-9443-4c84-8ecb-e3ea8726a683, print=false, acp=false, outputFormat=text, inputFormat=text
+[2026/2/11 09:12:52.518] [Info] SessionAbortMiddleware: Registering socket close listener for session b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:12:52.588] [Info] SessionAbortMiddleware: next() completed for session b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:12:52.588] [Info] SessionAbortMiddleware: Cleaning up listeners for session b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:12:52.588] [Info] SessionAbortMiddleware: Connection close event fired for session b6749b72-9443-4c84-8ecb-e3ea8726a683, state={"responseEnded":false,"writableEnded":false,"finished":false,"writableLength":0,"writableCorked":0,"destroyed":false,"print":false,"acp":false,"outputFormat":"text","inputFormat":"text","hasAbortController":true,"alreadyAborted":false}
+[2026/2/11 09:12:52.588] [Warning] HTTP connection closed prematurely for session b6749b72-9443-4c84-8ecb-e3ea8726a683, aborting session, info={"print":false,"acp":false,"outputFormat":"text","socketRemoteAddress":"127.0.0.1","socketRemotePort":20186}
+[2026/2/11 09:12:52.590] [Info] ending POST /agent [163ms]
+[2026/2/11 09:12:52.640] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.669] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.677] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.759] [Info] [MemoryLoader]  Loaded 3 memory rules:
+  [user] [always] C:\Users\X\.codebuddy\rules\AI代码生成注释规范.mdc
+  [user] [always] C:\Users\X\.codebuddy\rules\指针使用规范.mdc
+  [user] [always] C:\Users\X\.codebuddy\rules\注释规范.md.mdc
+[2026/2/11 09:12:52.906] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:52.979] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.042] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.103] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.157] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.209] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.261] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.312] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.372] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.422] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.475] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.523] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.576] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.623] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.672] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.744] [Info] [HotReload] Watching 8 paths for changes
+[2026/2/11 09:12:53.749] [Info] [HotReload] Watching 8 paths for changes
+[2026/2/11 09:12:53.749] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.797] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.856] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.909] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:53.958] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.020] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.080] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.138] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.183] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.230] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.274] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.276] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.320] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.366] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.367] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.439] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.494] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.541] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.595] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.644] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.701] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.771] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.850] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.902] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:54.954] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.001] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.051] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.099] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.150] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.219] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.282] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.285] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.334] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.336] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.338] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.340] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.342] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.344] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.346] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.347] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.390] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.433] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.480] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.482] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.536] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.579] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.620] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.661] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.702] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.741] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.779] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.829] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.876] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.927] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.976] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:55.978] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.039] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.097] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.150] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.207] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.264] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.482] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.534] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.593] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.648] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.649] [Info] SessionAbortMiddleware: onConnectionClose already executed for session b6749b72-9443-4c84-8ecb-e3ea8726a683, skipping duplicate call
+[2026/2/11 09:12:56.710] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.766] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.814] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.815] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.816] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.868] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.923] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:56.972] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:57.027] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.429] [Info] [HotReload] Triggered by plugins change: C:\Users\X\.codebuddy\plugins/marketplaces
+[2026/2/11 09:12:59.429] [Info] [HotReload] Completed for plugins
+[2026/2/11 09:12:59.433] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.436] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.438] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.440] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.443] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.445] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/2/11 09:12:59.454] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.458] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.465] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://www.codebuddy.ai
+[2026/2/11 09:12:59.465] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/2/11 09:12:59.788] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.791] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.794] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.849] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.851] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.924] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.927] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.994] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:12:59.996] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.064] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.067] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.143] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.146] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.222] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.225] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.295] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.297] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.368] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.371] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.460] [Info] [ProductManager.sync] Triggered by plugin changes
+[2026/2/11 09:13:00.464] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.466] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.469] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.473] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.544] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.544] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.547] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.548] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.637] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.638] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.641] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.641] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.725] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.728] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.801] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.804] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.874] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:00.877] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.120] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.123] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.192] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.195] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.263] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.267] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.342] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.345] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.417] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.421] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.499] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.501] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.576] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.579] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.649] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.652] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.726] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.729] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.798] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.801] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.867] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.869] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.927] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.930] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.932] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.994] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:01.997] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.059] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.061] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.114] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.116] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.174] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.176] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.236] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.238] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.295] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.298] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.351] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.353] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.409] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.412] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.470] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.473] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.530] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.532] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.599] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.602] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.668] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.670] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.738] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.740] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.810] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.813] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.888] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.890] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.971] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:02.973] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.047] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.050] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.122] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.125] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.128] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.201] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.204] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.206] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.210] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.212] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.218] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.221] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.225] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.227] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.296] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.299] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.376] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.379] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.452] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.455] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.461] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.534] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.537] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.601] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.604] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.673] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.676] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.746] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.749] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.818] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.821] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.887] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.889] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.956] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:03.958] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.027] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.030] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.087] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.089] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.144] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.146] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.207] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.210] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.212] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.273] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.275] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.337] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.339] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.393] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.396] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.456] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.458] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.520] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.522] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.586] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.588] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.654] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.656] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.722] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.724] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.789] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.792] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.859] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.862] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.926] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.929] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.993] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:04.996] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.061] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.063] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.125] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.127] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.194] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.197] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.256] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:05.258] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:11.327] [Info] [PluginManager]  Found 0 plugins in marketplace
+[2026/2/11 09:13:11.333] [Info] [PluginManager]  Marketplace codebuddy-plugins-official added successfully
+[2026/2/11 09:13:11.339] [Info] [PluginManager]  Successfully installed built-in marketplace 'codebuddy-plugins-official'
+[2026/2/11 09:13:11.339] [Info] [PluginManager]  Successfully installed 1 built-in marketplace(s): codebuddy-plugins-official
+[2026/2/11 09:13:11.339] [Info] [PluginManager]  Checking for marketplaces to install from settings...
+[2026/2/11 09:13:11.340] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:11.341] [Info] [PluginManager]  No new marketplaces to install from settings
+[2026/2/11 09:13:11.344] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/2/11 09:13:11.344] [Info] [PluginManager]  Loaded 1 marketplaces (1 built-in)
+[2026/2/11 09:13:11.344] [Info] [PluginManager]  Checking for missing enabled plugins...
+[2026/2/11 09:13:11.344] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:11.345] [Info] [PluginManager]  No enabled plugins configured
+[2026/2/11 09:13:12.343] [Info] [ProductManager.sync] Triggered by plugin changes
+[2026/2/11 09:13:12.345] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:12.346] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:12.348] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:12.350] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:12.351] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:12.352] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/2/11 09:13:12.356] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:12.357] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.064] [Info] [ApiKeyHelperProductProvider]  [ProductManager.sync] Triggered by directory trust and API Key Helper cache clear
+[2026/2/11 09:13:13.066] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.067] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.074] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.078] [Info] Status line manager started
+[2026/2/11 09:13:13.080] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.081] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.083] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.084] [Info] [HeaderDataLoadBox]  UI ready in 25274ms
+[2026/2/11 09:13:13.131] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.131] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.134] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.143] [Error] Failed to read settings file for scope user: ENOENT
+[2026/2/11 09:13:13.150] [Info] [HotReload] Triggered by settings change: c:\Users\X\.codebuddy/settings.json
+[2026/2/11 09:13:13.150] [Info] [HotReload] Completed for settings
+[2026/2/11 09:13:13.151] [Info] [HotReload] Triggered by settings change: C:\Users\X\.codebuddy/settings.json
+[2026/2/11 09:13:13.151] [Info] [HotReload] Completed for settings
+[2026/2/11 09:13:13.185] [Info] [ApiKeyHelperProductProvider]  Fetching new API Key from helper script due to cache expiration
+[2026/2/11 09:13:14.343] [Info] [HotReload] Triggered by plugins change: C:\Users\X\.codebuddy\plugins/known_marketplaces.json
+[2026/2/11 09:13:14.343] [Info] [HotReload] Completed for plugins
+[2026/2/11 09:13:14.347] [Info] [PluginManager]  Loaded 0 installed plugins
+[2026/2/11 09:13:14.351] [Info] [ApiKeyHelperProductProvider]  Fetching new API Key from helper script due to cache expiration
+[2026/2/11 09:13:15.355] [Info] [ProductManager.sync] Triggered by plugin changes
+[2026/2/11 09:13:15.362] [Info] [ApiKeyHelperProductProvider]  Fetching new API Key from helper script due to cache expiration
+[2026/2/11 09:13:16.359] [Info] [PluginManager]  Starting auto-update check for marketplaces
+[2026/2/11 09:13:16.359] [Info] [PluginManager]  No marketplaces need auto-update
+[2026/2/11 09:13:19.953] [Info] [ProductEnvService] Environment switched to: internal
+[2026/2/11 09:13:19.954] [Info] [AuthenticationManager]  [b5c32861a676973153fd26801ec9edd6] Start login...
+[2026/2/11 09:13:19.963] [Info] [ClientInternetEnviromentProductProvider]  Reading product configuration from C:\Users\X\AppData\Local\nvm\v24.12.0\node_modules\@tencent-ai\codebuddy-code\product.internal.json
+[2026/2/11 09:13:19.963] [Info] [ClientInternetEnviromentProductProvider]  Product configuration for environment 'internal' loaded and cached successfully
+[2026/2/11 09:13:19.970] [Info] [ApiKeyHelperProductProvider]  Fetching new API Key from helper script due to cache expiration
+[2026/2/11 09:13:20.247] [Info] [CliExternalUriOpener] Attempting to open URI: https://copilot.tencent.com/login?platform=CLI&state=61a116be-8fe4-4ad4-933f-f61e756c1ded
+[2026/2/11 09:13:21.348] [Info] [CliExternalUriOpener] UrlUtils.openUrl result: true
+[2026/2/11 09:14:49.550] [Info] [AuthenticationSessionListener] [auth_success: 陈道明]  认证成功,执行 Notification 钩子:
+[2026/2/11 09:14:49.564] [Info] [CloudProductManager]  fetch cloud product start
+[2026/2/11 09:14:49.564] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/2/11 09:14:49.564] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/2/11 09:14:49.564] [Info] [GitInfoCollector]  Starting directory scan: c:\Users\X
+[2026/2/11 09:14:49.564] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/2/11 09:14:49.618] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/2/11 09:14:49.802] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 239ms
+[2026/2/11 09:14:49.802] [Info] [GitInfoCollector]  Workspace path: c:\Users\X
+[2026/2/11 09:14:49.802] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/2/11 09:14:49.802] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/2/11 09:14:49.898] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/2/11 09:14:49.898] [Info] [Agent变更] 原有Agents数量: 12, 内容: [{"name":"cli","models":["glm-4.7","glm-4.6","glm-4.6v","deepseek-v3-2-volc","deepseek-v3.1","deepseek-v3-0324","kimi-k2.5","kimi-k2-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Plan"}]
+[2026/2/11 09:14:49.898] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/2/11 09:14:49.898] [Info] [Model变更] 原有Models数量: 11, 内容: ["Default","DeepSeek-V3.1-Terminus","DeepSeek-V3.2","GLM-4.7","GLM-4.6V","GLM-4.6","Hunyuan-Turbos","DeepSeek-V3","Kimi-K2-Thinking","Kimi-K2.5","Hunyuan Image V3"]
+[2026/2/11 09:14:49.898] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/2/11 09:14:49.942] [Info] [ApiKeyHelperProductProvider]  Fetching new API Key from helper script due to cache expiration
+[2026/2/11 09:14:49.945] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://copilot.tencent.com
+[2026/2/11 09:14:49.945] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/2/11 09:14:50.031] [Info] [CloudProductManager]  fetch cloud product start
+[2026/2/11 09:14:50.031] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/2/11 09:14:50.031] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/2/11 09:14:50.031] [Info] [GitInfoCollector]  Starting directory scan: c:\Users\X
+[2026/2/11 09:14:50.031] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/2/11 09:14:50.065] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/2/11 09:14:50.626] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 595ms
+[2026/2/11 09:14:50.626] [Info] [GitInfoCollector]  Workspace path: c:\Users\X
+[2026/2/11 09:14:50.626] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/2/11 09:14:50.626] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/2/11 09:14:50.830] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/2/11 09:14:50.832] [Info] [Agent变更] 原有Agents数量: 12, 内容: [{"name":"cli","models":["glm-4.7","glm-4.6","glm-4.6v","deepseek-v3-2-volc","deepseek-v3.1","deepseek-v3-0324","kimi-k2.5","kimi-k2-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Plan"}]
+[2026/2/11 09:14:50.832] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/2/11 09:14:50.832] [Info] [Model变更] 原有Models数量: 11, 内容: ["Default","DeepSeek-V3.1-Terminus","DeepSeek-V3.2","GLM-4.7","GLM-4.6V","GLM-4.6","Hunyuan-Turbos","DeepSeek-V3","Kimi-K2-Thinking","Kimi-K2.5","Hunyuan Image V3"]
+[2026/2/11 09:14:50.832] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/2/11 09:14:50.928] [Info] [ApiKeyHelperProductProvider]  Fetching new API Key from helper script due to cache expiration
+[2026/2/11 09:14:50.933] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://copilot.tencent.com
+[2026/2/11 09:14:50.933] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/2/11 09:15:10.704] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[message], input=[{type: message, id: e9e2df85-eea2-4a78-8bab-57289324c51a}]
+[2026/2/11 09:15:10.705] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.705] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.706] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=e9e2df85-eea2-4a78-8bab-57289324c51a, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=1
+[2026/2/11 09:15:10.706] [Info] [addHistory] EXECUTING_USER_PROMPT_SUBMIT_HOOKS sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.710] [Info] [addHistory] CREATING_CHECKPOINT sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.711] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[file-history-snapshot], input=[{type: file-history-snapshot, id: e859cb84-0ca8-4954-8a44-2300764f6884}]
+[2026/2/11 09:15:10.711] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:10.745] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.745] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.746] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.746] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.747] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=file-history-snapshot, id=e859cb84-0ca8-4954-8a44-2300764f6884, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=2
+[2026/2/11 09:15:10.747] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:10.809] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.809] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.809] [Info] [addHistory] LOCK_RELEASED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:10.810] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/2/11 09:15:10.811] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-4.7
+[2026/2/11 09:15:10.911] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/2/11 09:15:14.531] [Info] Received stream item role: assistant type: message
+[2026/2/11 09:15:14.531] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[message], input=[{type: message, id: FAKE_ID}]
+[2026/2/11 09:15:14.531] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.531] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.533] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=e029c4c7-e1d5-4a56-a8fa-d4f894af1af7, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=3
+[2026/2/11 09:15:14.533] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:14.572] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.572] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.572] [Info] [addHistory] LOCK_RELEASED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.577] [Info] [PromptSuggestionService]  Starting prompt suggestion generation
+[2026/2/11 09:15:14.582] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[], input=[]
+[2026/2/11 09:15:14.582] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.582] [Info] [addHistory] PARSED itemCount=0, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.582] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=0
+[2026/2/11 09:15:14.583] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.583] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.583] [Info] [addHistory] LOCK_RELEASED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:14.584] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-4.7
+[2026/2/11 09:15:14.617] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/2/11 09:15:16.254] [Info] [PromptSuggestionService]  Prompt suggestion generation completed, suggestion=Change to project directory
+[2026/2/11 09:15:17.836] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[message], input=[{type: message, id: d25b4fb9-7fff-4a75-a24d-54c0849e5952}]
+[2026/2/11 09:15:17.836] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.836] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.836] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=d25b4fb9-7fff-4a75-a24d-54c0849e5952, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=4
+[2026/2/11 09:15:17.836] [Info] [addHistory] EXECUTING_USER_PROMPT_SUBMIT_HOOKS sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.838] [Info] [addHistory] CREATING_CHECKPOINT sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.839] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[file-history-snapshot], input=[{type: file-history-snapshot, id: e9d1a184-d937-432b-b263-0254e78b1bf8}]
+[2026/2/11 09:15:17.839] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:17.851] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.851] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.851] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.851] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.852] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=file-history-snapshot, id=e9d1a184-d937-432b-b263-0254e78b1bf8, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=5
+[2026/2/11 09:15:17.852] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:17.864] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-4.7
+[2026/2/11 09:15:17.892] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.893] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.893] [Info] [addHistory] LOCK_RELEASED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:17.893] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/2/11 09:15:17.928] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/2/11 09:15:19.662] [Info] Received stream item role: assistant type: message
+[2026/2/11 09:15:19.662] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[message], input=[{type: message, id: FAKE_ID}]
+[2026/2/11 09:15:19.662] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.662] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.663] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=caf9707f-d337-4b0a-906f-d4717390a8cf, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=6
+[2026/2/11 09:15:19.663] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:19.666] [Info] [HandleInterruptions] Created deferred for tool: Bash, id: call_a35c1557b04f4cfb8d31270b, sessionId: b6749b72-9443-4c84-8ecb-e3ea8726a683, aborted: false
+[2026/2/11 09:15:19.679] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.679] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.679] [Info] [addHistory] LOCK_RELEASED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.680] [Info] Received stream item  type: function_call, callId: call_a35c1557b04f4cfb8d31270b
+[2026/2/11 09:15:19.680] [Info] [addHistory] START sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, storeId=undefined, types=[function_call], input=[{type: function_call, id: FAKE_ID}]
+[2026/2/11 09:15:19.680] [Info] [addHistory] LOCK_ACQUIRED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.680] [Info] [addHistory] PARSED itemCount=1, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.715] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=function_call, id=69d6325b-48d3-47ff-a24a-012fd4bb30df, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, historyLength=7
+[2026/2/11 09:15:19.715] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683, itemCount=1
+[2026/2/11 09:15:19.728] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=b6749b72-9443-4c84-8ecb-e3ea8726a683, sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.728] [Info] [addHistory] COMPLETED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.728] [Info] [addHistory] LOCK_RELEASED sessionId=b6749b72-9443-4c84-8ecb-e3ea8726a683
+[2026/2/11 09:15:19.872] [Info] [HandleInterruptions] Approval dialog shown for tool: Bash, id: call_a35c1557b04f4cfb8d31270b, waiting for user response...
+[2026/2/11 09:15:26.924] [Info] [Approve] User approved tool: Bash, id: call_a35c1557b04f4cfb8d31270b, alwaysApprove: false, scope: session
+[2026/2/11 09:15:26.924] [Info] [Approve] Single approval for: Bash
+[2026/2/11 09:15:26.924] [Info] [Approve] Success: Deferred resolved for tool: Bash, id: call_a35c1557b04f4cfb8d31270b
+[2026/2/11 09:15:26.924] [Info] [HandleInterruptions] Deferred resolved for tool: Bash, id: call_a35c1557b04f4cfb8d31270b
+[2026/2/11 09:15:26.924] [Info] [HandleInterruptions] Released global lock for tool: Bash, id: call_a35c1557b04f4cfb8d31270b
+[2026/2/11 09:15:26.928] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-4.7
+[2026/2/11 09:15:26.987] [Warning] [ShellService] PTY not available, using child_process fallback

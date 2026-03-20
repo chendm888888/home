@@ -1,0 +1,1193 @@
+Workspace Path: c:\Users\X
+[2026/3/11 17:25:46.097] [Info] [LSPManager]  LSP Manager initialized
+[2026/3/11 17:25:46.167] [Info] [ShellSnapshotService]  Shell snapshot warmup started
+[2026/3/11 17:25:46.173] [Info] [RemoteControlLifecycle]  Remote Control module initializing...
+[2026/3/11 17:25:46.173] [Info] [RemoteControlApiClient]  API client initialized
+[2026/3/11 17:25:46.173] [Info] [RemoteControlCentrifugoClient]  Centrifugo client initialized
+[2026/3/11 17:25:46.173] [Info] [RemoteControlMessageHandler]  Message handler initialized
+[2026/3/11 17:25:46.173] [Info] [RemoteControlService]  Initializing Remote Control Service...
+[2026/3/11 17:25:46.173] [Error] [RemoteControlLifecycle]  Failed to initialize Remote Control module: You are attempting to construct [function/class ti] in a synchronous way but it has asynchronous dependencies.
+[2026/3/11 17:25:46.173] [Info] [CliSettingSourcesProvider]  Setting sources initialized: user -> project -> local
+[2026/3/11 17:25:46.173] [Info] [ShellSnapshotService]  Snapshot script exec start. shellPath=C:\Program Files\Git\bin\bash.exe, timeoutMs=10000, maxBuffer=1048576
+[2026/3/11 17:25:46.173] [Info] [ShellSnapshotService]  Snapshot child process started. pid=36984
+[2026/3/11 17:25:46.174] [Info] [CliDispatcher]  stdin is TTY, skipping stdin read
+[2026/3/11 17:25:46.174] [Info] [CliSettingsProvider]  CLI settings initialized: {}
+[2026/3/11 17:25:46.184] [Info] [Startup] DefaultModeStrategy: waiting for auth initialization...
+[2026/3/11 17:25:46.203] [Info] [ClientProductProvider]  Reading product configuration from C:\Users\X\AppData\Local\nvm\v24.12.0\node_modules\@tencent-ai\codebuddy-code\product.json
+[2026/3/11 17:25:46.204] [Info] [ClientProductProvider]  Product configuration loaded and cached successfully
+[2026/3/11 17:25:46.373] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:46.375] [Info] [Startup] McpConfigManager.list: scope=project read completed (3ms)
+[2026/3/11 17:25:46.461] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/3/11 17:25:46.461] [Info] [PluginManager]  Loaded 1 marketplaces (1 built-in)
+[2026/3/11 17:25:46.503] [Info] [AuthenticationSessionListener] [auth_success: 陈道明]  认证成功,执行 Notification 钩子:
+[2026/3/11 17:25:46.504] [Info] [AuthenticationManager]  [d72f42aea2eb04ddae16c9b76efc06c4] Start refresh session...
+[2026/3/11 17:25:46.510] [Info] [Startup] DefaultModeStrategy: auth initialized
+[2026/3/11 17:25:46.510] [Info] [Startup] DefaultModeStrategy: entering interactive mode
+[2026/3/11 17:25:46.543] [Info] [PTY Service] WebSocket server initialized on HTTP upgrade
+[2026/3/11 17:25:46.543] [Info] [ACP Server] HTTP Server ready, auto-starting streamable-http mode
+[2026/3/11 17:25:46.585] [Info] [InstanceRegistryLifecycle]  Instance auto-registered: d7c96f26-6669-41be-ac7a-807737458875 (http://127.0.0.1:16051)
+[2026/3/11 17:25:46.601] [Info] [Startup] McpReadyService: not headless, skipping wait
+[2026/3/11 17:25:46.608] [Info] [Startup] McpReadyService: not headless, skipping wait
+[2026/3/11 17:25:46.611] [Info] [Startup] McpReadyService: not headless, skipping wait
+[2026/3/11 17:25:46.645] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/11 17:25:46.647] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/11 17:25:46.653] [Info] [Startup] McpConfigManager.list: scope=internal read completed (16ms)
+[2026/3/11 17:25:46.654] [Info] [Startup] McpConfigManager.list: scope=internal read completed (10ms)
+[2026/3/11 17:25:46.654] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:25:46.654] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/11 17:25:46.654] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/11 17:25:46.655] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/11 17:25:46.655] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/11 17:25:46.656] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/11 17:25:46.657] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/11 17:25:46.657] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (0ms)
+[2026/3/11 17:25:46.658] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/11 17:25:46.658] [Info] [Startup] PromptContextInitializer e6 completed in 5ms
+[2026/3/11 17:25:46.658] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:25:46.658] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/11 17:25:46.658] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/11 17:25:46.659] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/11 17:25:46.659] [Info] [Startup] PromptContextInitializer e5 completed in 4ms
+[2026/3/11 17:25:46.660] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:25:46.661] [Info] [Startup] McpConfigManager.list: scope=sdk read completed (7ms)
+[2026/3/11 17:25:46.662] [Info] [Startup] McpConfigManager.list: scope=sdk read completed (7ms)
+[2026/3/11 17:25:46.665] [Info] [Startup] McpConfigManager.list: scope=sdk read completed (4ms)
+[2026/3/11 17:25:46.665] [Info] [Startup] McpConfigManager.list: scope=sdk read completed (5ms)
+[2026/3/11 17:25:46.665] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/11 17:25:46.665] [Info] [Startup] McpConfigManager: reading MCP servers from plugins...
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager.list: scope=sdk read completed (6ms)
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager: reading MCP servers from plugins...
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager: reading MCP servers from plugins...
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager: reading MCP servers from plugins...
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/11 17:25:46.666] [Info] [Startup] McpConfigManager: reading MCP servers from plugins...
+[2026/3/11 17:25:46.671] [Info] [ClientInternetEnviromentProductProvider]  Reading product configuration from C:\Users\X\AppData\Local\nvm\v24.12.0\node_modules\@tencent-ai\codebuddy-code\product.internal.json
+[2026/3/11 17:25:46.671] [Info] [ClientInternetEnviromentProductProvider]  Product configuration for environment 'internal' loaded and cached successfully
+[2026/3/11 17:25:46.680] [Info] [RemoteControlService]  Remote Control baseUrl resolution: ENV_REMOTE_CONTROL_BASE_URL=(not set), SETTINGS_REMOTE_CONTROL_BASE_URL=(not set), ENV_CODEBUDDY_BASE_URL=(not set), DEFAULT=https://tencent.sso.codebuddy.cn/v2, finalBaseUrl=https://tencent.sso.codebuddy.cn/v2
+[2026/3/11 17:25:46.681] [Info] [RemoteControlService]  Generated hostId: 1baca337-d51e-46fa-b7bd-89107641fafc
+[2026/3/11 17:25:46.681] [Info] [RemoteControlApiClient]  Config set, baseUrl: https://tencent.sso.codebuddy.cn/v2
+[2026/3/11 17:25:46.681] [Info] [RemoteControlService]  Initialized, enabled: false, hostId: 1baca337-d51e-46fa-b7bd-89107641fafc
+[2026/3/11 17:25:46.681] [Info] [RemoteControlService]  User logged in, starting remote control service...
+[2026/3/11 17:25:46.737] [Info] [Startup] PromptContextInitializer e3 completed in 76ms
+[2026/3/11 17:25:46.737] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:25:46.737] [Info] [Startup] PromptContextInitializer eq completed in 3ms
+[2026/3/11 17:25:46.738] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:25:47.290] [Info] starting POST /agent
+[2026/3/11 17:25:47.349] [Info] [SessionMiddleware] getOrCreateSession: sessionId=undefined, forkSession=undefined, resume=false
+[2026/3/11 17:25:47.349] [Info] [SessionMiddleware] findExistingSession called with sessionId: undefined, shouldContinue: false
+[2026/3/11 17:25:47.349] [Info] [SessionMiddleware] No existing session found, will create new one
+[2026/3/11 17:25:48.130] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/11 17:25:48.130] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/11 17:25:48.130] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/11 17:25:48.130] [Info] [GitInfoCollector]  Starting directory scan: c:\Users\X
+[2026/3/11 17:25:48.130] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/11 17:25:48.197] [Info] [HotReload] Watching 8 paths for changes
+[2026/3/11 17:25:48.208] [Info] [HotReload] Watching 8 paths for changes
+[2026/3/11 17:25:48.613] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/11 17:25:49.000] [Info] [PluginManager]  Loaded 7 installed plugins
+[2026/3/11 17:25:49.036] [Info] [PluginManager]  Loading plugin components for pptx@codebuddy-plugins-official
+[2026/3/11 17:25:49.036] [Info] [Startup] McpConfigManager: got 7 installed plugins
+[2026/3/11 17:25:49.036] [Info] [Startup] McpConfigManager: got 7 installed plugins
+[2026/3/11 17:25:49.036] [Info] [Startup] McpConfigManager: got 7 installed plugins
+[2026/3/11 17:25:49.036] [Info] [Startup] McpConfigManager: got 7 installed plugins
+[2026/3/11 17:25:49.036] [Info] [Startup] McpConfigManager: got 7 installed plugins
+[2026/3/11 17:25:49.059] [Info] [PluginManager]  Checking for built-in marketplaces to install...
+[2026/3/11 17:25:49.059] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/3/11 17:25:49.060] [Info] [PluginManager]  Found 1 built-in marketplace(s)
+[2026/3/11 17:25:49.327] [Info] [ScheduledTasks] Started scheduler for session 73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:49.330] [Info] SessionAbortMiddleware: Starting to handle request
+[2026/3/11 17:25:49.330] [Info] SessionAbortMiddleware: Monitoring session 73df3b61-178a-474f-b817-436c74f3a32a, print=false, acp=false, outputFormat=text, inputFormat=text
+[2026/3/11 17:25:49.330] [Info] SessionAbortMiddleware: Registering socket close listener for session 73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:49.357] [Info] [Startup] AgentController.run: received request (print=false, hasPrompt=true)
+[2026/3/11 17:25:49.445] [Info] [ApiKeyHelperProductProvider]  [ProductManager.sync] Triggered by directory trust and API Key Helper cache clear
+[2026/3/11 17:25:49.445] [Warning] HookInputProcessor exe: SessionStart
+[2026/3/11 17:25:49.447] [Warning] HookInputProcessor exe: SessionStart
+[2026/3/11 17:25:49.447] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:49.450] [Info] SessionAbortMiddleware: next() completed for session 73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:49.450] [Info] SessionAbortMiddleware: Cleaning up listeners for session 73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:49.451] [Info] SessionAbortMiddleware: Connection close event fired for session 73df3b61-178a-474f-b817-436c74f3a32a, state={"responseEnded":false,"writableEnded":false,"finished":false,"writableLength":0,"writableCorked":0,"destroyed":false,"print":false,"acp":false,"outputFormat":"text","inputFormat":"text","hasAbortController":true,"alreadyAborted":false}
+[2026/3/11 17:25:49.451] [Warning] HTTP connection closed prematurely for session 73df3b61-178a-474f-b817-436c74f3a32a, aborting session, info={"print":false,"acp":false,"outputFormat":"text","socketRemoteAddress":"127.0.0.1","socketRemotePort":16052}
+[2026/3/11 17:25:49.454] [Info] ending POST /agent [2198ms]
+[2026/3/11 17:25:49.471] [Info] [Startup] AgentService.runDefault: getting default agent...
+[2026/3/11 17:25:49.471] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:49.497] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:49.497] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:49.539] [Info] [PluginManager]  All built-in marketplaces are already installed
+[2026/3/11 17:25:49.540] [Info] [PluginManager]  Checking for marketplaces to install from settings...
+[2026/3/11 17:25:49.572] [Info] Status line manager started
+[2026/3/11 17:25:49.572] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:49.575] [Info] [PluginManager]  No new marketplaces to install from settings
+[2026/3/11 17:25:49.617] [Info] [PluginLoaderManager]  Loading plugin components for pptx@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\pptx
+[2026/3/11 17:25:49.619] [Info] [PluginLoaderManager]  Loaded plugin components for pptx@codebuddy-plugins-official: 0 agent(s), 0 command(s), 0 skill(s), 0 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:49.669] [Info] [PluginManager]  Loading plugin components for pdf@codebuddy-plugins-official
+[2026/3/11 17:25:49.929] [Info] [BuiltInMarketplaceProvider]  Found 1 built-in marketplace(s)
+[2026/3/11 17:25:50.179] [Info] [PluginManager]  Loaded 1 marketplaces (1 built-in)
+[2026/3/11 17:25:50.180] [Info] [PluginManager]  Checking for missing enabled plugins...
+[2026/3/11 17:25:51.213] [Info] [PluginLoaderManager]  Loading plugin components for pdf@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\pdf
+[2026/3/11 17:25:51.213] [Info] [PluginLoaderManager]  Loaded plugin components for pdf@codebuddy-plugins-official: 0 agent(s), 0 command(s), 0 skill(s), 0 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:51.248] [Info] [PluginManager]  Loading plugin components for docx@codebuddy-plugins-official
+[2026/3/11 17:25:52.860] [Info] [PluginLoaderManager]  Loading plugin components for docx@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\docx
+[2026/3/11 17:25:52.861] [Info] [PluginLoaderManager]  Loaded plugin components for docx@codebuddy-plugins-official: 0 agent(s), 0 command(s), 0 skill(s), 0 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:52.895] [Info] [PluginManager]  Loading plugin components for xlsx@codebuddy-plugins-official
+[2026/3/11 17:25:52.923] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 4794ms
+[2026/3/11 17:25:52.923] [Info] [GitInfoCollector]  Workspace path: c:\Users\X
+[2026/3/11 17:25:52.924] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/11 17:25:52.924] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/11 17:25:53.245] [Info] [PluginManager]  All enabled plugins are already installed
+[2026/3/11 17:25:53.428] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/11 17:25:53.431] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/11 17:25:53.431] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/11 17:25:53.431] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/11 17:25:53.431] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/11 17:25:53.607] [Info] [PluginManager]  Loading plugin components for agent-browser@codebuddy-plugins-official
+[2026/3/11 17:25:53.607] [Info] [PluginManager]  Loading plugin components for playwright-cli@codebuddy-plugins-official
+[2026/3/11 17:25:53.607] [Info] [PluginManager]  Loading plugin components for hotskills@codebuddy-plugins-official
+[2026/3/11 17:25:53.613] [Info] [MemoryLoader]  Loaded 5 memory rules:
+  [user] [always] C:\Users\X\.codebuddy\rules\AI代码生成注释规范.mdc
+  [user] [always] C:\Users\X\.codebuddy\rules\js转换C规则.mdc
+  [user] [always] C:\Users\X\.codebuddy\rules\指针使用规范.mdc
+  [user] [always] C:\Users\X\.codebuddy\rules\注释规范.md.mdc
+  [user] [always] C:\Users\X\.codebuddy\rules\编译规则.mdc
+[2026/3/11 17:25:53.629] [Info] [Startup] PromptContextInitializer eW completed in 6882ms
+[2026/3/11 17:25:53.629] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:25:53.632] [Info] [Startup] PromptContextInitializer ez completed in 9ms
+[2026/3/11 17:25:54.088] [Info] SessionAbortMiddleware: onConnectionClose already executed for session 73df3b61-178a-474f-b817-436c74f3a32a, skipping duplicate call
+[2026/3/11 17:25:54.127] [Info] [PluginLoaderManager]  Loading plugin components for xlsx@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\xlsx
+[2026/3/11 17:25:54.127] [Info] [PluginLoaderManager]  Loaded plugin components for xlsx@codebuddy-plugins-official: 0 agent(s), 0 command(s), 0 skill(s), 0 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:54.454] [Info] [PluginLoaderManager]  Loading plugin components for agent-browser@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\agent-browser
+[2026/3/11 17:25:54.454] [Info] [CommandExtensionLoader]  Loaded 1 command(s) from extension: agent-browser@codebuddy-plugins-official
+[2026/3/11 17:25:54.454] [Info] [SkillExtensionLoader]  Loaded 1 skill(s) from extension: agent-browser@codebuddy-plugins-official [Browser Automation]
+[2026/3/11 17:25:54.454] [Info] [HookExtensionLoader]  Loaded hooks configuration from extension: agent-browser@codebuddy-plugins-official
+[2026/3/11 17:25:54.455] [Info] [PluginLoaderManager]  Loaded plugin components for agent-browser@codebuddy-plugins-official: 0 agent(s), 1 command(s), 1 skill(s), 1 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:54.482] [Info] [PluginLoaderManager]  Loading plugin components for playwright-cli@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\playwright-cli
+[2026/3/11 17:25:54.482] [Info] [SkillExtensionLoader]  Loaded 1 skill(s) from extension: playwright-cli@codebuddy-plugins-official [playwright-cli]
+[2026/3/11 17:25:54.483] [Info] [PluginLoaderManager]  Loaded plugin components for playwright-cli@codebuddy-plugins-official: 0 agent(s), 0 command(s), 1 skill(s), 0 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:54.600] [Info] [PluginLoaderManager]  Loading plugin components for hotskills@codebuddy-plugins-official from C:\Users\X\.codebuddy\plugins\marketplaces\codebuddy-plugins-official\plugins\hotskills
+[2026/3/11 17:25:54.600] [Info] [SkillExtensionLoader]  Loaded 35 skill(s) from extension: hotskills@codebuddy-plugins-official [agentmail,apple-notes,apple-reminders,blogwatcher,find-skills,gifgrep,github,gog,healthcheck,himalaya,humanizer,imsg,mcporter,nano-banana-pro,nano-pdf,obsidian,openai-image-gen,openai-whisper,openai-whisper-api,oracle,peekaboo,qmd,sag,skill-creator,skill-vetter,songsee,summarize,things-mac,tmux,trello,video-frames,wacli,weather,xiaohongshu,xurl]
+[2026/3/11 17:25:54.602] [Info] [PluginLoaderManager]  Loaded plugin components for hotskills@codebuddy-plugins-official: 0 agent(s), 0 command(s), 35 skill(s), 0 hook(s), 0 MCP server(s), 0 LSP server(s)
+[2026/3/11 17:25:54.605] [Info] [LSPManager]  Loaded LSP configurations from all enabled plugins
+[2026/3/11 17:25:54.605] [Info] [Startup] McpConfigManager.list: scope=plugin read completed (7946ms)
+[2026/3/11 17:25:54.608] [Info] [Startup] McpConfigManager.list: scope=plugin read completed (7944ms)
+[2026/3/11 17:25:54.611] [Info] [Startup] McpConfigManager.list: scope=plugin read completed (7945ms)
+[2026/3/11 17:25:54.613] [Info] [Startup] McpConfigManager.list: scope=plugin read completed (7944ms)
+[2026/3/11 17:25:54.615] [Info] [Startup] McpConfigManager.list: scope=plugin read completed (7944ms)
+[2026/3/11 17:25:54.617] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/11 17:25:54.618] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/11 17:25:54.618] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/11 17:25:54.619] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/11 17:25:54.619] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: scope=user read completed (13ms)
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: scope=user read completed (14ms)
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: scope=user read completed (15ms)
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: scope=user read completed (15ms)
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: scope=user read completed (14ms)
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:54.622] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:54.623] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:54.623] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:54.624] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:54.624] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:54.625] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:54.625] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:54.625] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:54.625] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:54.626] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/11 17:25:54.626] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/11 17:25:54.626] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/11 17:25:54.626] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/11 17:25:54.626] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/11 17:25:54.627] [Info] [Startup] McpConfigManager.list: scope=local read completed (5ms)
+[2026/3/11 17:25:54.627] [Info] [Startup] McpConfigManager.list: scope=local read completed (5ms)
+[2026/3/11 17:25:54.627] [Info] [Startup] McpConfigManager.list: scope=local read completed (5ms)
+[2026/3/11 17:25:54.627] [Info] [Startup] McpConfigManager.list: scope=local read completed (5ms)
+[2026/3/11 17:25:54.627] [Info] [Startup] McpConfigManager.list: scope=local read completed (5ms)
+[2026/3/11 17:25:54.628] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:25:54.628] [Info] [Startup] PromptContextInitializer e6 completed in 1ms
+[2026/3/11 17:25:54.628] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:25:54.629] [Info] [Startup] PromptContextInitializer e5 completed in 0ms
+[2026/3/11 17:25:54.629] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:25:54.639] [Info] [Startup] PromptContextInitializer e3 completed in 8ms
+[2026/3/11 17:25:54.639] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:25:54.639] [Info] [Startup] PromptContextInitializer eq completed in 1ms
+[2026/3/11 17:25:54.639] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:25:54.640] [Info] [Startup] PromptContextInitializer eW completed in 1ms
+[2026/3/11 17:25:54.640] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:25:54.640] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:25:54.647] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:54.647] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:54.648] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:54.663] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:54.664] [Info] [Startup] AgentService.runDefault: got default agent cli, calling run()...
+[2026/3/11 17:25:54.664] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/11 17:25:54.664] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:54.664] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/11 17:25:54.664] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/11 17:25:54.665] [Info] [Startup] AgentRunInterceptor rc (priority=2000) starting
+[2026/3/11 17:25:54.670] [Warning] HookInputProcessor exe: SessionStart
+[2026/3/11 17:25:54.674] [Info] [HeaderDataLoadBox]  UI ready in 15631ms
+[2026/3/11 17:25:54.677] [Info] [Startup] AgentRunInterceptor rc completed in 11ms
+[2026/3/11 17:25:54.677] [Info] [Startup] AgentRunInterceptor rp (priority=1900) starting
+[2026/3/11 17:25:54.677] [Info] [Startup] AgentRunInterceptor rp completed in 1ms
+[2026/3/11 17:25:54.677] [Info] [Startup] AgentRunInterceptor rh (priority=1800) starting
+[2026/3/11 17:25:54.678] [Info] [Startup] AgentRunInterceptor rh completed in 1ms
+[2026/3/11 17:25:54.678] [Info] [Startup] AgentRunInterceptor rC (priority=1750) starting
+[2026/3/11 17:25:54.679] [Info] [Startup] AgentRunInterceptor rC completed in 1ms
+[2026/3/11 17:25:54.679] [Info] [Startup] AgentRunInterceptor rI (priority=1740) starting
+[2026/3/11 17:25:54.679] [Info] [Startup] AgentRunInterceptor rI completed in 1ms
+[2026/3/11 17:25:54.680] [Info] [Startup] AgentRunInterceptor rd (priority=1700) starting
+[2026/3/11 17:25:54.680] [Info] [Startup] AgentRunInterceptor rd completed in 0ms
+[2026/3/11 17:25:54.680] [Info] [Startup] AgentRunInterceptor rf (priority=1600) starting
+[2026/3/11 17:25:54.688] [Info] [Startup] AgentRunInterceptor rf completed in 4ms
+[2026/3/11 17:25:54.688] [Info] [Startup] AgentRunInterceptor rU (priority=1590) starting
+[2026/3/11 17:25:54.689] [Info] [Startup] AgentRunInterceptor rU completed in 1ms
+[2026/3/11 17:25:54.689] [Info] [Startup] AgentRunInterceptor rg (priority=1500) starting
+[2026/3/11 17:25:54.689] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/11 17:25:54.689] [Info] [Startup] AgentRunInterceptor rm (priority=1400) starting
+[2026/3/11 17:25:54.689] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[message], input=[{type: message, id: a284942b-7872-4ea1-9e16-810f07a7048d}]
+[2026/3/11 17:25:54.690] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:54.690] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:54.696] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=a284942b-7872-4ea1-9e16-810f07a7048d, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=1
+[2026/3/11 17:25:54.697] [Info] [addHistory] EXECUTING_USER_PROMPT_SUBMIT_HOOKS sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:54.697] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:25:54.697] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:25:54.697] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:54.697] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:54.698] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:54.717] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://copilot.tencent.com
+[2026/3/11 17:25:54.717] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/3/11 17:25:54.865] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:25:54.873] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/11 17:25:54.873] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/11 17:25:54.873] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/11 17:25:54.873] [Info] [GitInfoCollector]  Starting directory scan: c:\Users\X
+[2026/3/11 17:25:54.873] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/11 17:25:54.881] [Info] [addHistory] CREATING_CHECKPOINT sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:54.884] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[file-history-snapshot], input=[{type: file-history-snapshot, id: 47c84024-0df7-4bf8-acea-fd2b321ce4c7}]
+[2026/3/11 17:25:54.884] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:25:54.887] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/11 17:25:55.341] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:55.341] [Info] [LoadingBox] Render decision: isViewingMember=false, focusedMemberName=null, focusedStatus=null, focusedAgentState=undefined, isFocusedMemberActive=false, inConversation=true, hasActiveTeammates=false
+[2026/3/11 17:25:55.342] [Info] [Startup] McpManager.list: starting (scope=all)
+[2026/3/11 17:25:55.342] [Info] [Startup] McpManager.list: loading all configs...
+[2026/3/11 17:25:55.342] [Info] [Startup] McpConfigManager.list: loading scope=internal
+[2026/3/11 17:25:55.342] [Info] [Startup] McpConfigManager.list: scope=internal cache hit (1ms)
+[2026/3/11 17:25:55.343] [Info] [useFocusedMember][statusEffect] Initial status for "null": null, taskId=undefined, taskStatus=undefined
+[2026/3/11 17:25:55.343] [Info] [useMemberMessageGroups] session=undefined, clearing messageGroups
+[2026/3/11 17:25:55.343] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:55.343] [Info] [Startup] McpConfigManager.list: loading scope=sdk
+[2026/3/11 17:25:55.343] [Info] [Startup] McpConfigManager.list: scope=sdk cache hit (0ms)
+[2026/3/11 17:25:55.346] [Info] [Startup] McpConfigManager.list: loading scope=plugin
+[2026/3/11 17:25:55.346] [Info] [Startup] McpConfigManager.list: scope=plugin cache hit (0ms)
+[2026/3/11 17:25:55.348] [Info] [Startup] McpConfigManager.list: loading scope=user
+[2026/3/11 17:25:55.348] [Info] [Startup] McpConfigManager.list: scope=user cache hit (0ms)
+[2026/3/11 17:25:55.348] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:55.349] [Info] [Startup] McpConfigManager.list: loading scope=project
+[2026/3/11 17:25:55.349] [Info] [Startup] McpConfigManager.list: scope=project cache hit (0ms)
+[2026/3/11 17:25:55.351] [Info] [Startup] McpConfigManager.list: loading scope=local
+[2026/3/11 17:25:55.351] [Info] [Startup] McpConfigManager.list: scope=local cache hit (0ms)
+[2026/3/11 17:25:55.352] [Info] [Startup] McpConfigManager.list: loading scope=dynamic
+[2026/3/11 17:25:55.352] [Info] [Startup] McpConfigManager.list: scope=dynamic cache hit (1ms)
+[2026/3/11 17:25:55.354] [Info] [Startup] McpManager.list: all configs loaded, iterating scopes...
+[2026/3/11 17:25:55.354] [Info] [Startup] McpManager.list: no servers configured, resolving ready service
+[2026/3/11 17:25:55.364] [Info] [Startup] AgentManager.getModel(terminalTitleGenerator): waiting for readyDeferred...
+[2026/3/11 17:25:55.364] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:55.374] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:55.374] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:55.375] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:55.376] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:55.376] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:55.376] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:55.378] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:55.378] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:55.378] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:55.577] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:25:55.577] [Info] [Startup] PromptContextInitializer e6 completed in 0ms
+[2026/3/11 17:25:55.577] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:25:55.577] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:55.577] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:55.577] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:55.692] [Info] [Startup] PromptContextInitializer e5 completed in 116ms
+[2026/3/11 17:25:55.693] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:25:55.820] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:55.820] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:55.821] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:55.821] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:55.826] [Info] [Startup] AgentRunInterceptor rm completed in 1137ms
+[2026/3/11 17:25:55.826] [Info] [Startup] AgentRunInterceptor rA (priority=1300) starting
+[2026/3/11 17:25:55.827] [Info] [Startup] AgentRunInterceptor rA completed in 1ms
+[2026/3/11 17:25:55.827] [Info] [Startup] AgentRunInterceptor ry (priority=1200) starting
+[2026/3/11 17:25:55.827] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=file-history-snapshot, id=47c84024-0df7-4bf8-acea-fd2b321ce4c7, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=2
+[2026/3/11 17:25:55.827] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:25:55.839] [Info] [Startup] PromptContextInitializer e3 completed in 143ms
+[2026/3/11 17:25:55.839] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:25:55.839] [Info] [Startup] PromptContextInitializer eq completed in 3ms
+[2026/3/11 17:25:55.839] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:25:55.841] [Info] [Startup] PromptContextInitializer eW completed in 1ms
+[2026/3/11 17:25:55.841] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:25:55.841] [Info] [Startup] PromptContextInitializer ez completed in 2ms
+[2026/3/11 17:25:56.246] [Warning] [Startup] Auth initialization timed out after 10000ms, proceeding without auth
+[2026/3/11 17:25:56.253] [Info] [Startup] AgentRunInterceptor ry completed in 428ms
+[2026/3/11 17:25:56.254] [Info] [Startup] AgentRunInterceptor eY (priority=1190) starting
+[2026/3/11 17:25:56.254] [Info] [Startup] AgentRunInterceptor eY completed in 1ms
+[2026/3/11 17:25:56.254] [Info] [Startup] AgentRunInterceptor rB (priority=1175) starting
+[2026/3/11 17:25:56.254] [Info] [Startup] AgentRunInterceptor rB completed in 1ms
+[2026/3/11 17:25:56.254] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/11 17:25:56.256] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:25:56.417] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:56.417] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:56.418] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:56.428] [Error] [ShellSnapshotService]  Shell snapshot creation failed: Command failed: C:\Program Files\Git\bin\bash.exe -c -l SNAPSHOT_FILE='/c/Users/X/.codebuddy/shell-snapshots/snapshot-bash-1773221145697-mkm8x6.sh'
+source "/c/Users/X/.bash_profile" < /dev/null
+# First, remove any existing snapshot file and create a fresh one
+# Using rm + > instead of >| for better Windows Git Bash compatibility
+rm -f "$SNAPSHOT_FILE" 2>/dev/null || true
+echo "# Shell environment snapshot" > "$SNAPSHOT_FILE"
+# When this file is sourced, we first unalias to avoid conflicts
+# This is necessary because aliases get "frozen" inside function definitions at definition time,
+# which can cause unexpected behavior when functions use commands that conflict with aliases
+echo "# Unset all aliases to avoid conflicts with functions" >> "$SNAPSHOT_FILE"
+echo "unalias -a 2>/dev/null || true" >> "$SNAPSHOT_FILE"
+
+echo "# Functions" >> "$SNAPSHOT_FILE"
+# Force autoload all functions first
+declare -f > /dev/null 2>&1
+# Filter completion functions (single underscore prefix like _xxx)
+# Keep double-underscore helpers (e.g. __zsh_like_cd, __git_xxx)
+declare -F | cut -d' ' -f3 | grep -vE '^_[^_]' | while read func; do
+  # Encode the function to base64, preserving all special characters
+  encoded_func=$(declare -f "$func" | base64)
+  # Write the function definition to the snapshot
+  echo "eval \"\$(echo '$encoded_func' | base64 -d)\"" >> "$SNAPSHOT_FILE"
+done
+
+echo "# Shell Options" >> "$SNAPSHOT_FILE"
+shopt -p | head -n 1000 >> "$SNAPSHOT_FILE"
+set -o | grep "on" | awk '{print "set -o " $1}' | head -n 1000 >> "$SNAPSHOT_FILE"
+echo "shopt -s expand_aliases" >> "$SNAPSHOT_FILE"
+
+echo "# Aliases" >> "$SNAPSHOT_FILE"
+# Filter out winpty aliases on Windows to avoid "stdin is not a tty" errors
+# Git Bash automatically creates aliases like "alias node='winpty node.exe'" for
+# programs that need Win32 Console in mintty, but winpty fails when there's no TTY
+if [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
+  alias | grep -v "='winpty " | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+else
+  alias | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+fi
+
+
+# Add PATH to the file
+# Use the shell's own $PATH which is already in the correct format
+# (Git Bash on Windows auto-converts Windows PATH to Unix format)
+echo "export PATH=\"$PATH\"" >> "$SNAPSHOT_FILE"
+
+# Exit silently on success, only report errors
+if [ ! -f "$SNAPSHOT_FILE" ]; then
+  echo "Error: Snapshot file was not created at $SNAPSHOT_FILE" >&2
+  exit 1
+fi
+
+
+[2026/3/11 17:25:56.429] [Error] [ShellSnapshotService]  Shell snapshot creation failed: Error: Command failed: C:\Program Files\Git\bin\bash.exe -c -l SNAPSHOT_FILE='/c/Users/X/.codebuddy/shell-snapshots/snapshot-bash-1773221145697-mkm8x6.sh'
+source "/c/Users/X/.bash_profile" < /dev/null
+# First, remove any existing snapshot file and create a fresh one
+# Using rm + > instead of >| for better Windows Git Bash compatibility
+rm -f "$SNAPSHOT_FILE" 2>/dev/null || true
+echo "# Shell environment snapshot" > "$SNAPSHOT_FILE"
+# When this file is sourced, we first unalias to avoid conflicts
+# This is necessary because aliases get "frozen" inside function definitions at definition time,
+# which can cause unexpected behavior when functions use commands that conflict with aliases
+echo "# Unset all aliases to avoid conflicts with functions" >> "$SNAPSHOT_FILE"
+echo "unalias -a 2>/dev/null || true" >> "$SNAPSHOT_FILE"
+
+echo "# Functions" >> "$SNAPSHOT_FILE"
+# Force autoload all functions first
+declare -f > /dev/null 2>&1
+# Filter completion functions (single underscore prefix like _xxx)
+# Keep double-underscore helpers (e.g. __zsh_like_cd, __git_xxx)
+declare -F | cut -d' ' -f3 | grep -vE '^_[^_]' | while read func; do
+  # Encode the function to base64, preserving all special characters
+  encoded_func=$(declare -f "$func" | base64)
+  # Write the function definition to the snapshot
+  echo "eval \"\$(echo '$encoded_func' | base64 -d)\"" >> "$SNAPSHOT_FILE"
+done
+
+echo "# Shell Options" >> "$SNAPSHOT_FILE"
+shopt -p | head -n 1000 >> "$SNAPSHOT_FILE"
+set -o | grep "on" | awk '{print "set -o " $1}' | head -n 1000 >> "$SNAPSHOT_FILE"
+echo "shopt -s expand_aliases" >> "$SNAPSHOT_FILE"
+
+echo "# Aliases" >> "$SNAPSHOT_FILE"
+# Filter out winpty aliases on Windows to avoid "stdin is not a tty" errors
+# Git Bash automatically creates aliases like "alias node='winpty node.exe'" for
+# programs that need Win32 Console in mintty, but winpty fails when there's no TTY
+if [[ "$OSTYPE" == "msys" ]] || [[ "$OSTYPE" == "cygwin" ]]; then
+  alias | grep -v "='winpty " | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+else
+  alias | sed 's/^alias //g' | sed 's/^/alias -- /' | head -n 1000 >> "$SNAPSHOT_FILE"
+fi
+
+
+# Add PATH to the file
+# Use the shell's own $PATH which is already in the correct format
+# (Git Bash on Windows auto-converts Windows PATH to Unix format)
+echo "export PATH=\"$PATH\"" >> "$SNAPSHOT_FILE"
+
+# Exit silently on success, only report errors
+if [ ! -f "$SNAPSHOT_FILE" ]; then
+  echo "Error: Snapshot file was not created at $SNAPSHOT_FILE" >&2
+  exit 1
+fi
+
+
+[2026/3/11 17:25:56.429] [Info] [ShellSnapshotService]  Shell snapshot warmup completed (no snapshot)
+[2026/3/11 17:25:56.471] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:56.472] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:56.809] [Info] [Startup] AgentRunInterceptor rD completed in 553ms
+[2026/3/11 17:25:56.809] [Info] [Startup] AgentRunInterceptor rT (priority=1050) starting
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentRunInterceptor rT completed in 1ms
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentRunInterceptor rR (priority=1025) starting
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentRunInterceptor rR completed in 1ms
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentRunInterceptor r_ (priority=1000) starting
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentRunInterceptor r_ completed in 1ms
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentRunInterceptor rE (priority=900) starting
+[2026/3/11 17:25:56.810] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:56.820] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:56.820] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:56.820] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:25:56.823] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/11 17:25:56.824] [Info] [Startup] AgentRunInterceptor rE completed in 13ms
+[2026/3/11 17:25:56.824] [Info] [Startup] AgentRunInterceptor rS (priority=850) starting
+[2026/3/11 17:25:56.828] [Info] [Startup] AgentRunInterceptor rS completed in 2ms
+[2026/3/11 17:25:56.828] [Info] [Startup] AgentRunInterceptor rv (priority=700) starting
+[2026/3/11 17:25:56.830] [Info] [Startup] AgentRunInterceptor rv completed in 3ms
+[2026/3/11 17:25:56.830] [Info] [Startup] AgentRunInterceptor rw (priority=500) starting
+[2026/3/11 17:25:56.830] [Info] [Startup] AgentRunInterceptor rw completed in 0ms
+[2026/3/11 17:25:56.830] [Info] [Startup] AgentRunInterceptor rO (priority=50) starting
+[2026/3/11 17:25:56.830] [Info] [Startup] AgentRunInterceptor rO completed in 2ms
+[2026/3/11 17:25:56.830] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/11 17:25:56.874] [Info] [GzipRequestProcessor]  Request body compressed: original=1068 bytes, compressed=645 bytes, saved=39.61%
+[2026/3/11 17:25:56.875] [Info] [ModelProvider] Sending request: agent=unknown, model=glm-5.0, requestId=c6c8f9edd2454e0dbfc3e8b65c997f56, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:25:56.906] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:25:56.907] [Info] [Startup] PromptContextInitializer e6 completed in 0ms
+[2026/3/11 17:25:56.907] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:25:56.908] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:56.908] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:56.909] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:56.913] [Info] [Startup] PromptContextInitializer e5 completed in 7ms
+[2026/3/11 17:25:56.913] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:25:56.948] [Info] [Startup] PromptContextInitializer e3 completed in 33ms
+[2026/3/11 17:25:56.948] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:25:56.948] [Info] [Startup] PromptContextInitializer eq completed in 2ms
+[2026/3/11 17:25:56.948] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:25:56.951] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:25:56.951] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:25:56.952] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:25:57.006] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:25:57.063] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:57.070] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:57.073] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:25:57.107] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:25:57.115] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:25:57.251] [Info] [GzipRequestProcessor]  Request body compressed: original=101843 bytes, compressed=32137 bytes, saved=68.44%
+[2026/3/11 17:25:57.252] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=64e5ca4b33144c1388aa6f48ce8a9327, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:25:57.319] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 2445ms
+[2026/3/11 17:25:57.319] [Info] [GitInfoCollector]  Workspace path: c:\Users\X
+[2026/3/11 17:25:57.319] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/11 17:25:57.319] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/11 17:25:57.635] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/11 17:25:57.636] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/11 17:25:57.636] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/11 17:25:57.636] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/11 17:25:57.636] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/11 17:25:57.777] [Info] [CloudProductManager]  fetch cloud product start
+[2026/3/11 17:25:57.778] [Info] [GitInfoCollector]  CODEBUDDY_GIT_REPO_SCAN_DISABLED undefined
+[2026/3/11 17:25:57.778] [Info] [GitInfoCollector]  Starting to collect Git info...
+[2026/3/11 17:25:57.778] [Info] [GitInfoCollector]  Starting directory scan: c:\Users\X
+[2026/3/11 17:25:57.778] [Info] [GitInfoCollector]  Scanning parent directories...
+[2026/3/11 17:25:57.780] [Info] [GitInfoCollector]  Scanning child directories...
+[2026/3/11 17:25:58.104] [Info] [GitInfoCollector]  Scan complete: found 0 Git repositories in 326ms
+[2026/3/11 17:25:58.104] [Info] [GitInfoCollector]  Workspace path: c:\Users\X
+[2026/3/11 17:25:58.104] [Info] [GitInfoCollector]  Found 0 Git repositories
+[2026/3/11 17:25:58.104] [Warning] [GitInfoCollector]  No Git projects found in workspace
+[2026/3/11 17:25:58.252] [Info] [PluginManager]  Starting auto-update check for marketplaces
+[2026/3/11 17:25:58.253] [Info] [PluginManager]  No marketplaces need auto-update
+[2026/3/11 17:25:58.317] [Info] [CloudProductManager]  fetch cloud product finish, result empty 0
+[2026/3/11 17:25:58.318] [Info] [Agent变更] 原有Agents数量: 13, 内容: [{"name":"cli","models":["glm-5.0","glm-4.7","minimax-m2.5","kimi-k2.5","deepseek-v3-2-volc","hunyuan-2.0-thinking"]},{"name":"general-purpose"},{"name":"compact"},{"name":"contentAnalyzer"},{"name":"terminalTitleGenerator"},{"name":"summaryGenerator"},{"name":"promptHookEvaluator","models":["lite"]},{"name":"insightsAnalyzer"},{"name":"agentInstructions"},{"name":"statusline-setup"},{"name":"Explore","models":["lite"]},{"name":"Bash","models":["lite"]},{"name":"Plan"}]
+[2026/3/11 17:25:58.318] [Info] [Agent变更] 云端Agents数量: 0, 内容: undefined
+[2026/3/11 17:25:58.318] [Info] [Model变更] 原有Models数量: 12, 内容: ["Default","DeepSeek-V3.2","MiniMax-M2.5","GLM-5.0","GLM-4.7","GLM-4.6","GLM-4.6V","Kimi-K2.5","Kimi-K2-Thinking","Hunyuan-2.0-Thinking","Hunyuan-Turbos","Hunyuan Image V3"]
+[2026/3/11 17:25:58.318] [Info] [Model变更] 云端Models数量: 0, 内容: []
+[2026/3/11 17:25:58.360] [Info] [ModelsProductProvider] enterpriseId: undefined, endpoint: https://copilot.tencent.com
+[2026/3/11 17:25:58.360] [Warning] [ModelsProductProvider] enterpriseId is missing, skipping models API call
+[2026/3/11 17:26:01.989] [Error] [ModelProvider] Request failed: agent=unknown, requestId=c6c8f9edd2454e0dbfc3e8b65c997f56, error=socket hang up
+[2026/3/11 17:26:01.990] [Error] [ModelProvider] Error response: status=undefined, code=ECONNRESET, message=socket hang up
+[2026/3/11 17:26:02.482] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:26:02.490] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:02.490] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:02.490] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:02.492] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:02.492] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:02.498] [Info] [GzipRequestProcessor]  Request body compressed: original=1068 bytes, compressed=645 bytes, saved=39.61%
+[2026/3/11 17:26:02.498] [Info] [ModelProvider] Sending request: agent=unknown, model=glm-5.0, requestId=ca41df163f8641b18d7862c42653d50f, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:26:07.508] [Error] [ModelProvider] Request failed: agent=unknown, requestId=ca41df163f8641b18d7862c42653d50f, error=socket hang up
+[2026/3/11 17:26:07.508] [Error] [ModelProvider] Error response: status=undefined, code=ECONNRESET, message=socket hang up
+[2026/3/11 17:26:08.837] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:26:09.061] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:09.061] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:09.062] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:09.239] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:09.240] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:09.263] [Info] [GzipRequestProcessor]  Request body compressed: original=1068 bytes, compressed=645 bytes, saved=39.61%
+[2026/3/11 17:26:09.263] [Info] [ModelProvider] Sending request: agent=unknown, model=glm-5.0, requestId=f2e6171201064092b142f594f7f1c6f8, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:26:09.609] [Info] [Startup] AgentService.runDefault: getting default agent...
+[2026/3/11 17:26:09.610] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:09.610] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:09.614] [Info] [Startup] AgentService.runDefault: got default agent cli, calling run()...
+[2026/3/11 17:26:09.614] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/11 17:26:09.614] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/11 17:26:09.614] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/11 17:26:09.614] [Info] [Startup] AgentRunInterceptor rc (priority=2000) starting
+[2026/3/11 17:26:09.647] [Info] [Startup] AgentRunInterceptor rc completed in 30ms
+[2026/3/11 17:26:09.647] [Info] [Startup] AgentRunInterceptor rp (priority=1900) starting
+[2026/3/11 17:26:09.647] [Info] [Startup] AgentRunInterceptor rp completed in 0ms
+[2026/3/11 17:26:09.647] [Info] [Startup] AgentRunInterceptor rh (priority=1800) starting
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rh completed in 1ms
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rC (priority=1750) starting
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rC completed in 1ms
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rI (priority=1740) starting
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rI completed in 1ms
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rd (priority=1700) starting
+[2026/3/11 17:26:09.648] [Info] [Startup] AgentRunInterceptor rd completed in 0ms
+[2026/3/11 17:26:09.649] [Info] [Startup] AgentRunInterceptor rf (priority=1600) starting
+[2026/3/11 17:26:09.652] [Info] [Startup] AgentRunInterceptor rf completed in 1ms
+[2026/3/11 17:26:09.652] [Info] [Startup] AgentRunInterceptor rU (priority=1590) starting
+[2026/3/11 17:26:09.652] [Info] [Startup] AgentRunInterceptor rU completed in 0ms
+[2026/3/11 17:26:09.652] [Info] [Startup] AgentRunInterceptor rg (priority=1500) starting
+[2026/3/11 17:26:09.653] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/11 17:26:09.653] [Info] [Startup] AgentRunInterceptor rm (priority=1400) starting
+[2026/3/11 17:26:09.653] [Info] [Startup] AgentRunInterceptor rm completed in 0ms
+[2026/3/11 17:26:09.653] [Info] [Startup] AgentRunInterceptor rA (priority=1300) starting
+[2026/3/11 17:26:09.654] [Info] [Startup] AgentRunInterceptor rA completed in 1ms
+[2026/3/11 17:26:09.654] [Info] [Startup] AgentRunInterceptor ry (priority=1200) starting
+[2026/3/11 17:26:09.654] [Info] [Startup] AgentRunInterceptor ry completed in 0ms
+[2026/3/11 17:26:09.654] [Info] [Startup] AgentRunInterceptor eY (priority=1190) starting
+[2026/3/11 17:26:09.655] [Info] [Startup] AgentRunInterceptor eY completed in 0ms
+[2026/3/11 17:26:09.655] [Info] [Startup] AgentRunInterceptor rB (priority=1175) starting
+[2026/3/11 17:26:09.657] [Info] [Startup] AgentRunInterceptor rB completed in 0ms
+[2026/3/11 17:26:09.657] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/11 17:26:09.657] [Info] [Startup] AgentRunInterceptor rD completed in 1ms
+[2026/3/11 17:26:09.657] [Info] [Startup] AgentRunInterceptor rT (priority=1050) starting
+[2026/3/11 17:26:09.658] [Info] [Startup] AgentRunInterceptor rT completed in 1ms
+[2026/3/11 17:26:09.658] [Info] [Startup] AgentRunInterceptor rR (priority=1025) starting
+[2026/3/11 17:26:09.658] [Info] [Startup] AgentRunInterceptor rR completed in 0ms
+[2026/3/11 17:26:09.658] [Info] [Startup] AgentRunInterceptor r_ (priority=1000) starting
+[2026/3/11 17:26:09.658] [Info] [Startup] AgentRunInterceptor r_ completed in 1ms
+[2026/3/11 17:26:09.659] [Info] [Startup] AgentRunInterceptor rE (priority=900) starting
+[2026/3/11 17:26:09.659] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:09.676] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/11 17:26:09.677] [Info] [Startup] AgentRunInterceptor rE completed in 18ms
+[2026/3/11 17:26:09.678] [Info] [Startup] AgentRunInterceptor rS (priority=850) starting
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rS completed in 3ms
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rv (priority=700) starting
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rw (priority=500) starting
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rw completed in 0ms
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rO (priority=50) starting
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentRunInterceptor rO completed in 1ms
+[2026/3/11 17:26:09.679] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/11 17:26:11.847] [Info] [ModelProvider] First raw chunk received: agent=cli, requestId=64e5ca4b33144c1388aa6f48ce8a9327, elapsed=14585ms, bytes=2954
+[2026/3/11 17:26:11.848] [Info] [ModelProvider] First meaningful token received: agent=cli, requestId=64e5ca4b33144c1388aa6f48ce8a9327, ttft=14594ms, rawChunks=1, bytes=2954
+[2026/3/11 17:26:14.764] [Info] [ModelProvider] Stream completed: agent=cli, requestId=64e5ca4b33144c1388aa6f48ce8a9327, chunks=44, bytes=30787, elapsed=17510ms
+[2026/3/11 17:26:14.816] [Info] Received stream item role: assistant type: message
+[2026/3/11 17:26:14.816] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[message], input=[{type: message, id: 20260311172557f513ee718ca142ca}]
+[2026/3/11 17:26:14.817] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:14.817] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:14.830] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=20260311172557f513ee718ca142ca, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=3
+[2026/3/11 17:26:14.830] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:26:14.831] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:14.831] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:14.831] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:14.832] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:14.833] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:14.833] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:26:14.835] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:26:14.835] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:14.835] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:14.835] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:14.996] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:14.996] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:14.997] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:15.004] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:26:15.316] [Info] [LoadingBox] Render decision: isViewingMember=false, focusedMemberName=null, focusedStatus=null, focusedAgentState=undefined, isFocusedMemberActive=false, inConversation=false, hasActiveTeammates=false
+[2026/3/11 17:26:15.333] [Info] [PromptSuggestionService]  Starting prompt suggestion generation
+[2026/3/11 17:26:15.343] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:15.343] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:15.344] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/11 17:26:15.345] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/11 17:26:15.345] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/11 17:26:15.345] [Info] [Startup] AgentRunInterceptor rc (priority=2000) starting
+[2026/3/11 17:26:15.351] [Info] [Startup] AgentRunInterceptor rc completed in 6ms
+[2026/3/11 17:26:15.351] [Info] [Startup] AgentRunInterceptor rp (priority=1900) starting
+[2026/3/11 17:26:15.351] [Info] [Startup] AgentRunInterceptor rp completed in 0ms
+[2026/3/11 17:26:15.351] [Info] [Startup] AgentRunInterceptor rh (priority=1800) starting
+[2026/3/11 17:26:15.352] [Info] [Startup] AgentRunInterceptor rh completed in 1ms
+[2026/3/11 17:26:15.352] [Info] [Startup] AgentRunInterceptor rC (priority=1750) starting
+[2026/3/11 17:26:15.352] [Info] [Startup] AgentRunInterceptor rC completed in 1ms
+[2026/3/11 17:26:15.352] [Info] [Startup] AgentRunInterceptor rI (priority=1740) starting
+[2026/3/11 17:26:15.352] [Info] [Startup] AgentRunInterceptor rI completed in 0ms
+[2026/3/11 17:26:15.352] [Info] [Startup] AgentRunInterceptor rd (priority=1700) starting
+[2026/3/11 17:26:15.353] [Info] [Startup] AgentRunInterceptor rd completed in 0ms
+[2026/3/11 17:26:15.353] [Info] [Startup] AgentRunInterceptor rf (priority=1600) starting
+[2026/3/11 17:26:15.354] [Info] [Startup] AgentRunInterceptor rf completed in 1ms
+[2026/3/11 17:26:15.355] [Info] [Startup] AgentRunInterceptor rU (priority=1590) starting
+[2026/3/11 17:26:15.355] [Info] [Startup] AgentRunInterceptor rU completed in 0ms
+[2026/3/11 17:26:15.355] [Info] [Startup] AgentRunInterceptor rg (priority=1500) starting
+[2026/3/11 17:26:15.355] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/11 17:26:15.355] [Info] [Startup] AgentRunInterceptor rm (priority=1400) starting
+[2026/3/11 17:26:15.355] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[message], input=[{type: message, id: 9d411404-4656-441b-a0b2-f5485b5a478a}]
+[2026/3/11 17:26:15.383] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:26:15.384] [Info] [Startup] PromptContextInitializer e6 completed in 3ms
+[2026/3/11 17:26:15.384] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:26:15.385] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:15.385] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:15.387] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:15.441] [Info] [LoadingBox] Render decision: isViewingMember=false, focusedMemberName=null, focusedStatus=null, focusedAgentState=undefined, isFocusedMemberActive=false, inConversation=true, hasActiveTeammates=false
+[2026/3/11 17:26:15.443] [Info] [Startup] PromptContextInitializer e5 completed in 68ms
+[2026/3/11 17:26:15.443] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:26:15.449] [Info] [Startup] PromptContextInitializer e3 completed in 3ms
+[2026/3/11 17:26:15.449] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:26:15.449] [Info] [Startup] PromptContextInitializer eq completed in 2ms
+[2026/3/11 17:26:15.449] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:26:15.451] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:26:15.451] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:26:15.451] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:26:15.533] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:26:15.785] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:15.786] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:15.786] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:15.786] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:15.880] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=9d411404-4656-441b-a0b2-f5485b5a478a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=4
+[2026/3/11 17:26:15.880] [Info] [addHistory] EXECUTING_USER_PROMPT_SUBMIT_HOOKS sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:15.881] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:15.885] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:15.885] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:26:15.886] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:15.887] [Info] [PromptSuggestionService]  Prompt suggestion generation completed: empty response
+[2026/3/11 17:26:15.887] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:26:15.887] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:15.887] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:15.889] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:15.900] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:15.900] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:15.901] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:16.005] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:26:16.014] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:16.018] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:16.107] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:16.107] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:16.108] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.627] [Info] [addHistory] CREATING_CHECKPOINT sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.628] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[file-history-snapshot], input=[{type: file-history-snapshot, id: 5c391528-48ce-4967-99e2-aef5fb473b0b}]
+[2026/3/11 17:26:18.628] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:26:18.702] [Info] [Startup] AgentManager.getModel(terminalTitleGenerator): waiting for readyDeferred...
+[2026/3/11 17:26:18.703] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.717] [Info] [GzipRequestProcessor]  Request body compressed: original=103495 bytes, compressed=32960 bytes, saved=68.15%
+[2026/3/11 17:26:18.717] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=1e8b786f9043429c8aacb17e2fd85296, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:26:18.771] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:26:18.771] [Info] [Startup] PromptContextInitializer e6 completed in 1ms
+[2026/3/11 17:26:18.771] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:26:18.771] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.771] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.772] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.785] [Info] [Startup] PromptContextInitializer e5 completed in 13ms
+[2026/3/11 17:26:18.785] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:26:18.786] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.786] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.787] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.787] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.789] [Info] [Startup] AgentRunInterceptor rm completed in 3433ms
+[2026/3/11 17:26:18.789] [Info] [Startup] AgentRunInterceptor rA (priority=1300) starting
+[2026/3/11 17:26:18.790] [Info] [Startup] AgentRunInterceptor rA completed in 0ms
+[2026/3/11 17:26:18.790] [Info] [Startup] AgentRunInterceptor ry (priority=1200) starting
+[2026/3/11 17:26:18.790] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=file-history-snapshot, id=5c391528-48ce-4967-99e2-aef5fb473b0b, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=5
+[2026/3/11 17:26:18.790] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:26:18.790] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.791] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.791] [Info] [Startup] AgentRunInterceptor ry completed in 3ms
+[2026/3/11 17:26:18.791] [Info] [Startup] AgentRunInterceptor eY (priority=1190) starting
+[2026/3/11 17:26:18.791] [Info] [Startup] AgentRunInterceptor eY completed in 0ms
+[2026/3/11 17:26:18.791] [Info] [Startup] AgentRunInterceptor rB (priority=1175) starting
+[2026/3/11 17:26:18.791] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.792] [Info] [Startup] AgentRunInterceptor rB completed in 1ms
+[2026/3/11 17:26:18.792] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/11 17:26:18.823] [Info] [Startup] PromptContextInitializer e3 completed in 36ms
+[2026/3/11 17:26:18.823] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:26:18.823] [Info] [Startup] PromptContextInitializer eq completed in 2ms
+[2026/3/11 17:26:18.823] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:26:18.824] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:26:18.824] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:26:18.824] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor rD completed in 39ms
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor rT (priority=1050) starting
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor rT completed in 0ms
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor rR (priority=1025) starting
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor rR completed in 1ms
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor r_ (priority=1000) starting
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor r_ completed in 0ms
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentRunInterceptor rE (priority=900) starting
+[2026/3/11 17:26:18.832] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.850] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:26:18.852] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/11 17:26:18.853] [Info] [Startup] AgentRunInterceptor rE completed in 21ms
+[2026/3/11 17:26:18.853] [Info] [Startup] AgentRunInterceptor rS (priority=850) starting
+[2026/3/11 17:26:18.854] [Info] [Startup] AgentRunInterceptor rS completed in 1ms
+[2026/3/11 17:26:18.854] [Info] [Startup] AgentRunInterceptor rv (priority=700) starting
+[2026/3/11 17:26:18.854] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/11 17:26:18.854] [Info] [Startup] AgentRunInterceptor rw (priority=500) starting
+[2026/3/11 17:26:18.854] [Info] [Startup] AgentRunInterceptor rw completed in 0ms
+[2026/3/11 17:26:18.854] [Info] [Startup] AgentRunInterceptor rO (priority=50) starting
+[2026/3/11 17:26:18.855] [Info] [Startup] AgentRunInterceptor rO completed in 1ms
+[2026/3/11 17:26:18.855] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/11 17:26:18.869] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.869] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.869] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.893] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.893] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.906] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:26:18.906] [Info] [Startup] PromptContextInitializer e6 completed in 0ms
+[2026/3/11 17:26:18.906] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:26:18.906] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.906] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.907] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.908] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.908] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.908] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:18.909] [Info] [Startup] PromptContextInitializer e5 completed in 3ms
+[2026/3/11 17:26:18.909] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:26:18.912] [Info] [GzipRequestProcessor]  Request body compressed: original=1068 bytes, compressed=666 bytes, saved=37.64%
+[2026/3/11 17:26:18.912] [Info] [ModelProvider] Sending request: agent=unknown, model=glm-5.0, requestId=b0c076f494c14e9b9efb8855e06e6b58, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:26:18.915] [Info] [Startup] PromptContextInitializer e3 completed in 5ms
+[2026/3/11 17:26:18.915] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:26:18.915] [Info] [Startup] PromptContextInitializer eq completed in 1ms
+[2026/3/11 17:26:18.915] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:26:18.916] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:26:18.916] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:26:18.916] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:26:18.932] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:26:18.934] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.935] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.935] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:18.938] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:18.940] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:18.966] [Info] [GzipRequestProcessor]  Request body compressed: original=103038 bytes, compressed=32787 bytes, saved=68.18%
+[2026/3/11 17:26:18.967] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=053ca671c4334020a4b89b63a3229a90, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:26:34.688] [Info] [ModelProvider] First raw chunk received: agent=unknown, requestId=b0c076f494c14e9b9efb8855e06e6b58, elapsed=15776ms, bytes=1641
+[2026/3/11 17:26:34.688] [Info] [ModelProvider] First meaningful token received: agent=unknown, requestId=b0c076f494c14e9b9efb8855e06e6b58, ttft=15776ms, rawChunks=1, bytes=1641
+[2026/3/11 17:26:34.703] [Info] [ModelProvider] Stream completed: agent=unknown, requestId=b0c076f494c14e9b9efb8855e06e6b58, chunks=2, bytes=5193, elapsed=15790ms
+[2026/3/11 17:26:34.707] [Info] [TerminalTitleUpdater]  Terminal title updated to: 身份询问
+[2026/3/11 17:26:34.708] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[topic], input=[{type: topic, id: N/A}]
+[2026/3/11 17:26:34.708] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:34.708] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:34.709] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=topic, id=N/A, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=6
+[2026/3/11 17:26:34.709] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:26:34.709] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:34.709] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:34.709] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:34.729] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:34.729] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:34.729] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:34.729] [Info] [TerminalTitleUpdater]  Topic saved to history: 身份询问
+[2026/3/11 17:26:38.301] [Info] [ModelProvider] First raw chunk received: agent=cli, requestId=053ca671c4334020a4b89b63a3229a90, elapsed=19334ms, bytes=1647
+[2026/3/11 17:26:38.301] [Info] [ModelProvider] First meaningful token received: agent=cli, requestId=053ca671c4334020a4b89b63a3229a90, ttft=19334ms, rawChunks=1, bytes=1647
+[2026/3/11 17:26:39.442] [Info] [ModelProvider] Stream completed: agent=cli, requestId=053ca671c4334020a4b89b63a3229a90, chunks=28, bytes=21934, elapsed=20475ms
+[2026/3/11 17:26:39.443] [Info] Received stream item role: assistant type: message
+[2026/3/11 17:26:39.443] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[message], input=[{type: message, id: 202603111726195a1be99795604136}]
+[2026/3/11 17:26:39.443] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.443] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.445] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=202603111726195a1be99795604136, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=7
+[2026/3/11 17:26:39.445] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:26:39.445] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.445] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.445] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.445] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.445] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:39.445] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:26:39.446] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:26:39.446] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.446] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.446] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:39.448] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.448] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.448] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:39.449] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:26:39.470] [Info] [LoadingBox] Render decision: isViewingMember=false, focusedMemberName=null, focusedStatus=null, focusedAgentState=undefined, isFocusedMemberActive=false, inConversation=false, hasActiveTeammates=false
+[2026/3/11 17:26:39.472] [Info] [PromptSuggestionService]  Starting prompt suggestion generation
+[2026/3/11 17:26:39.475] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.475] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.475] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/11 17:26:39.475] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/11 17:26:39.475] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/11 17:26:39.475] [Info] [Startup] AgentRunInterceptor rc (priority=2000) starting
+[2026/3/11 17:26:39.477] [Info] [Startup] AgentRunInterceptor rc completed in 2ms
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rp (priority=1900) starting
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rp completed in 0ms
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rh (priority=1800) starting
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rh completed in 0ms
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rC (priority=1750) starting
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rC completed in 0ms
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rI (priority=1740) starting
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rI completed in 1ms
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rd (priority=1700) starting
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rd completed in 0ms
+[2026/3/11 17:26:39.478] [Info] [Startup] AgentRunInterceptor rf (priority=1600) starting
+[2026/3/11 17:26:39.479] [Info] [Startup] AgentRunInterceptor rf completed in 0ms
+[2026/3/11 17:26:39.479] [Info] [Startup] AgentRunInterceptor rU (priority=1590) starting
+[2026/3/11 17:26:39.479] [Info] [Startup] AgentRunInterceptor rU completed in 0ms
+[2026/3/11 17:26:39.479] [Info] [Startup] AgentRunInterceptor rg (priority=1500) starting
+[2026/3/11 17:26:39.479] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/11 17:26:39.479] [Info] [Startup] AgentRunInterceptor rm (priority=1400) starting
+[2026/3/11 17:26:39.479] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[], input=[]
+[2026/3/11 17:26:39.480] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:26:39.481] [Info] [Startup] PromptContextInitializer e6 completed in 0ms
+[2026/3/11 17:26:39.481] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:26:39.481] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.481] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.481] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:39.482] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.482] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.482] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.482] [Info] [addHistory] PARSED itemCount=0, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.482] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=0
+[2026/3/11 17:26:39.487] [Info] [Startup] PromptContextInitializer e5 completed in 6ms
+[2026/3/11 17:26:39.487] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:26:39.489] [Info] [Startup] PromptContextInitializer e3 completed in 1ms
+[2026/3/11 17:26:39.489] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:26:39.489] [Info] [Startup] PromptContextInitializer eq completed in 1ms
+[2026/3/11 17:26:39.489] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:26:39.490] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:26:39.490] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:26:39.490] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:26:39.499] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:26:39.500] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.500] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.500] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor rm completed in 21ms
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor rA (priority=1300) starting
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor rA completed in 0ms
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor ry (priority=1200) starting
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor ry completed in 0ms
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor eY (priority=1190) starting
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor eY completed in 1ms
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor rB (priority=1175) starting
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor rB completed in 0ms
+[2026/3/11 17:26:39.501] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor rD completed in 0ms
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor rT (priority=1050) starting
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor rT completed in 0ms
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor rR (priority=1025) starting
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor rR completed in 0ms
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor r_ (priority=1000) starting
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor r_ completed in 1ms
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentRunInterceptor rE (priority=900) starting
+[2026/3/11 17:26:39.502] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:39.503] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.503] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.503] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:39.504] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/11 17:26:39.504] [Info] [Startup] AgentRunInterceptor rE completed in 2ms
+[2026/3/11 17:26:39.504] [Info] [Startup] AgentRunInterceptor rS (priority=850) starting
+[2026/3/11 17:26:39.504] [Info] [Startup] AgentRunInterceptor rS completed in 0ms
+[2026/3/11 17:26:39.504] [Info] [Startup] AgentRunInterceptor rv (priority=700) starting
+[2026/3/11 17:26:39.505] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/11 17:26:39.505] [Info] [Startup] AgentRunInterceptor rw (priority=500) starting
+[2026/3/11 17:26:39.505] [Info] [Startup] AgentRunInterceptor rw completed in 0ms
+[2026/3/11 17:26:39.505] [Info] [Startup] AgentRunInterceptor rO (priority=50) starting
+[2026/3/11 17:26:39.505] [Info] [Startup] AgentRunInterceptor rO completed in 0ms
+[2026/3/11 17:26:39.505] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/11 17:26:39.506] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.507] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.521] [Info] [GzipRequestProcessor]  Request body compressed: original=104655 bytes, compressed=33281 bytes, saved=68.20%
+[2026/3/11 17:26:39.521] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=f0cecbe4705749c683242e6b77b781a6, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:26:39.688] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:26:39.688] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:26:39.688] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:26:41.405] [Error] First token timeout: HTTP response headers took 32138ms (exceeds 30000ms threshold)
+[2026/3/11 17:26:41.411] [Error] [TerminalTitleUpdater]  Failed to analyze terminal title: StreamTimeoutError: Stream timeout: no data received for 30000ms
+[2026/3/11 17:26:41.413] [Info] [ModelProvider] First raw chunk received: agent=unknown, requestId=f2e6171201064092b142f594f7f1c6f8, elapsed=32150ms, bytes=1641
+[2026/3/11 17:26:41.413] [Info] [ModelProvider] First meaningful token received: agent=unknown, requestId=f2e6171201064092b142f594f7f1c6f8, ttft=32151ms, rawChunks=1, bytes=1641
+[2026/3/11 17:26:54.946] [Info] [ModelProvider] First raw chunk received: agent=cli, requestId=f0cecbe4705749c683242e6b77b781a6, elapsed=15424ms, bytes=2588
+[2026/3/11 17:26:54.946] [Info] [ModelProvider] First meaningful token received: agent=cli, requestId=f0cecbe4705749c683242e6b77b781a6, ttft=15425ms, rawChunks=1, bytes=2588
+[2026/3/11 17:26:54.948] [Info] [ModelProvider] Stream completed: agent=cli, requestId=f0cecbe4705749c683242e6b77b781a6, chunks=1, bytes=2588, elapsed=15426ms
+[2026/3/11 17:26:54.949] [Info] [PromptSuggestionService]  Prompt suggestion generation completed, suggestion=查看我当前的工作目录
+[2026/3/11 17:28:30.818] [Info] [Startup] AgentService.runDefault: getting default agent...
+[2026/3/11 17:28:30.818] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.818] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.819] [Info] [Startup] AgentService.runDefault: got default agent cli, calling run()...
+[2026/3/11 17:28:30.819] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/11 17:28:30.819] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/11 17:28:30.819] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/11 17:28:30.819] [Info] [Startup] AgentRunInterceptor rc (priority=2000) starting
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rc completed in 5ms
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rp (priority=1900) starting
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rp completed in 0ms
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rh (priority=1800) starting
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rh completed in 1ms
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rC (priority=1750) starting
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rC completed in 0ms
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rI (priority=1740) starting
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rI completed in 0ms
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rd (priority=1700) starting
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rd completed in 0ms
+[2026/3/11 17:28:30.825] [Info] [Startup] AgentRunInterceptor rf (priority=1600) starting
+[2026/3/11 17:28:30.826] [Info] [Startup] AgentRunInterceptor rf completed in 1ms
+[2026/3/11 17:28:30.826] [Info] [Startup] AgentRunInterceptor rU (priority=1590) starting
+[2026/3/11 17:28:30.826] [Info] [Startup] AgentRunInterceptor rU completed in 0ms
+[2026/3/11 17:28:30.826] [Info] [Startup] AgentRunInterceptor rg (priority=1500) starting
+[2026/3/11 17:28:30.826] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/11 17:28:30.826] [Info] [Startup] AgentRunInterceptor rm (priority=1400) starting
+[2026/3/11 17:28:30.826] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[message], input=[{type: message, id: f2740e26-61df-43ae-b1c5-b7157f0d1401}]
+[2026/3/11 17:28:30.826] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.826] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.827] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=f2740e26-61df-43ae-b1c5-b7157f0d1401, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=8
+[2026/3/11 17:28:30.827] [Info] [addHistory] EXECUTING_USER_PROMPT_SUBMIT_HOOKS sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.827] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.827] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.827] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:28:30.827] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.827] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:28:30.827] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.828] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.828] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.830] [Warning] HookInputProcessor exe: UserPromptSubmit
+[2026/3/11 17:28:30.848] [Info] [LoadingBox] Render decision: isViewingMember=false, focusedMemberName=null, focusedStatus=null, focusedAgentState=undefined, isFocusedMemberActive=false, inConversation=true, hasActiveTeammates=false
+[2026/3/11 17:28:30.850] [Info] [addHistory] CREATING_CHECKPOINT sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.850] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[file-history-snapshot], input=[{type: file-history-snapshot, id: 3b497520-ba4f-4af6-8409-5ea0b6c84367}]
+[2026/3/11 17:28:30.850] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:28:30.852] [Info] [Startup] AgentManager.getModel(terminalTitleGenerator): waiting for readyDeferred...
+[2026/3/11 17:28:30.852] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.856] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:28:30.856] [Info] [Startup] PromptContextInitializer e6 completed in 0ms
+[2026/3/11 17:28:30.856] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:28:30.856] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.857] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.857] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.867] [Info] [Startup] PromptContextInitializer e5 completed in 10ms
+[2026/3/11 17:28:30.867] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:28:30.867] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.867] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.867] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.868] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.868] [Info] [Startup] AgentRunInterceptor rm completed in 42ms
+[2026/3/11 17:28:30.868] [Info] [Startup] AgentRunInterceptor rA (priority=1300) starting
+[2026/3/11 17:28:30.868] [Info] [Startup] AgentRunInterceptor rA completed in 0ms
+[2026/3/11 17:28:30.868] [Info] [Startup] AgentRunInterceptor ry (priority=1200) starting
+[2026/3/11 17:28:30.869] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=file-history-snapshot, id=3b497520-ba4f-4af6-8409-5ea0b6c84367, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=9
+[2026/3/11 17:28:30.869] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentRunInterceptor ry completed in 0ms
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentRunInterceptor eY (priority=1190) starting
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentRunInterceptor eY completed in 1ms
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentRunInterceptor rB (priority=1175) starting
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentRunInterceptor rB completed in 0ms
+[2026/3/11 17:28:30.869] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/11 17:28:30.877] [Info] [Startup] PromptContextInitializer e3 completed in 9ms
+[2026/3/11 17:28:30.877] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:28:30.877] [Info] [Startup] PromptContextInitializer eq completed in 0ms
+[2026/3/11 17:28:30.877] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:28:30.878] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:28:30.878] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:28:30.878] [Info] [Startup] PromptContextInitializer ez completed in 1ms
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor rD completed in 12ms
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor rT (priority=1050) starting
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor rT completed in 0ms
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor rR (priority=1025) starting
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor rR completed in 0ms
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor r_ (priority=1000) starting
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor r_ completed in 1ms
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentRunInterceptor rE (priority=900) starting
+[2026/3/11 17:28:30.882] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.894] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:28:30.896] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/11 17:28:30.896] [Info] [Startup] AgentRunInterceptor rE completed in 14ms
+[2026/3/11 17:28:30.896] [Info] [Startup] AgentRunInterceptor rS (priority=850) starting
+[2026/3/11 17:28:30.896] [Info] [Startup] AgentRunInterceptor rS completed in 0ms
+[2026/3/11 17:28:30.896] [Info] [Startup] AgentRunInterceptor rv (priority=700) starting
+[2026/3/11 17:28:30.897] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/11 17:28:30.897] [Info] [Startup] AgentRunInterceptor rw (priority=500) starting
+[2026/3/11 17:28:30.897] [Info] [Startup] AgentRunInterceptor rw completed in 0ms
+[2026/3/11 17:28:30.897] [Info] [Startup] AgentRunInterceptor rO (priority=50) starting
+[2026/3/11 17:28:30.897] [Info] [Startup] AgentRunInterceptor rO completed in 1ms
+[2026/3/11 17:28:30.897] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/11 17:28:30.900] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.901] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.901] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.905] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.905] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.907] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:28:30.907] [Info] [Startup] PromptContextInitializer e6 completed in 1ms
+[2026/3/11 17:28:30.907] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:28:30.907] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.907] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.907] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.908] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.908] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.908] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:30.909] [Info] [Startup] PromptContextInitializer e5 completed in 1ms
+[2026/3/11 17:28:30.909] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:28:30.910] [Info] [GzipRequestProcessor]  Request body compressed: original=1067 bytes, compressed=646 bytes, saved=39.46%
+[2026/3/11 17:28:30.910] [Info] [ModelProvider] Sending request: agent=unknown, model=glm-5.0, requestId=15153ca2d57b444d8b093f52750e4a27, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:28:30.911] [Info] [Startup] PromptContextInitializer e3 completed in 3ms
+[2026/3/11 17:28:30.911] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:28:30.911] [Info] [Startup] PromptContextInitializer eq completed in 0ms
+[2026/3/11 17:28:30.912] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:28:30.912] [Info] [Startup] PromptContextInitializer eW completed in 1ms
+[2026/3/11 17:28:30.912] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:28:30.912] [Info] [Startup] PromptContextInitializer ez completed in 0ms
+[2026/3/11 17:28:30.922] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:28:30.928] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.928] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.928] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:30.930] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:30.931] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:30.943] [Info] [GzipRequestProcessor]  Request body compressed: original=104197 bytes, compressed=33094 bytes, saved=68.24%
+[2026/3/11 17:28:30.943] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=515a0febc008423fa9d8a8f2bf2cb63c, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:28:32.907] [Info] [ModelProvider] First raw chunk received: agent=unknown, requestId=15153ca2d57b444d8b093f52750e4a27, elapsed=1997ms, bytes=984
+[2026/3/11 17:28:32.907] [Info] [ModelProvider] First meaningful token received: agent=unknown, requestId=15153ca2d57b444d8b093f52750e4a27, ttft=1997ms, rawChunks=1, bytes=984
+[2026/3/11 17:28:33.259] [Info] [ModelProvider] Stream completed: agent=unknown, requestId=15153ca2d57b444d8b093f52750e4a27, chunks=5, bytes=5193, elapsed=2348ms
+[2026/3/11 17:28:33.261] [Info] [TerminalTitleUpdater]  Terminal title updated to: Number Input
+[2026/3/11 17:28:33.261] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[topic], input=[{type: topic, id: N/A}]
+[2026/3/11 17:28:33.261] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:33.261] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:33.261] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=topic, id=N/A, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=10
+[2026/3/11 17:28:33.261] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:28:33.261] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:28:33.261] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:28:33.262] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:28:33.279] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:33.279] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:33.279] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:28:33.279] [Info] [TerminalTitleUpdater]  Topic saved to history: Number Input
+[2026/3/11 17:28:59.849] [Info] [ModelProvider] First raw chunk received: agent=cli, requestId=515a0febc008423fa9d8a8f2bf2cb63c, elapsed=28906ms, bytes=2950
+[2026/3/11 17:28:59.849] [Info] [ModelProvider] First meaningful token received: agent=cli, requestId=515a0febc008423fa9d8a8f2bf2cb63c, ttft=28906ms, rawChunks=1, bytes=2950
+[2026/3/11 17:29:01.237] [Info] [ModelProvider] Stream completed: agent=cli, requestId=515a0febc008423fa9d8a8f2bf2cb63c, chunks=22, bytes=16696, elapsed=30294ms
+[2026/3/11 17:29:01.239] [Info] Received stream item role: assistant type: message
+[2026/3/11 17:29:01.239] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[message], input=[{type: message, id: 20260311172831a1bef4a5949a4b0d}]
+[2026/3/11 17:29:01.239] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.239] [Info] [addHistory] PARSED itemCount=1, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.240] [Info] [addHistory] ITEM_ADDED_TO_HISTORY type=message, id=20260311172831a1bef4a5949a4b0d, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, historyLength=11
+[2026/3/11 17:29:01.240] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=1
+[2026/3/11 17:29:01.240] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.240] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.240] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.240] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.241] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:01.241] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:29:01.241] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:29:01.241] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.241] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.241] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:01.254] [Info] [LoadingBox] Render decision: isViewingMember=false, focusedMemberName=null, focusedStatus=null, focusedAgentState=undefined, isFocusedMemberActive=false, inConversation=false, hasActiveTeammates=false
+[2026/3/11 17:29:01.259] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.259] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.259] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.263] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.263] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.263] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:01.264] [Warning] HookInputProcessor exe: Stop
+[2026/3/11 17:29:01.266] [Info] [PromptSuggestionService]  Starting prompt suggestion generation
+[2026/3/11 17:29:01.268] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.268] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.268] [Info] [Startup] AgentService.run: starting, waiting for auth initialized...
+[2026/3/11 17:29:01.268] [Info] [Startup] AgentService.run: auth initialized, getting runner...
+[2026/3/11 17:29:01.268] [Info] [Startup] AgentService.run: runner ready, executing interceptors...
+[2026/3/11 17:29:01.268] [Info] [Startup] AgentRunInterceptor rc (priority=2000) starting
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rc completed in 1ms
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rp (priority=1900) starting
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rp completed in 0ms
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rh (priority=1800) starting
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rh completed in 0ms
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rC (priority=1750) starting
+[2026/3/11 17:29:01.269] [Info] [Startup] AgentRunInterceptor rC completed in 0ms
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rI (priority=1740) starting
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rI completed in 0ms
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rd (priority=1700) starting
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rd completed in 0ms
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rf (priority=1600) starting
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rf completed in 1ms
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rU (priority=1590) starting
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rU completed in 0ms
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rg (priority=1500) starting
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rg completed in 0ms
+[2026/3/11 17:29:01.270] [Info] [Startup] AgentRunInterceptor rm (priority=1400) starting
+[2026/3/11 17:29:01.270] [Info] [addHistory] START sessionId=73df3b61-178a-474f-b817-436c74f3a32a, storeId=undefined, types=[], input=[]
+[2026/3/11 17:29:01.270] [Info] [addHistory] LOCK_ACQUIRED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.270] [Info] [addHistory] PARSED itemCount=0, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.270] [Info] [addHistory] BEFORE_APPEND_HISTORY fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a, itemCount=0
+[2026/3/11 17:29:01.272] [Info] [Startup] PromptContextInitializer e6 starting
+[2026/3/11 17:29:01.272] [Info] [Startup] PromptContextInitializer e6 completed in 0ms
+[2026/3/11 17:29:01.272] [Info] [Startup] PromptContextInitializer e5 starting
+[2026/3/11 17:29:01.272] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.272] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.272] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:01.274] [Info] [Startup] PromptContextInitializer e5 completed in 2ms
+[2026/3/11 17:29:01.274] [Info] [Startup] PromptContextInitializer e3 starting
+[2026/3/11 17:29:01.274] [Info] [addHistory] AFTER_APPEND_HISTORY_SUCCESS fileId=73df3b61-178a-474f-b817-436c74f3a32a, sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.274] [Info] [addHistory] COMPLETED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.274] [Info] [addHistory] LOCK_RELEASED sessionId=73df3b61-178a-474f-b817-436c74f3a32a
+[2026/3/11 17:29:01.274] [Info] [Startup] AgentRunInterceptor rm completed in 4ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rA (priority=1300) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rA completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor ry (priority=1200) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor ry completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor eY (priority=1190) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor eY completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rB (priority=1175) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rB completed in 1ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rD (priority=1150) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rD completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rT (priority=1050) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rT completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rR (priority=1025) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rR completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor r_ (priority=1000) starting
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor r_ completed in 0ms
+[2026/3/11 17:29:01.275] [Info] [Startup] AgentRunInterceptor rE (priority=900) starting
+[2026/3/11 17:29:01.276] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer e3 completed in 3ms
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer eq starting
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer eq completed in 1ms
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer eW starting
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer eW completed in 0ms
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer ez starting
+[2026/3/11 17:29:01.277] [Info] [Startup] PromptContextInitializer ez completed in 0ms
+[2026/3/11 17:29:01.283] [Info] [ModelConfigAgentRunInterceptor] [MaxTokens]  Final maxTokens: 48000. maxOutputTokens: 48000. model Id: glm-5.0
+[2026/3/11 17:29:01.283] [Info] [Startup] AgentRunInterceptor rE completed in 8ms
+[2026/3/11 17:29:01.283] [Info] [Startup] AgentRunInterceptor rS (priority=850) starting
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rS completed in 0ms
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rv (priority=700) starting
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rv completed in 0ms
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rw (priority=500) starting
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rw completed in 1ms
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rO (priority=50) starting
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentRunInterceptor rO completed in 0ms
+[2026/3/11 17:29:01.284] [Info] [Startup] AgentService.run: all interceptors completed
+[2026/3/11 17:29:01.284] [Info] ENV_KEY_CODEBUDDY_API_KEY_DISABLED: undefined
+[2026/3/11 17:29:01.285] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.285] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.285] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:01.286] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:01.288] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:01.299] [Info] [GzipRequestProcessor]  Request body compressed: original=105760 bytes, compressed=33537 bytes, saved=68.29%
+[2026/3/11 17:29:01.299] [Info] [ModelProvider] Sending request: agent=cli, model=glm-5.0, requestId=96ade611fa2141dd874b173a0e4fe172, stream=true, url=https://copilot.tencent.com/v2/chat/completions
+[2026/3/11 17:29:04.027] [Info] [Startup] AgentManager.getDefault: waiting for readyDeferred...
+[2026/3/11 17:29:04.027] [Info] [Startup] AgentManager.getDefault: ready, getting agent cli
+[2026/3/11 17:29:04.027] [Info] [Startup] AgentManager.getModel(cli): waiting for readyDeferred...
+[2026/3/11 17:29:21.785] [Info] [ModelProvider] First raw chunk received: agent=cli, requestId=96ade611fa2141dd874b173a0e4fe172, elapsed=20486ms, bytes=3242
+[2026/3/11 17:29:21.785] [Info] [ModelProvider] First meaningful token received: agent=cli, requestId=96ade611fa2141dd874b173a0e4fe172, ttft=20487ms, rawChunks=1, bytes=3242
+[2026/3/11 17:29:21.788] [Info] [ModelProvider] Stream completed: agent=cli, requestId=96ade611fa2141dd874b173a0e4fe172, chunks=1, bytes=3242, elapsed=20489ms
+[2026/3/11 17:29:21.789] [Info] [PromptSuggestionService]  Prompt suggestion generation completed, suggestion=帮我创建一个CLI命令行工具

@@ -20,6 +20,8 @@ namespace CDMClaw.Windows
         private readonly TextBox _idFieldTextBox;
         private readonly TextBox _requirementIdFieldTextBox;
         private readonly TextBox _productIdFieldTextBox;
+        private readonly TextBox _developerFieldTextBox;
+        private readonly TextBox _requirementStatusFieldTextBox;
         private readonly TextBox _nameFieldTextBox;
         private readonly TextBox _descriptionFieldTextBox;
         private readonly TextBox _createdTimeFieldTextBox;
@@ -35,13 +37,13 @@ namespace CDMClaw.Windows
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            ClientSize = new Size(720, 520);
+            ClientSize = new Size(720, 600);
 
             var layout = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 2,
-                RowCount = 15,
+                RowCount = 17,
                 Padding = new Padding(12),
                 AutoSize = false
             };
@@ -61,6 +63,8 @@ namespace CDMClaw.Windows
             _idFieldTextBox = new TextBox();
             _requirementIdFieldTextBox = new TextBox();
             _productIdFieldTextBox = new TextBox();
+            _developerFieldTextBox = new TextBox();
+            _requirementStatusFieldTextBox = new TextBox();
             _nameFieldTextBox = new TextBox();
             _descriptionFieldTextBox = new TextBox();
             _createdTimeFieldTextBox = new TextBox();
@@ -76,9 +80,11 @@ namespace CDMClaw.Windows
             AddRow(layout, 8, "ID Field", _idFieldTextBox);
             AddRow(layout, 9, "Requirement Field", _requirementIdFieldTextBox);
             AddRow(layout, 10, "Product Field", _productIdFieldTextBox);
-            AddRow(layout, 11, "Name Field", _nameFieldTextBox);
-            AddRow(layout, 12, "Description Field", _descriptionFieldTextBox);
-            AddRow(layout, 13, "Time Field", _createdTimeFieldTextBox);
+            AddRow(layout, 11, "Developer Field", _developerFieldTextBox);
+            AddRow(layout, 12, "Requirement Status Field", _requirementStatusFieldTextBox);
+            AddRow(layout, 13, "Name Field", _nameFieldTextBox);
+            AddRow(layout, 14, "Description Field", _descriptionFieldTextBox);
+            AddRow(layout, 15, "Time Field", _createdTimeFieldTextBox);
 
             var buttonPanel = new FlowLayoutPanel
             {
@@ -104,7 +110,7 @@ namespace CDMClaw.Windows
 
             buttonPanel.Controls.Add(okButton);
             buttonPanel.Controls.Add(cancelButton);
-            AddRow(layout, 14, string.Empty, buttonPanel);
+            AddRow(layout, 16, string.Empty, buttonPanel);
 
             AcceptButton = okButton;
             CancelButton = cancelButton;
@@ -114,7 +120,7 @@ namespace CDMClaw.Windows
 
         private static void AddRow(TableLayoutPanel layout, int rowIndex, string labelText, Control control)
         {
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, rowIndex == 14 ? 50 : 34));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, rowIndex == 16 ? 50 : 34));
 
             var label = new Label
             {
@@ -163,6 +169,8 @@ namespace CDMClaw.Windows
             _idFieldTextBox.Text = configuration.IdField;
             _requirementIdFieldTextBox.Text = configuration.RequirementIdField;
             _productIdFieldTextBox.Text = configuration.ProductIdField;
+            _developerFieldTextBox.Text = configuration.DeveloperField;
+            _requirementStatusFieldTextBox.Text = configuration.RequirementStatusField;
             _nameFieldTextBox.Text = configuration.NameField;
             _descriptionFieldTextBox.Text = configuration.DescriptionField;
             _createdTimeFieldTextBox.Text = configuration.CreatedTimeField;
@@ -183,6 +191,8 @@ namespace CDMClaw.Windows
                 IdField = _idFieldTextBox.Text.Trim(),
                 RequirementIdField = _requirementIdFieldTextBox.Text.Trim(),
                 ProductIdField = _productIdFieldTextBox.Text.Trim(),
+                DeveloperField = _developerFieldTextBox.Text.Trim(),
+                RequirementStatusField = _requirementStatusFieldTextBox.Text.Trim(),
                 NameField = _nameFieldTextBox.Text.Trim(),
                 DescriptionField = _descriptionFieldTextBox.Text.Trim(),
                 CreatedTimeField = _createdTimeFieldTextBox.Text.Trim(),
@@ -219,6 +229,8 @@ namespace CDMClaw.Windows
                 IdField = configuration.IdField,
                 RequirementIdField = configuration.RequirementIdField,
                 ProductIdField = configuration.ProductIdField,
+                DeveloperField = configuration.DeveloperField,
+                RequirementStatusField = configuration.RequirementStatusField,
                 NameField = configuration.NameField,
                 DescriptionField = configuration.DescriptionField,
                 CreatedTimeField = configuration.CreatedTimeField

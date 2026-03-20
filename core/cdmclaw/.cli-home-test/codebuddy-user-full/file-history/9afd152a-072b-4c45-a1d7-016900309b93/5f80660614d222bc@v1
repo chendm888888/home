@@ -1,0 +1,174 @@
+/******************************************************************************
+*
+*                            个人AI助手系统(CDMClaw) V1.0
+*
+*           Copyright (C) 2023-2028, SHENZHEN KINGDOM Co., Ltd.
+*
+*                             All Rights Reserved.
+*
+* ===========================================================================
+*
+* 文 件 名：TaskBarControl.cs
+* 模块名称：任务栏控件
+* 功能说明：左侧任务栏，块状展示任务
+* 作    者：AI Assistant
+* 创建日期：2026-03-11
+* 版 本 号：1.0
+* 错 误 号：
+* 修改历史：
+*
+* 修改日期       姓名            内容
+* ---------------------------------------------------------------------------
+* 2026-03-11    AI Assistant     初试版本
+*
+******************************************************************************/
+
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using CDMClaw.Core;
+
+namespace CDMClaw.Windows
+{
+    /// <summary>
+    /// 任务栏控件 - 左侧块状任务选择器
+    /// </summary>
+    public partial class TaskBarControl : UserControl
+    {
+        private int _selectedTaskIndex = 0;
+        
+        public event EventHandler? TaskSelected;
+
+        public int SelectedTaskIndex => _selectedTaskIndex;
+
+        public TaskBarControl()
+        {
+            InitializeComponent();
+            InitializeTaskBlocks();
+        }
+
+        /*******************************************************************************
+        * 函数名称：InitializeTaskBlocks
+        * 函数描述：初始化任务块
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        *******************************************************************************/
+        private void InitializeTaskBlocks()
+        {
+            // 默认选中第一个任务
+            SelectTask(0);
+        }
+
+        /*******************************************************************************
+        * 函数名称：SelectTask
+        * 函数描述：选择任务
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           index - 任务索引
+        * 返回结果：void
+        *******************************************************************************/
+        public void SelectTask(int index)
+        {
+            _selectedTaskIndex = index;
+            UpdateTaskSelection();
+            TaskSelected?.Invoke(this, EventArgs.Empty);
+        }
+
+        /*******************************************************************************
+        * 函数名称：UpdateTaskSelection
+        * 函数描述：更新任务选择状态
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：void
+        *******************************************************************************/
+        private void UpdateTaskSelection()
+        {
+            // 更新任务块1
+            taskBlock1Panel.BackColor = (_selectedTaskIndex == 0) ? Color.FromArgb(51, 153, 255) : Color.White;
+            taskBlock1Label.ForeColor = (_selectedTaskIndex == 0) ? Color.White : Color.Black;
+            
+            // 更新任务块2
+            taskBlock2Panel.BackColor = (_selectedTaskIndex == 1) ? Color.FromArgb(51, 153, 255) : Color.White;
+            taskBlock2Label.ForeColor = (_selectedTaskIndex == 1) ? Color.White : Color.Black;
+            
+            // 更新任务块3
+            taskBlock3Panel.BackColor = (_selectedTaskIndex == 2) ? Color.FromArgb(51, 153, 255) : Color.White;
+            taskBlock3Label.ForeColor = (_selectedTaskIndex == 2) ? Color.White : Color.Black;
+            
+            // 更新任务块4
+            taskBlock4Panel.BackColor = (_selectedTaskIndex == 3) ? Color.FromArgb(51, 153, 255) : Color.White;
+            taskBlock4Label.ForeColor = (_selectedTaskIndex == 3) ? Color.White : Color.Black;
+        }
+
+        /*******************************************************************************
+        * 函数名称：UpdateTaskName
+        * 函数描述：更新任务名称
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：
+        *           index - 任务索引
+        *           name - 任务名称
+        * 返回结果：void
+        *******************************************************************************/
+        public void UpdateTaskName(int index, string name)
+        {
+            switch (index)
+            {
+                case 0:
+                    taskBlock1Label.Text = $"任务 1: {name}";
+                    break;
+                case 1:
+                    taskBlock2Label.Text = $"任务 2: {name}";
+                    break;
+                case 2:
+                    taskBlock3Label.Text = $"任务 3: {name}";
+                    break;
+                case 3:
+                    taskBlock4Label.Text = $"任务 4: {name}";
+                    break;
+            }
+        }
+
+        private void taskBlock1Panel_Click(object sender, EventArgs e)
+        {
+            SelectTask(0);
+        }
+
+        private void taskBlock2Panel_Click(object sender, EventArgs e)
+        {
+            SelectTask(1);
+        }
+
+        private void taskBlock3Panel_Click(object sender, EventArgs e)
+        {
+            SelectTask(2);
+        }
+
+        private void taskBlock4Panel_Click(object sender, EventArgs e)
+        {
+            SelectTask(3);
+        }
+
+        // AI 2026-03-11: 标签点击事件 - 将点击事件传递到父Panel
+        private void taskBlockLabel_Click(object sender, EventArgs e)
+        {
+            if (sender is Label label && label.Parent is Panel panel)
+            {
+                int index = -1;
+                if (panel == taskBlock1Panel) index = 0;
+                else if (panel == taskBlock2Panel) index = 1;
+                else if (panel == taskBlock3Panel) index = 2;
+                else if (panel == taskBlock4Panel) index = 3;
+
+                if (index >= 0)
+                {
+                    SelectTask(index);
+                }
+            }
+        }
+    }
+}

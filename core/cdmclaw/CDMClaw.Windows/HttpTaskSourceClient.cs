@@ -112,6 +112,23 @@ namespace CDMClaw.Windows
             string id = GetString(row, config.IdField, "uuid", "id", "issue_id");
             string requirementId = GetString(row, config.RequirementIdField, "issue_id", "requirement_id", "req_id", "id");
             string productId = GetString(row, config.ProductIdField, "product_id", "productId");
+            string developerName = GetString(
+                row,
+                config.DeveloperField,
+                "developer",
+                "developer_name",
+                "assignee",
+                "assignee_name",
+                "owner",
+                "owner_name");
+            string requirementStatus = GetString(
+                row,
+                config.RequirementStatusField,
+                "requirement_status",
+                "issue_status",
+                "status",
+                "state",
+                "workflow_status");
             string name = GetString(row, config.NameField, "title", "name", "summary", "subject");
             string summaryText = GetString(
                 row,
@@ -155,6 +172,8 @@ namespace CDMClaw.Windows
                 Id = id,
                 RequirementId = requirementId,
                 ProductId = productId,
+                DeveloperName = developerName,
+                RequirementStatus = requirementStatus,
                 Name = name,
                 Description = detailText,
                 SummaryText = summaryText,

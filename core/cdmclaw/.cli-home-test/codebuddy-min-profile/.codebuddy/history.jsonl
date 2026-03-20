@@ -1,0 +1,56 @@
+{"display":"cd:","pastedContents":{},"timestamp":1770772510689,"project":"c:\\Users\\X"}
+{"display":"d:","pastedContents":{},"timestamp":1770772517832,"project":"c:\\Users\\X"}
+{"display":"/init ","pastedContents":{},"timestamp":1770772611198,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem"}
+{"display":"显示为乱码","pastedContents":{},"timestamp":1770772732337,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem"}
+{"display":"/exit ","pastedContents":{},"timestamp":1770773160470,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem"}
+{"display":"/init ","pastedContents":{},"timestamp":1770775068219,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"suggest improvements to CODEBUDDY.md","pastedContents":{},"timestamp":1770785946094,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"/jstp-order-system-base ","pastedContents":{},"timestamp":1770787615753,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"core","pastedContents":{},"timestamp":1770787761927,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"检查代码是否有指针风险","pastedContents":{},"timestamp":1770806495377,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"1","pastedContents":{},"timestamp":1770808448769,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"输出文件在那个地方","pastedContents":{},"timestamp":1770808925863,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"Start fixing Task 1 avail_fund_fundmaxdraw.h","pastedContents":{},"timestamp":1770809521229,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"Continue with Task 2","pastedContents":{},"timestamp":1770809631495,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"Fix avail_etf_cal_comm.h","pastedContents":{},"timestamp":1770809911412,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"Fix avail_etf_calcomponentstk.h pointer risks","pastedContents":{},"timestamp":1770810409879,"project":"d:\\WorkSpace\\kmd8\\trunk\\src\\jstp_jzjy\\lbm_mem\\base"}
+{"display":"exit","pastedContents":{},"timestamp":1772675449729,"project":"c:\\Users\\X"}
+{"display":"打开d盘","pastedContents":{},"timestamp":1772675462141,"project":"c:\\Users\\X"}
+{"display":"lcd d:","pastedContents":{},"timestamp":1772675484854,"project":"c:\\Users\\X"}
+{"display":"ls","pastedContents":{},"timestamp":1772675486546,"project":"c:\\Users\\X"}
+{"display":"exit","pastedContents":{},"timestamp":1773124405219,"project":"c:\\Users\\X"}
+{"display":"把MainForm.cs里面的乱码全部调整正确","pastedContents":{},"timestamp":1773207596627,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"把MainForm.cs增加功能；1. 点击左边任务栏没有发生切换；2. 左边任务栏的任务内容是根据任务录入进去才展示出来；3.最大化之后，下面的日志表头没有跟着变动，展示错位了；","pastedContents":{},"timestamp":1773207911096,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"1.在执行任务的过程中，界面会卡死；2. 点击刷新按钮的时候，界面也会卡死；","pastedContents":{},"timestamp":1773208766596,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"在执行结果的展示地方需要展示原生的命令窗口，嵌入到主界面当中；","pastedContents":{},"timestamp":1773209101859,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"运行测试看看效果","pastedContents":{},"timestamp":1773210091520,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"启动时，报无法启动命令窗口错误。","pastedContents":{},"timestamp":1773210216195,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"System.InvalidOperationException:“WaitForInputIdle failed.  This could be because the process does not have a graphical interface.”","pastedContents":{},"timestamp":1773211617625,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"请手动关闭CDMClaw窗口后重新测试","pastedContents":{},"timestamp":1773211894410,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows"}
+{"display":"我是谁","pastedContents":{},"timestamp":1773221169608,"project":"c:\\Users\\X"}
+{"display":"11","pastedContents":{},"timestamp":1773221310818,"project":"c:\\Users\\X"}
+{"display":"playwright help","pastedContents":{},"timestamp":1773308955393,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"1111","pastedContents":{},"timestamp":1773308980182,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"111111111111111","pastedContents":{},"timestamp":1773309368977,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明\n  - 其他需求 - 请详细说明","pastedContents":{},"timestamp":1773309391586,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"run the console app and test it","pastedContents":{},"timestamp":1773309891727,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"2","pastedContents":{},"timestamp":1773310049408,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"fix the Claude agent header issue","pastedContents":{},"timestamp":1773310707592,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"add a valid Claude API key to config","pastedContents":{},"timestamp":1773310898087,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"show me cdmclaw.json configuration","pastedContents":{},"timestamp":1773311228464,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"show me the backup config differences","pastedContents":{},"timestamp":1773311248976,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"run the application and test it","pastedContents":{},"timestamp":1773311265880,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"send","pastedContents":{},"timestamp":1773311436823,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"2","pastedContents":{},"timestamp":1773311454300,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=8af5bd5e-28a6-410a-a2fd-b34b21f1a5ae","pastedContents":{},"timestamp":1773311557488,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"yes update windows config too","pastedContents":{},"timestamp":1773311622603,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"test the windows gui app now","pastedContents":{},"timestamp":1773311660462,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"测试这个程序是否可以跟AI进行互动。","pastedContents":{},"timestamp":1773311744823,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"fix the CDMClaw Claude connection error","pastedContents":{},"timestamp":1773311898890,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"disable Claude agent and keep CodebuddyCLI","pastedContents":{},"timestamp":1773311931102,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"close and restart the Windows GUI app","pastedContents":{},"timestamp":1773312012118,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"show me available CLI commands","pastedContents":{},"timestamp":1773312090483,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"1111","pastedContents":{},"timestamp":1773312115464,"project":"d:\\WorkSpaceAI\\core\\cdmclaw\\CDMClaw.Windows\\bin\\Debug\\net8.0-windows"}
+{"display":"ni hao ","pastedContents":{},"timestamp":1773739782934,"project":"c:\\Users\\X"}
+{"display":"你好\n","pastedContents":{},"timestamp":1773739788962,"project":"c:\\Users\\X"}
+{"display":"/login ","pastedContents":{},"timestamp":1773742345804,"project":"c:\\Users\\X"}

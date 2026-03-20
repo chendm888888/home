@@ -19,6 +19,7 @@ D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.Generated
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.AssemblyInfoInputs.cache
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.AssemblyInfo.cs
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.csproj.CoreCompileInputs.cache
+D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.sourcelink.json
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.dll
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\refint\CDMClaw.Core.dll
 D:\WorkSpaceAI\core\cdmclaw\CDMClaw.Core\obj\Debug\net8.0\CDMClaw.Core.pdb

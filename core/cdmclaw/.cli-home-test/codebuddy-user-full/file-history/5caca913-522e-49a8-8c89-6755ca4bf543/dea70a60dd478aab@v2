@@ -1,0 +1,455 @@
+/******************************************************************************
+*
+*                            个人AI助手系统(CDMClaw) V1.0
+*
+*           Copyright (C) 2023-2028, SHENZHEN KINGDOM Co., Ltd.
+*
+*                             All Rights Reserved.
+*
+* ===========================================================================
+*
+* 文 件 名：CodebuddyCliAgent.cs
+* 模块名称：Codebuddy CLI Agent 实现
+* 功能说明：通过命令行管道方式访问 Codebuddy CLI
+* 作    者：AI Assistant
+* 创建日期：2026-03-10
+* 版 本 号：1.0
+* 错 误 号：
+* 修改历史：
+*
+* 修改日期       姓名            内容
+* ---------------------------------------------------------------------------
+* 2026-03-10    AI Assistant     初试版本
+*
+******************************************************************************/
+
+using System;
+using System.Diagnostics;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CDMClaw.Core.AI
+{
+    /// <summary>
+    /// Codebuddy CLI Agent 实现
+    /// 通过管道方式调用 codebuddy cli 命令
+    /// AI 2026-03-11: 支持进程复用和窗口嵌入
+    /// </summary>
+    public class CodebuddyCliAgent : IAIAgent, IDisposable
+    {
+        private readonly AgentConfig _config;
+        private readonly string _executablePath;
+        private readonly int _timeoutMs;
+        private Process? _cliProcess;
+        private bool _processInitialized = false;
+
+        public string Name => _config.Name;
+        public string AgentType => "CodebuddyCLI";
+
+        // AI 2026-03-11: 获取CLI进程句柄，用于窗口嵌入
+        public Process? CliProcess => _cliProcess;
+
+        /*******************************************************************************
+        * 函数名称：CodebuddyCliAgent
+        * 函数描述：构造函数
+        * 开发人员：AI Assistant
+        * 修改日期：2026-03-11
+        *
+        * 参数说明：
+        *           config - Agent配置
+        * 返回结果：无
+        *******************************************************************************/
+        public CodebuddyCliAgent(AgentConfig config)
+        {
+            _config = config ?? throw new ArgumentNullException(nameof(config));
+            _executablePath = config.ApiEndpoint; // 使用 ApiEndpoint 存储 codebuddy cli 路径
+            _timeoutMs = config.MaxTokens > 0 ? config.MaxTokens * 1000 : 300000; // MaxTokens 转换为超时时间(毫秒)
+        }
+
+        /*******************************************************************************
+        * 函数名称：SendMessageAsync
+        * 函数描述：通过管道发送消息到 Codebuddy CLI
+        * 开发人员：AI Assistant
+        * 修改日期：2026-03-12
+        *
+        * 参数说明：
+        *           message - 用户消息
+        *           context - 上下文信息
+        * 返回结果：Task<AIAgentResponse> - AI响应结果
+        *******************************************************************************/
+        public async Task<AIAgentResponse> SendMessageAsync(string message, string? context = null)
+        {
+            try
+            {
+                // AI 2026-03-12: 使用非交互模式执行命令，每次调用都是独立进程
+                // 构建完整的输入内容
+                string input = BuildInput(message, context);
+
+                // AI 2026-03-12: 使用 cli 子命令进行交互
+                var processStartInfo = new ProcessStartInfo
+                {
+                    FileName = "cmd.exe",
+                    Arguments = $"/c \"{_executablePath} cli\"",
+                    RedirectStandardInput = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    StandardInputEncoding = Encoding.UTF8,
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.UTF8
+                };
+
+                using (var process = new Process { StartInfo = processStartInfo })
+                {
+                    process.Start();
+
+                    // AI 2026-03-12: 通过管道写入输入并关闭
+                    await process.StandardInput.WriteAsync(input);
+                    process.StandardInput.Close();
+
+                    // AI 2026-03-12: 异步读取输出
+                    var outputTask = process.StandardOutput.ReadToEndAsync();
+                    var errorTask = process.StandardError.ReadToEndAsync();
+
+                    // AI 2026-03-12: 等待进程完成（带超时）
+                    var timeoutTask = Task.Delay(_timeoutMs);
+                    var processExitTask = Task.Run(() => process.WaitForExit());
+
+                    var completedTask = await Task.WhenAny(processExitTask, timeoutTask);
+
+                    if (completedTask == timeoutTask)
+                    {
+                        try { process.Kill(true); } catch { }
+                        return new AIAgentResponse
+                        {
+                            Success = false,
+                            ErrorMessage = $"执行超时 ({_timeoutMs}ms)"
+                        };
+                    }
+
+                    string output = await outputTask;
+                    string error = await errorTask;
+
+                    if (process.ExitCode != 0 && !string.IsNullOrEmpty(error))
+                    {
+                        return new AIAgentResponse
+                        {
+                            Success = false,
+                            ErrorMessage = $"执行失败 (退出码: {process.ExitCode}), 错误信息: {error}"
+                        };
+                    }
+
+                    return new AIAgentResponse
+                    {
+                        Content = output,
+                        Success = true,
+                        TotalTokens = output.Length // 使用输出长度作为Token估算
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AIAgentResponse
+                {
+                    Success = false,
+                    ErrorMessage = $"Codebuddy CLI 执行异常: {ex.Message}"
+                };
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：InitializeProcessAsync
+        * 函数描述：初始化并启动 CLI 进程
+        * 开发人员：AI Assistant
+        * 创建日期：2026-03-11
+        *
+        * 参数说明：无
+        * 返回结果：Task - 异步任务
+        *******************************************************************************/
+        private async Task InitializeProcessAsync()
+        {
+            try
+            {
+                // AI 2026-03-11: 清理旧进程
+                if (_cliProcess != null)
+                {
+                    try
+                    {
+                        if (!_cliProcess.HasExited)
+                        {
+                            _cliProcess.Kill(true);
+                        }
+                        _cliProcess.Dispose();
+                    }
+                    catch { }
+                }
+
+                // AI 2026-03-11: 创建进程信息 - 通过 PowerShell 启动 codebuddy cli
+                var processStartInfo = new ProcessStartInfo
+                {
+                    FileName = "cmd.exe",
+                    Arguments = $"/k \"{_executablePath} cli\"",
+                    RedirectStandardInput = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    StandardInputEncoding = Encoding.UTF8,
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.UTF8
+                };
+
+                _cliProcess = new Process { StartInfo = processStartInfo };
+                _cliProcess.Start();
+                _processInitialized = true;
+
+                // AI 2026-03-11: 等待进程初始化完成
+                await Task.Delay(500);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"初始化 CLI 进程失败: {ex.Message}");
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：ReadOutputAsync
+        * 函数描述：读取进程输出
+        * 开发人员：AI Assistant
+        * 创建日期：2026-03-11
+        *
+        * 参数说明：
+        *           process - 进程对象
+        *           outputBuilder - 输出构建器
+        *           errorBuilder - 错误构建器
+        * 返回结果：Task - 异步任务
+        *******************************************************************************/
+        private async Task ReadOutputAsync(Process process, StringBuilder outputBuilder, StringBuilder errorBuilder)
+        {
+            // AI 2026-03-11: 使用同步读取并设置超时
+            var readTask = Task.Run(() =>
+            {
+                try
+                {
+                    // AI 2026-03-11: 读取标准输出(最多5000字符)
+                    char[] buffer = new char[5000];
+                    int charsRead = process.StandardOutput.Read(buffer, 0, buffer.Length);
+                    if (charsRead > 0)
+                    {
+                        outputBuilder.Append(new string(buffer, 0, charsRead));
+                    }
+
+                    // AI 2026-03-11: 读取错误输出(最多1000字符)
+                    if (!process.StandardError.EndOfStream)
+                    {
+                        char[] errorBuffer = new char[1000];
+                        int errorCharsRead = process.StandardError.Read(errorBuffer, 0, errorBuffer.Length);
+                        if (errorCharsRead > 0)
+                        {
+                            errorBuilder.Append(new string(errorBuffer, 0, errorCharsRead));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    errorBuilder.AppendLine($"读取输出错误: {ex.Message}");
+                }
+            });
+
+            // AI 2026-03-11: 等待读取完成或超时(5秒)
+            var timeoutTask = Task.Delay(5000);
+            await Task.WhenAny(readTask, timeoutTask);
+        }
+
+        /*******************************************************************************
+        * 函数名称：Dispose
+        * 函数描述：释放资源
+        * 开发人员：AI Assistant
+        * 创建日期：2026-03-11
+        *
+        * 参数说明：无
+        * 返回结果：void
+        *******************************************************************************/
+        public void Dispose()
+        {
+            try
+            {
+                if (_cliProcess != null && !_cliProcess.HasExited)
+                {
+                    _cliProcess.Kill(true);
+                    _cliProcess.Dispose();
+                }
+                _processInitialized = false;
+            }
+            catch { }
+        }
+
+        /*******************************************************************************
+        * 函数名称：BuildInput
+        * 函数描述：构建输入内容
+        * 开发人员：AI Assistant
+        * 修改日期：2026-03-10
+        *
+        * 参数说明：
+        *           message - 用户消息
+        *           context - 上下文信息
+        * 返回结果：string - 构建好的输入内容
+        *******************************************************************************/
+        private string BuildInput(string message, string? context)
+        {
+            var sb = new StringBuilder();
+
+            // 如果有上下文,先添加上下文
+            if (!string.IsNullOrEmpty(context))
+            {
+                sb.AppendLine("=== 上下文信息 ===");
+                sb.AppendLine(context);
+                sb.AppendLine();
+                sb.AppendLine("=== 用户请求 ===");
+            }
+
+            sb.AppendLine(message);
+
+            return sb.ToString();
+        }
+
+        /*******************************************************************************
+        * 函数名称：TestConnectionAsync
+        * 函数描述：测试与 Codebuddy CLI 的连接
+        * 开发人员：AI Assistant
+        * 修改日期：2026-03-12
+        *
+        * 参数说明：无
+        * 返回结果：Task<bool> - 是否连接成功
+        *******************************************************************************/
+        public async Task<bool> TestConnectionAsync()
+        {
+            try
+            {
+                // AI 2026-03-12: 使用 --version 参数测试 CLI 是否可用（非交互模式）
+                var processStartInfo = new ProcessStartInfo
+                {
+                    FileName = "cmd.exe",
+                    Arguments = $"/c \"{_executablePath} --version\"",
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.UTF8
+                };
+
+                using (var process = new Process { StartInfo = processStartInfo })
+                {
+                    process.Start();
+                    bool exited = process.WaitForExit(5000); // 5秒超时
+                    return exited && process.ExitCode == 0;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /*******************************************************************************
+        * 函数名称：GetModelInfo
+        * 函数描述：获取模型信息
+        * 开发人员：AI Assistant
+        *
+        * 参数说明：无
+        * 返回结果：string - 模型信息
+        *******************************************************************************/
+        public string GetModelInfo()
+        {
+            return $"Codebuddy CLI Agent - Path: {_executablePath}, Timeout: {_timeoutMs}ms";
+        }
+
+        /*******************************************************************************
+        * 函数名称：ExecuteWithArgumentsAsync
+        * 函数描述：使用自定义参数执行 Codebuddy CLI
+        * 开发人员：AI Assistant
+        * 修改日期：2026-03-10
+        *
+        * 参数说明：
+        *           arguments - 命令行参数
+        *           input - 输入内容
+        * 返回结果：Task<AIAgentResponse> - AI响应结果
+        *******************************************************************************/
+        public async Task<AIAgentResponse> ExecuteWithArgumentsAsync(string arguments, string? input = null)
+        {
+            try
+            {
+                // 通过cmd执行codebuddy命令
+                var processStartInfo = new ProcessStartInfo
+                {
+                    FileName = "cmd.exe",
+                    Arguments = $"/c \"{_executablePath} {arguments}\"",
+                    RedirectStandardInput = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    StandardInputEncoding = Encoding.UTF8,
+                    StandardOutputEncoding = Encoding.UTF8,
+                    StandardErrorEncoding = Encoding.UTF8
+                };
+
+                using (var process = new Process { StartInfo = processStartInfo })
+                {
+                    process.Start();
+
+                    // 如果有输入,通过管道写入
+                    if (!string.IsNullOrEmpty(input))
+                    {
+                        await process.StandardInput.WriteAsync(input);
+                        process.StandardInput.Close();
+                    }
+
+                    var outputTask = process.StandardOutput.ReadToEndAsync();
+                    var errorTask = process.StandardError.ReadToEndAsync();
+
+                    bool exited = process.WaitForExit(_timeoutMs);
+
+                    string output = await outputTask;
+                    string error = await errorTask;
+
+                    if (!exited)
+                    {
+                        process.Kill();
+                        return new AIAgentResponse
+                        {
+                            Success = false,
+                            ErrorMessage = $"执行超时 ({_timeoutMs}ms)"
+                        };
+                    }
+
+                    if (process.ExitCode != 0)
+                    {
+                        return new AIAgentResponse
+                        {
+                            Success = false,
+                            ErrorMessage = $"执行失败 (退出码: {process.ExitCode}), 错误信息: {error}"
+                        };
+                    }
+
+                    return new AIAgentResponse
+                    {
+                        Content = output,
+                        Success = true,
+                        TotalTokens = output.Length
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new AIAgentResponse
+                {
+                    Success = false,
+                    ErrorMessage = $"Codebuddy CLI 执行异常: {ex.Message}"
+                };
+            }
+        }
+    }
+}
