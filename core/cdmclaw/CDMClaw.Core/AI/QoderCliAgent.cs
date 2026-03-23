@@ -11,7 +11,7 @@ namespace CDMClaw.Core.AI
     /// Uses cmd pipe input and file-based output capture for non-interactive runs.
     /// </summary>
     public class QoderCliAgent : IAIAgent, IDisposable
-    {
+    {        
         private readonly AgentConfig _config;
         private readonly string _executablePath;
         private readonly int _timeoutMs;
